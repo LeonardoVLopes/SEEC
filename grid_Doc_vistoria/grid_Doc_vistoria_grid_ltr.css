@@ -1,0 +1,10 @@
+.css_doc_condicoes_label, .css_doc_condicoes_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_doc_condicoes_grid_line, .css_doc_condicoes_grid_line:hover {vertical-align: top;text-align: left;}
+.css_pdf_condicoes_label, .css_pdf_condicoes_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_pdf_condicoes_grid_line, .css_pdf_condicoes_grid_line:hover {text-align: left;}
+.css_doc_vistoria_label, .css_doc_vistoria_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_doc_vistoria_grid_line, .css_doc_vistoria_grid_line:hover {vertical-align: top;text-align: left;}
+.css_pdf_vistoria_label, .css_pdf_vistoria_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_pdf_vistoria_grid_line, .css_pdf_vistoria_grid_line:hover {text-align: left;}
+.css_sol_id_label, .css_sol_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_sol_id_grid_line, .css_sol_id_grid_line:hover {vertical-align: top;text-align: right;}

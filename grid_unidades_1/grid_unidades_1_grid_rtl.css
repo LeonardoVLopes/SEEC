@@ -1,0 +1,18 @@
+.css_uni_id_label, .css_uni_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_uni_id_grid_line, .css_uni_id_grid_line:hover {vertical-align: top;text-align: right;}
+.css_uni_apelido_label, .css_uni_apelido_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_apelido_grid_line, .css_uni_apelido_grid_line:hover {vertical-align: top;text-align: right;}
+.css_uni_dire_geral_label, .css_uni_dire_geral_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_dire_geral_grid_line, .css_uni_dire_geral_grid_line:hover {vertical-align: top;text-align: center;}
+.css_uni_municipio_label, .css_uni_municipio_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_municipio_grid_line, .css_uni_municipio_grid_line:hover {vertical-align: top;text-align: center;}
+.css_conf_label, .css_conf_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_conf_grid_line, .css_conf_grid_line:hover {text-align: right;}
+.css_rel_label, .css_rel_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_rel_grid_line, .css_rel_grid_line:hover {text-align: right;}
+.css_uni_nome_label, .css_uni_nome_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_nome_grid_line, .css_uni_nome_grid_line:hover {vertical-align: top;text-align: right;}
+.css_uni_cnpj_label, .css_uni_cnpj_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_cnpj_grid_line, .css_uni_cnpj_grid_line:hover {vertical-align: top;text-align: right;}
+.css_uni_endereco_label, .css_uni_endereco_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_uni_endereco_grid_line, .css_uni_endereco_grid_line:hover {vertical-align: top;text-align: right;}

@@ -1,0 +1,60 @@
+.css_doc_ficha_cadastral_label, .css_doc_ficha_cadastral_label:hover {text-align:left;}
+.css_doc_ficha_cadastral_grid_line, .css_doc_ficha_cadastral_grid_line:hover {vertical-align: top;}
+.css_pdf_ficha_cadastral_label, .css_pdf_ficha_cadastral_label:hover {text-align:left;}
+.css_pdf_ficha_cadastral_grid_line, .css_pdf_ficha_cadastral_grid_line:hover {}
+.css_doc_solicitacao_mao_obra_label, .css_doc_solicitacao_mao_obra_label:hover {text-align:left;}
+.css_doc_solicitacao_mao_obra_grid_line, .css_doc_solicitacao_mao_obra_grid_line:hover {vertical-align: top;}
+.css_pdf_solicitacao_label, .css_pdf_solicitacao_label:hover {text-align:left;}
+.css_pdf_solicitacao_grid_line, .css_pdf_solicitacao_grid_line:hover {}
+.css_doc_extrato_esocial_label, .css_doc_extrato_esocial_label:hover {text-align:left;}
+.css_doc_extrato_esocial_grid_line, .css_doc_extrato_esocial_grid_line:hover {vertical-align: top;}
+.css_pdf_extrato_label, .css_pdf_extrato_label:hover {text-align:left;}
+.css_pdf_extrato_grid_line, .css_pdf_extrato_grid_line:hover {}
+.css_doc_estatuto_label, .css_doc_estatuto_label:hover {text-align:left;}
+.css_doc_estatuto_grid_line, .css_doc_estatuto_grid_line:hover {vertical-align: top;}
+.css_pdf_estatuto_label, .css_pdf_estatuto_label:hover {text-align:left;}
+.css_pdf_estatuto_grid_line, .css_pdf_estatuto_grid_line:hover {}
+.css_doc_cedula_identidade_label, .css_doc_cedula_identidade_label:hover {text-align:left;}
+.css_doc_cedula_identidade_grid_line, .css_doc_cedula_identidade_grid_line:hover {vertical-align: top;}
+.css_pdf_identidade_label, .css_pdf_identidade_label:hover {text-align:left;}
+.css_pdf_identidade_grid_line, .css_pdf_identidade_grid_line:hover {}
+.css_doc_cnpj_label, .css_doc_cnpj_label:hover {text-align:left;}
+.css_doc_cnpj_grid_line, .css_doc_cnpj_grid_line:hover {vertical-align: top;}
+.css_pdf_cnpj_label, .css_pdf_cnpj_label:hover {text-align:left;}
+.css_pdf_cnpj_grid_line, .css_pdf_cnpj_grid_line:hover {}
+.css_doc_endereco_label, .css_doc_endereco_label:hover {text-align:left;}
+.css_doc_endereco_grid_line, .css_doc_endereco_grid_line:hover {vertical-align: top;}
+.css_pdf_endereco_label, .css_pdf_endereco_label:hover {text-align:left;}
+.css_pdf_endereco_grid_line, .css_pdf_endereco_grid_line:hover {}
+.css_doc_ramo_atividade_label, .css_doc_ramo_atividade_label:hover {text-align:left;}
+.css_doc_ramo_atividade_grid_line, .css_doc_ramo_atividade_grid_line:hover {vertical-align: top;}
+.css_pdf_ramo_label, .css_pdf_ramo_label:hover {text-align:left;}
+.css_pdf_ramo_grid_line, .css_pdf_ramo_grid_line:hover {}
+.css_doc_licenca_ambiental_label, .css_doc_licenca_ambiental_label:hover {text-align:left;}
+.css_doc_licenca_ambiental_grid_line, .css_doc_licenca_ambiental_grid_line:hover {vertical-align: top;}
+.css_pdf_licenca_ambiental_label, .css_pdf_licenca_ambiental_label:hover {text-align:left;}
+.css_pdf_licenca_ambiental_grid_line, .css_pdf_licenca_ambiental_grid_line:hover {}
+.css_doc_falencia_label, .css_doc_falencia_label:hover {text-align:left;}
+.css_doc_falencia_grid_line, .css_doc_falencia_grid_line:hover {vertical-align: top;}
+.css_pdf_falencia_label, .css_pdf_falencia_label:hover {text-align:left;}
+.css_pdf_falencia_grid_line, .css_pdf_falencia_grid_line:hover {}
+.css_doc_crf_fgts_label, .css_doc_crf_fgts_label:hover {text-align:left;}
+.css_doc_crf_fgts_grid_line, .css_doc_crf_fgts_grid_line:hover {vertical-align: top;}
+.css_pdf_crf_fgts_label, .css_pdf_crf_fgts_label:hover {text-align:left;}
+.css_pdf_crf_fgts_grid_line, .css_pdf_crf_fgts_grid_line:hover {}
+.css_doc_cndt_label, .css_doc_cndt_label:hover {text-align:left;}
+.css_doc_cndt_grid_line, .css_doc_cndt_grid_line:hover {vertical-align: top;}
+.css_pdf_cndt_label, .css_pdf_cndt_label:hover {text-align:left;}
+.css_pdf_cndt_grid_line, .css_pdf_cndt_grid_line:hover {}
+.css_doc_tributos_federais_label, .css_doc_tributos_federais_label:hover {text-align:left;}
+.css_doc_tributos_federais_grid_line, .css_doc_tributos_federais_grid_line:hover {vertical-align: top;}
+.css_pdf_tributos_federais_label, .css_pdf_tributos_federais_label:hover {text-align:left;}
+.css_pdf_tributos_federais_grid_line, .css_pdf_tributos_federais_grid_line:hover {}
+.css_doc_cadin_label, .css_doc_cadin_label:hover {text-align:left;}
+.css_doc_cadin_grid_line, .css_doc_cadin_grid_line:hover {vertical-align: top;}
+.css_pdf_cadin_label, .css_pdf_cadin_label:hover {text-align:left;}
+.css_pdf_cadin_grid_line, .css_pdf_cadin_grid_line:hover {}
+.css_doc_pgrs_label, .css_doc_pgrs_label:hover {text-align:left;}
+.css_doc_pgrs_grid_line, .css_doc_pgrs_grid_line:hover {vertical-align: top;}
+.css_pdf_pgrs_label, .css_pdf_pgrs_label:hover {text-align:left;}
+.css_pdf_pgrs_grid_line, .css_pdf_pgrs_grid_line:hover {}

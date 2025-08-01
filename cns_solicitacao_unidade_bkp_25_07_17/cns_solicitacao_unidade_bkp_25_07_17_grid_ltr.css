@@ -1,0 +1,20 @@
+.css_s_sol_id_label, .css_s_sol_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_s_sol_id_grid_line, .css_s_sol_id_grid_line:hover {vertical-align: top;text-align: center;}
+.css_e_emp_razao_social_label, .css_e_emp_razao_social_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_e_emp_razao_social_grid_line, .css_e_emp_razao_social_grid_line:hover {vertical-align: top;text-align: left;}
+.css_e_emp_telefone_label, .css_e_emp_telefone_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_e_emp_telefone_grid_line, .css_e_emp_telefone_grid_line:hover {vertical-align: top;text-align: left;}
+.css_pdf_empresa_label, .css_pdf_empresa_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_pdf_empresa_grid_line, .css_pdf_empresa_grid_line:hover {text-align: center;}
+.css_s_sol_data_geracao_label, .css_s_sol_data_geracao_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_data_geracao_grid_line, .css_s_sol_data_geracao_grid_line:hover {vertical-align: top;text-align: center;}
+.css_relat_label, .css_relat_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_relat_grid_line, .css_relat_grid_line:hover {text-align: left;}
+.css_geracao_label, .css_geracao_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_geracao_grid_line, .css_geracao_grid_line:hover {text-align: left;}
+.css_visto_label, .css_visto_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_visto_grid_line, .css_visto_grid_line:hover {text-align: left;}
+.css_geracao_visto_label, .css_geracao_visto_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_geracao_visto_grid_line, .css_geracao_visto_grid_line:hover {text-align: left;}
+.css_e_emp_endereco_completo_label, .css_e_emp_endereco_completo_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_e_emp_endereco_completo_grid_line, .css_e_emp_endereco_completo_grid_line:hover {vertical-align: top;text-align: left;}

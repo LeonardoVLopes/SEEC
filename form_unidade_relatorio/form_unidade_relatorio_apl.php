@@ -1,0 +1,7172 @@
+<?php
+//
+class form_unidade_relatorio_apl
+{
+   var $has_where_params = false;
+   var $NM_is_redirected = false;
+   var $NM_non_ajax_info = false;
+   var $formatado = false;
+   var $use_100perc_fields = false;
+   var $classes_100perc_fields = array();
+   var $close_modal_after_insert = false;
+   var $NM_ajax_flag    = false;
+   var $NM_ajax_opcao   = '';
+   var $NM_ajax_retorno = '';
+   var $NM_ajax_info    = array('result'            => '',
+                                'param'             => array(),
+                                'autoComp'          => '',
+                                'rsSize'            => '',
+                                'msgDisplay'        => '',
+                                'errList'           => array(),
+                                'fldList'           => array(),
+                                'varList'           => array(),
+                                'focus'             => '',
+                                'navStatus'         => array(),
+                                'redir'             => array(),
+                                'blockDisplay'      => array(),
+                                'fieldDisplay'      => array(),
+                                'fieldLabel'        => array(),
+                                'readOnly'          => array(),
+                                'btnVars'           => array(),
+                                'ajaxAlert'         => array(),
+                                'ajaxMessage'       => array(),
+                                'ajaxJavascript'    => array(),
+                                'buttonDisplay'     => array(),
+                                'buttonDisplayVert' => array(),
+                                'calendarReload'    => false,
+                                'quickSearchRes'    => false,
+                                'displayMsg'        => false,
+                                'displayMsgTxt'     => '',
+                                'dyn_search'        => array(),
+                                'empty_filter'      => '',
+                                'event_field'       => '',
+                                'fieldsWithErrors'  => array(),
+                               );
+   var $NM_ajax_force_values = false;
+   var $Nav_permite_ava     = true;
+   var $Nav_permite_ret     = true;
+   var $Apl_com_erro        = false;
+   var $app_is_initializing = false;
+   var $Ini;
+   var $Erro;
+   var $Db;
+   var $rel_id;
+   var $sol_id;
+   var $sol_id_1;
+   var $rel_segmento;
+   var $rel_epi;
+   var $rel_area;
+   var $rel_local_trabalho;
+   var $rel_local_identificacao;
+   var $rel_supervisores;
+   var $rel_jornada;
+   var $rel_hr_entra_sai;
+   var $rel_hr_almoco;
+   var $rel_seguro;
+   var $rel_fechamento;
+   var $rel_transporte;
+   var $rel_alimentacao;
+   var $rel_data;
+   var $info_jor;
+   var $info_tra;
+   var $nm_data;
+   var $nmgp_opcao;
+   var $nmgp_opc_ant;
+   var $sc_evento;
+   var $nmgp_clone;
+   var $nmgp_return_img = array();
+   var $nmgp_dados_form = array();
+   var $nmgp_dados_select = array();
+   var $nm_location;
+   var $nm_flag_iframe;
+   var $nm_flag_saida_novo;
+   var $nmgp_botoes = array();
+   var $nmgp_url_saida;
+   var $nmgp_form_show;
+   var $nmgp_form_empty;
+   var $nmgp_cmp_readonly = array();
+   var $nmgp_cmp_hidden = array();
+   var $form_paginacao = 'parcial';
+   var $lig_edit_lookup      = false;
+   var $lig_edit_lookup_call = false;
+   var $lig_edit_lookup_cb   = '';
+   var $lig_edit_lookup_row  = '';
+   var $is_calendar_app = false;
+   var $Embutida_call  = false;
+   var $Embutida_ronly = false;
+   var $Embutida_proc  = false;
+   var $Embutida_form  = false;
+   var $Grid_editavel  = false;
+   var $url_webhelp = '';
+   var $nm_todas_criticas;
+   var $Campos_Mens_erro;
+   var $nm_new_label = array();
+   var $record_insert_ok = false;
+   var $record_delete_ok = false;
+//
+//----- 
+   function ini_controle()
+   {
+        global $nm_url_saida, $teste_validade, $script_case_init, 
+               $glo_senha_protect, $nm_apl_dependente, $nm_form_submit, $sc_check_excl, $nm_opc_form_php, $nm_call_php, $nm_opc_lookup;
+
+
+      if ($this->NM_ajax_flag)
+      {
+          if (isset($this->NM_ajax_info['param']['csrf_token']))
+          {
+              $this->csrf_token = $this->NM_ajax_info['param']['csrf_token'];
+          }
+          if (isset($this->NM_ajax_info['param']['info_jor']))
+          {
+              $this->info_jor = $this->NM_ajax_info['param']['info_jor'];
+          }
+          if (isset($this->NM_ajax_info['param']['info_tra']))
+          {
+              $this->info_tra = $this->NM_ajax_info['param']['info_tra'];
+          }
+          if (isset($this->NM_ajax_info['param']['nm_form_submit']))
+          {
+              $this->nm_form_submit = $this->NM_ajax_info['param']['nm_form_submit'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_ancora']))
+          {
+              $this->nmgp_ancora = $this->NM_ajax_info['param']['nmgp_ancora'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_arg_dyn_search']))
+          {
+              $this->nmgp_arg_dyn_search = $this->NM_ajax_info['param']['nmgp_arg_dyn_search'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_num_form']))
+          {
+              $this->nmgp_num_form = $this->NM_ajax_info['param']['nmgp_num_form'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_opcao']))
+          {
+              $this->nmgp_opcao = $this->NM_ajax_info['param']['nmgp_opcao'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_ordem']))
+          {
+              $this->nmgp_ordem = $this->NM_ajax_info['param']['nmgp_ordem'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_parms']))
+          {
+              $this->nmgp_parms = $this->NM_ajax_info['param']['nmgp_parms'];
+          }
+          if (isset($this->NM_ajax_info['param']['nmgp_url_saida']))
+          {
+              $this->nmgp_url_saida = $this->NM_ajax_info['param']['nmgp_url_saida'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_alimentacao']))
+          {
+              $this->rel_alimentacao = $this->NM_ajax_info['param']['rel_alimentacao'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_area']))
+          {
+              $this->rel_area = $this->NM_ajax_info['param']['rel_area'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_epi']))
+          {
+              $this->rel_epi = $this->NM_ajax_info['param']['rel_epi'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_fechamento']))
+          {
+              $this->rel_fechamento = $this->NM_ajax_info['param']['rel_fechamento'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_hr_almoco']))
+          {
+              $this->rel_hr_almoco = $this->NM_ajax_info['param']['rel_hr_almoco'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_hr_entra_sai']))
+          {
+              $this->rel_hr_entra_sai = $this->NM_ajax_info['param']['rel_hr_entra_sai'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_id']))
+          {
+              $this->rel_id = $this->NM_ajax_info['param']['rel_id'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_jornada']))
+          {
+              $this->rel_jornada = $this->NM_ajax_info['param']['rel_jornada'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_local_identificacao']))
+          {
+              $this->rel_local_identificacao = $this->NM_ajax_info['param']['rel_local_identificacao'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_local_trabalho']))
+          {
+              $this->rel_local_trabalho = $this->NM_ajax_info['param']['rel_local_trabalho'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_segmento']))
+          {
+              $this->rel_segmento = $this->NM_ajax_info['param']['rel_segmento'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_seguro']))
+          {
+              $this->rel_seguro = $this->NM_ajax_info['param']['rel_seguro'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_supervisores']))
+          {
+              $this->rel_supervisores = $this->NM_ajax_info['param']['rel_supervisores'];
+          }
+          if (isset($this->NM_ajax_info['param']['rel_transporte']))
+          {
+              $this->rel_transporte = $this->NM_ajax_info['param']['rel_transporte'];
+          }
+          if (isset($this->NM_ajax_info['param']['script_case_init']))
+          {
+              $this->script_case_init = $this->NM_ajax_info['param']['script_case_init'];
+          }
+          if (isset($this->nmgp_refresh_fields))
+          {
+              $this->nmgp_refresh_fields = explode('_#fld#_', $this->nmgp_refresh_fields);
+              $this->nmgp_opcao          = 'recarga';
+          }
+          if (!isset($this->nmgp_refresh_row))
+          {
+              $this->nmgp_refresh_row = '';
+          }
+      }
+
+      $this->scSajaxReservedWords = array('rs', 'rst', 'rsrnd', 'rsargs');
+      $this->sc_conv_var = array();
+      if (!empty($_FILES))
+      {
+          foreach ($_FILES as $nmgp_campo => $nmgp_valores)
+          {
+               if (!in_array(strtolower($nmgp_campo), $this->scSajaxReservedWords)) {
+                   if (isset($this->sc_conv_var[$nmgp_campo]))
+                   {
+                       $nmgp_campo = $this->sc_conv_var[$nmgp_campo];
+                   }
+                   elseif (isset($this->sc_conv_var[strtolower($nmgp_campo)]))
+                   {
+                       $nmgp_campo = $this->sc_conv_var[strtolower($nmgp_campo)];
+                   }
+               }
+               $tmp_scfile_name     = $nmgp_campo . "_scfile_name";
+               $tmp_scfile_type     = $nmgp_campo . "_scfile_type";
+               $this->$nmgp_campo = is_array($nmgp_valores['tmp_name']) ? $nmgp_valores['tmp_name'][0] : $nmgp_valores['tmp_name'];
+               $this->$tmp_scfile_type   = is_array($nmgp_valores['type'])     ? $nmgp_valores['type'][0]     : $nmgp_valores['type'];
+               $this->$tmp_scfile_name   = is_array($nmgp_valores['name'])     ? $nmgp_valores['name'][0]     : $nmgp_valores['name'];
+          }
+      }
+      $Sc_lig_md5 = false;
+      if (!empty($_POST))
+      {
+          foreach ($_POST as $nmgp_var => $nmgp_val)
+          {
+               if (substr($nmgp_var, 0, 11) == "SC_glo_par_")
+               {
+                   $nmgp_var = substr($nmgp_var, 11);
+                   $nmgp_val = $_SESSION[$nmgp_val];
+               }
+              if ($nmgp_var == "nmgp_parms" && substr($nmgp_val, 0, 8) == "@SC_par@")
+              {
+                  $SC_Ind_Val = explode("@SC_par@", $nmgp_val);
+                  if (count($SC_Ind_Val) == 4 && isset($_SESSION['sc_session'][$SC_Ind_Val[1]][$SC_Ind_Val[2]]['Lig_Md5'][$SC_Ind_Val[3]]))
+                  {
+                      $nmgp_val = $_SESSION['sc_session'][$SC_Ind_Val[1]][$SC_Ind_Val[2]]['Lig_Md5'][$SC_Ind_Val[3]];
+                      $Sc_lig_md5 = true;
+                  }
+                  else
+                  {
+                      $_SESSION['sc_session']['SC_parm_violation'] = true;
+                  }
+              }
+               if (!in_array(strtolower($nmgp_var), $this->scSajaxReservedWords)) {
+                   if (isset($this->sc_conv_var[$nmgp_var]))
+                   {
+                       $nmgp_var = $this->sc_conv_var[$nmgp_var];
+                   }
+                   elseif (isset($this->sc_conv_var[strtolower($nmgp_var)]))
+                   {
+                       $nmgp_var = $this->sc_conv_var[strtolower($nmgp_var)];
+                   }
+               }
+               $nmgp_val = NM_decode_input($nmgp_val);
+               $this->$nmgp_var = $nmgp_val;
+          }
+      }
+      if (!empty($_GET))
+      {
+          foreach ($_GET as $nmgp_var => $nmgp_val)
+          {
+               if (substr($nmgp_var, 0, 11) == "SC_glo_par_")
+               {
+                   $nmgp_var = substr($nmgp_var, 11);
+                   $nmgp_val = $_SESSION[$nmgp_val];
+               }
+              if ($nmgp_var == "nmgp_parms" && substr($nmgp_val, 0, 8) == "@SC_par@")
+              {
+                  $SC_Ind_Val = explode("@SC_par@", $nmgp_val);
+                  if (count($SC_Ind_Val) == 4 && isset($_SESSION['sc_session'][$SC_Ind_Val[1]][$SC_Ind_Val[2]]['Lig_Md5'][$SC_Ind_Val[3]]))
+                  {
+                      $nmgp_val = $_SESSION['sc_session'][$SC_Ind_Val[1]][$SC_Ind_Val[2]]['Lig_Md5'][$SC_Ind_Val[3]];
+                      $Sc_lig_md5 = true;
+                  }
+                  else
+                  {
+                       $_SESSION['sc_session']['SC_parm_violation'] = true;
+                  }
+              }
+               if (!in_array(strtolower($nmgp_var), $this->scSajaxReservedWords)) {
+                   if (isset($this->sc_conv_var[$nmgp_var]))
+                   {
+                       $nmgp_var = $this->sc_conv_var[$nmgp_var];
+                   }
+                   elseif (isset($this->sc_conv_var[strtolower($nmgp_var)]))
+                   {
+                       $nmgp_var = $this->sc_conv_var[strtolower($nmgp_var)];
+                   }
+               }
+               $nmgp_val = NM_decode_input($nmgp_val);
+               $this->$nmgp_var = $nmgp_val;
+          }
+      }
+      if (isset($SC_lig_apl_orig) && !$Sc_lig_md5 && (!isset($nmgp_parms) || ($nmgp_parms != "SC_null" && substr($nmgp_parms, 0, 8) != "OrScLink")))
+      {
+          $_SESSION['sc_session']['SC_parm_violation'] = true;
+      }
+      if (isset($nmgp_parms) && $nmgp_parms == "SC_null")
+      {
+          $nmgp_parms = "";
+      }
+      if (isset($this->nmgp_opcao) && $this->nmgp_opcao == "reload_novo") {
+          $_POST['nmgp_opcao'] = "novo";
+          $this->nmgp_opcao    = "novo";
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['opcao']   = "novo";
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['opc_ant'] = "inicio";
+      }
+      if (isset($_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['embutida_parms']))
+      { 
+          $this->nmgp_parms = $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['embutida_parms'];
+          unset($_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['embutida_parms']);
+      } 
+      if (isset($this->nmgp_parms) && !empty($this->nmgp_parms)) 
+      { 
+          if (isset($_SESSION['nm_aba_bg_color'])) 
+          { 
+              unset($_SESSION['nm_aba_bg_color']);
+          }   
+          $nmgp_parms = str_replace("@aspass@", "'", $this->nmgp_parms);
+          $nmgp_parms = str_replace("*scout", "?@?", $nmgp_parms);
+          $nmgp_parms = str_replace("*scin", "?#?", $nmgp_parms);
+          $todox = str_replace("?#?@?@?", "?#?@ ?@?", $nmgp_parms);
+          $todo  = explode("?@?", $todox);
+          $ix = 0;
+          while (!empty($todo[$ix]))
+          {
+             $cadapar = explode("?#?", $todo[$ix]);
+             if (1 < sizeof($cadapar))
+             {
+                if (substr($cadapar[0], 0, 11) == "SC_glo_par_")
+                {
+                    $cadapar[0] = substr($cadapar[0], 11);
+                    $cadapar[1] = $_SESSION[$cadapar[1]];
+                }
+                 if (isset($this->sc_conv_var[$cadapar[0]]))
+                 {
+                     $cadapar[0] = $this->sc_conv_var[$cadapar[0]];
+                 }
+                 elseif (isset($this->sc_conv_var[strtolower($cadapar[0])]))
+                 {
+                     $cadapar[0] = $this->sc_conv_var[strtolower($cadapar[0])];
+                 }
+                 nm_limpa_str_form_unidade_relatorio($cadapar[1]);
+                 if ($cadapar[1] == "@ ") {$cadapar[1] = trim($cadapar[1]); }
+                 $Tmp_par = $cadapar[0];
+                 $this->$Tmp_par = $cadapar[1];
+             }
+             $ix++;
+          }
+          if (isset($this->NM_where_filter_form))
+          {
+              $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['where_filter_form'] = $this->NM_where_filter_form;
+              unset($_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['total']);
+          }
+          if (isset($this->sc_redir_atualiz))
+          {
+              $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['sc_redir_atualiz'] = $this->sc_redir_atualiz;
+          }
+          if (isset($this->sc_redir_insert))
+          {
+              $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['sc_redir_insert'] = $this->sc_redir_insert;
+          }
+      } 
+      elseif (isset($script_case_init) && !empty($script_case_init) && isset($_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['parms']))
+      {
+          if ((!isset($this->nmgp_opcao) || ($this->nmgp_opcao != "incluir" && $this->nmgp_opcao != "alterar" && $this->nmgp_opcao != "excluir" && $this->nmgp_opcao != "novo" && $this->nmgp_opcao != "recarga" && $this->nmgp_opcao != "muda_form")) && (!isset($this->NM_ajax_opcao) || $this->NM_ajax_opcao == ""))
+          {
+              $todox = str_replace("?#?@?@?", "?#?@ ?@?", $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['parms']);
+              $todo  = explode("?@?", $todox);
+              $ix = 0;
+              while (!empty($todo[$ix]))
+              {
+                 $cadapar = explode("?#?", $todo[$ix]);
+                 if (substr($cadapar[0], 0, 11) == "SC_glo_par_")
+                 {
+                     $cadapar[0] = substr($cadapar[0], 11);
+                     $cadapar[1] = $_SESSION[$cadapar[1]];
+                 }
+                 if ($cadapar[1] == "@ ") {$cadapar[1] = trim($cadapar[1]); }
+                 $Tmp_par = $cadapar[0];
+                 $this->$Tmp_par = $cadapar[1];
+                 $ix++;
+              }
+          }
+      } 
+
+      if (isset($this->nm_run_menu) && $this->nm_run_menu == 1)
+      { 
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['nm_run_menu'] = 1;
+      } 
+      if (!$this->NM_ajax_flag && 'autocomp_' == substr($this->NM_ajax_opcao, 0, 9))
+      {
+          $this->NM_ajax_flag = true;
+      }
+
+      $dir_raiz          = strrpos($_SERVER['PHP_SELF'],"/") ;  
+      $dir_raiz          = substr($_SERVER['PHP_SELF'], 0, $dir_raiz + 1) ;  
+      if (isset($this->nm_evt_ret_edit) && '' != $this->nm_evt_ret_edit)
+      {
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup']     = true;
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup_cb']  = $this->nm_evt_ret_edit;
+          $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup_row'] = isset($this->nm_evt_ret_row) ? $this->nm_evt_ret_row : '';
+      }
+      if (isset($_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup']) && $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup'])
+      {
+          $this->lig_edit_lookup     = true;
+          $this->lig_edit_lookup_cb  = $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup_cb'];
+          $this->lig_edit_lookup_row = $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['lig_edit_lookup_row'];
+      }
+      if (!$this->Ini)
+      { 
+          $this->Ini = new form_unidade_relatorio_ini(); 
+          $this->Ini->init();
+          $this->nm_data = new nm_data("pt_br");
+          $this->app_is_initializing = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['initialize'];
+      } 
+      else 
+      { 
+         $this->nm_data = new nm_data("pt_br");
+      } 
+      $_SESSION['sc_session'][$script_case_init]['form_unidade_relatorio']['upload_field_info'] = array();
+
+      unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue']);
+      $this->Change_Menu = false;
+      $run_iframe = (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe']) && ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "R")) ? true : false;
+      if (!$run_iframe && isset($_SESSION['scriptcase']['menu_atual']) && !$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_call'] && (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_outra_jan']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_outra_jan']))
+      {
+          $this->sc_init_menu = "x";
+          if (isset($_SESSION['scriptcase'][$_SESSION['scriptcase']['menu_atual']]['sc_init']['form_unidade_relatorio']))
+          {
+              $this->sc_init_menu = $_SESSION['scriptcase'][$_SESSION['scriptcase']['menu_atual']]['sc_init']['form_unidade_relatorio'];
+          }
+          elseif (isset($_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']]))
+          {
+              foreach ($_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']] as $init => $resto)
+              {
+                  if ($this->Ini->sc_page == $init)
+                  {
+                      $this->sc_init_menu = $init;
+                      break;
+                  }
+              }
+          }
+          if ($this->Ini->sc_page == $this->sc_init_menu && !isset($_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']][$this->sc_init_menu]['form_unidade_relatorio']))
+          {
+               $_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']][$this->sc_init_menu]['form_unidade_relatorio']['link'] = $this->Ini->sc_protocolo . $this->Ini->server . $this->Ini->path_link . "" . SC_dir_app_name('form_unidade_relatorio') . "/";
+               $_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']][$this->sc_init_menu]['form_unidade_relatorio']['label'] = "CONDIÇÕES CONTRATUAIS DE RESPONSABILIDADE DA UNIDADE PENAL";
+               $this->Change_Menu = true;
+          }
+          elseif ($this->Ini->sc_page == $this->sc_init_menu)
+          {
+              $achou = false;
+              foreach ($_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']][$this->sc_init_menu] as $apl => $parms)
+              {
+                  if ($apl == "form_unidade_relatorio")
+                  {
+                      $achou = true;
+                  }
+                  elseif ($achou)
+                  {
+                      unset($_SESSION['scriptcase']['menu_apls'][$_SESSION['scriptcase']['menu_atual']][$this->sc_init_menu][$apl]);
+                      $this->Change_Menu = true;
+                  }
+              }
+          }
+      }
+      if (!function_exists("nmButtonOutput"))
+      {
+          include_once($this->Ini->path_lib_php . "nm_gp_config_btn.php");
+      }
+      include("../_lib/css/" . $this->Ini->str_schema_all . "_form.php");
+      $this->Ini->Str_btn_form    = trim($str_button);
+      include($this->Ini->path_btn . $this->Ini->Str_btn_form . '/' . $this->Ini->Str_btn_form . $_SESSION['scriptcase']['reg_conf']['css_dir'] . '.php');
+      $_SESSION['scriptcase']['css_form_help'] = '../_lib/css/' . $this->Ini->str_schema_all . "_form.css";
+      $_SESSION['scriptcase']['css_form_help_dir'] = '../_lib/css/' . $this->Ini->str_schema_all . "_form" . $_SESSION['scriptcase']['reg_conf']['css_dir'] . ".css";
+      $this->Db = $this->Ini->Db; 
+      $this->Ini->str_google_fonts = isset($str_google_fonts)?$str_google_fonts:'';
+      $this->Ini->Img_sep_form    = "/" . trim($str_toolbar_separator);
+      $this->Ini->Color_bg_ajax   = !isset($str_ajax_bg)         || "" == trim($str_ajax_bg)         ? "#000" : $str_ajax_bg;
+      $this->Ini->Border_c_ajax   = !isset($str_ajax_border_c)   || "" == trim($str_ajax_border_c)   ? ""     : $str_ajax_border_c;
+      $this->Ini->Border_s_ajax   = !isset($str_ajax_border_s)   || "" == trim($str_ajax_border_s)   ? ""     : $str_ajax_border_s;
+      $this->Ini->Border_w_ajax   = !isset($str_ajax_border_w)   || "" == trim($str_ajax_border_w)   ? ""     : $str_ajax_border_w;
+      $this->Ini->Block_img_exp   = !isset($str_block_exp)       || "" == trim($str_block_exp)       ? ""     : $str_block_exp;
+      $this->Ini->Block_img_col   = !isset($str_block_col)       || "" == trim($str_block_col)       ? ""     : $str_block_col;
+      $this->Ini->Msg_ico_title   = !isset($str_msg_ico_title)   || "" == trim($str_msg_ico_title)   ? ""     : $str_msg_ico_title;
+      $this->Ini->Msg_ico_body    = !isset($str_msg_ico_body)    || "" == trim($str_msg_ico_body)    ? ""     : $str_msg_ico_body;
+      $this->Ini->Err_ico_title   = !isset($str_err_ico_title)   || "" == trim($str_err_ico_title)   ? ""     : $str_err_ico_title;
+      $this->Ini->Err_ico_body    = !isset($str_err_ico_body)    || "" == trim($str_err_ico_body)    ? ""     : $str_err_ico_body;
+      $this->Ini->Cal_ico_back    = !isset($str_cal_ico_back)    || "" == trim($str_cal_ico_back)    ? ""     : $str_cal_ico_back;
+      $this->Ini->Cal_ico_for     = !isset($str_cal_ico_for)     || "" == trim($str_cal_ico_for)     ? ""     : $str_cal_ico_for;
+      $this->Ini->Cal_ico_close   = !isset($str_cal_ico_close)   || "" == trim($str_cal_ico_close)   ? ""     : $str_cal_ico_close;
+      $this->Ini->Tab_space       = !isset($str_tab_space)       || "" == trim($str_tab_space)       ? ""     : $str_tab_space;
+      $this->Ini->Bubble_tail     = !isset($str_bubble_tail)     || "" == trim($str_bubble_tail)     ? ""     : $str_bubble_tail;
+      $this->Ini->Label_sort_pos  = !isset($str_label_sort_pos)  || "" == trim($str_label_sort_pos)  ? ""     : $str_label_sort_pos;
+      $this->Ini->Label_sort      = !isset($str_label_sort)      || "" == trim($str_label_sort)      ? ""     : $str_label_sort;
+      $this->Ini->Label_sort_asc  = !isset($str_label_sort_asc)  || "" == trim($str_label_sort_asc)  ? ""     : $str_label_sort_asc;
+      $this->Ini->Label_sort_desc = !isset($str_label_sort_desc) || "" == trim($str_label_sort_desc) ? ""     : $str_label_sort_desc;
+      $this->Ini->Img_status_ok       = !isset($str_img_status_ok)  || "" == trim($str_img_status_ok)   ? ""     : $str_img_status_ok;
+      $this->Ini->Img_status_err      = !isset($str_img_status_err) || "" == trim($str_img_status_err)  ? ""     : $str_img_status_err;
+      $this->Ini->Css_status          = "scFormInputError";
+      $this->Ini->Css_status_pwd_box  = "scFormInputErrorPwdBox";
+      $this->Ini->Css_status_pwd_text = "scFormInputErrorPwdText";
+      $this->Ini->Error_icon_span      = !isset($str_error_icon_span)  || "" == trim($str_error_icon_span)  ? false  : "message" == $str_error_icon_span;
+      $this->Ini->Img_qs_search        = !isset($img_qs_search)        || "" == trim($img_qs_search)        ? "scriptcase__NM__qs_lupa.png"  : $img_qs_search;
+      $this->Ini->Img_qs_clean         = !isset($img_qs_clean)         || "" == trim($img_qs_clean)         ? "scriptcase__NM__qs_close.png" : $img_qs_clean;
+      $this->Ini->Str_qs_image_padding = !isset($str_qs_image_padding) || "" == trim($str_qs_image_padding) ? "0"                            : $str_qs_image_padding;
+      $this->Ini->App_div_tree_img_col = trim($app_div_str_tree_col);
+      $this->Ini->App_div_tree_img_exp = trim($app_div_str_tree_exp);
+      $this->Ini->form_table_width     = isset($str_form_table_width) && '' != trim($str_form_table_width) ? $str_form_table_width : '';
+
+        $this->classes_100perc_fields['table'] = '';
+        $this->classes_100perc_fields['input'] = '';
+        $this->classes_100perc_fields['span_input'] = '';
+        $this->classes_100perc_fields['span_select'] = '';
+        $this->classes_100perc_fields['style_category'] = '';
+        $this->classes_100perc_fields['keep_field_size'] = true;
+
+
+
+      $_SESSION['scriptcase']['error_icon']['form_unidade_relatorio']  = "<img src=\"" . $this->Ini->path_icones . "/scriptcase__NM__btn__NM__scriptcase9_Lemon__NM__nm_scriptcase9_Lemon_error.png\" style=\"border-width: 0px\" align=\"top\">&nbsp;";
+      $_SESSION['scriptcase']['error_close']['form_unidade_relatorio'] = "<td>" . nmButtonOutput($this->arr_buttons, "berrm_clse", "document.getElementById('id_error_display_fixed').style.display = 'none'; document.getElementById('id_error_message_fixed').innerHTML = ''; return false", "document.getElementById('id_error_display_fixed').style.display = 'none'; document.getElementById('id_error_message_fixed').innerHTML = ''; return false", "", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "") . "</td>";
+
+      $this->Embutida_proc = isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_proc']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_proc'] : $this->Embutida_proc;
+      $this->Embutida_form = isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_form']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_form'] : $this->Embutida_form;
+      $this->Embutida_call = isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_call']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_call'] : $this->Embutida_call;
+
+      $this->form_3versions_single = false;
+
+       $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['table_refresh'] = false;
+
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit'])
+      {
+          $this->Grid_editavel = ('on' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit']) ? true : false;
+      }
+      if (isset($this->Grid_editavel) && $this->Grid_editavel)
+      {
+          $this->Embutida_form  = true;
+          $this->Embutida_ronly = true;
+      }
+      $this->Embutida_multi = false;
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_multi']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_multi'])
+      {
+          $this->Grid_editavel  = false;
+          $this->Embutida_form  = false;
+          $this->Embutida_ronly = false;
+          $this->Embutida_multi = true;
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_tp_pag']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_tp_pag'])
+      {
+          $this->form_paginacao = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_tp_pag'];
+      }
+
+      if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_form']) || '' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_form'])
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_form'] = $this->Embutida_form;
+      }
+      if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit']) || '' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit'])
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit'] = $this->Grid_editavel ? 'on' : 'off';
+      }
+      if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit']) || '' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit'])
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_grid_edit'] = $this->Embutida_call;
+      }
+
+      $this->Ini->cor_grid_par = $this->Ini->cor_grid_impar;
+      $this->nm_location = $this->Ini->sc_protocolo . $this->Ini->server . $dir_raiz; 
+      $this->nmgp_url_saida  = $nm_url_saida;
+      $this->nmgp_form_show  = "on";
+      $this->nmgp_form_empty = false;
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_valida.php", "C", "NM_Valida") ; 
+      $teste_validade = new NM_Valida ;
+
+      $this->loadFieldConfig();
+
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['first_time'])
+      {
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['new']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage']);
+          unset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto']);
+      }
+      $this->NM_cancel_return_new = (isset($this->NM_cancel_return_new) && $this->NM_cancel_return_new == 1) ? "1" : "";
+      $this->NM_cancel_insert_new = ((isset($this->NM_cancel_insert_new) && $this->NM_cancel_insert_new == 1) || $this->NM_cancel_return_new == 1) ? "document.F5.action='" . $nm_url_saida . "';" : "";
+      if (isset($this->NM_btn_insert) && '' != $this->NM_btn_insert && (!isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert']) || '' == $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert']))
+      {
+          if ('N' == $this->NM_btn_insert)
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert'] = 'off';
+          }
+          else
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert'] = 'on';
+          }
+      }
+      if (isset($this->NM_btn_new) && 'N' == $this->NM_btn_new)
+      {
+          $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['new'] = 'off';
+      }
+      if (isset($this->NM_btn_update) && '' != $this->NM_btn_update && (!isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['update']) || '' == $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['update']))
+      {
+          if ('N' == $this->NM_btn_update)
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update'] = 'off';
+          }
+          else
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update'] = 'on';
+          }
+      }
+      if (isset($this->NM_btn_delete) && '' != $this->NM_btn_delete && (!isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['delete']) || '' == $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['delete']))
+      {
+          if ('N' == $this->NM_btn_delete)
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete'] = 'off';
+          }
+          else
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete'] = 'on';
+          }
+      }
+      if (isset($this->NM_btn_navega) && '' != $this->NM_btn_navega)
+      {
+          if ('N' == $this->NM_btn_navega)
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first']     = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back']      = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward']   = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last']      = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch']   = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch'] = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary']   = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage']   = 'off';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto']      = 'off';
+              $this->Nav_permite_ava = false;
+              $this->Nav_permite_ret = false;
+          }
+          else
+          {
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first']     = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back']      = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward']   = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last']      = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch']   = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch'] = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary']   = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage']   = 'on';
+              $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto']      = 'on';
+          }
+      }
+
+      $this->nmgp_botoes['cancel'] = "on";
+      $this->nmgp_botoes['exit'] = "on";
+      $this->nmgp_botoes['new']  = "off";
+      $this->nmgp_botoes['copy'] = "off";
+      $this->nmgp_botoes['insert'] = "off";
+      $this->nmgp_botoes['update'] = "on";
+      $this->nmgp_botoes['delete'] = "off";
+      $this->nmgp_botoes['first'] = "off";
+      $this->nmgp_botoes['back'] = "off";
+      $this->nmgp_botoes['forward'] = "off";
+      $this->nmgp_botoes['last'] = "off";
+      $this->nmgp_botoes['summary'] = "off";
+      $this->nmgp_botoes['navpage'] = "off";
+      $this->nmgp_botoes['goto'] = "off";
+      $this->nmgp_botoes['qtline'] = "off";
+      $this->nmgp_botoes['reload'] = "off";
+      if (isset($this->NM_btn_cancel) && 'N' == $this->NM_btn_cancel)
+      {
+          $this->nmgp_botoes['cancel'] = "off";
+      }
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_orig'] = "";
+      if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_pesq']))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_pesq'] = "";
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_pesq_filtro'] = "";
+      }
+      $this->sc_where_orig   = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_orig'];
+      $this->sc_where_atual  = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_pesq'];
+      $this->sc_where_filtro = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_pesq_filtro'];
+      if ($this->NM_ajax_flag && 'event_' == substr($this->NM_ajax_opcao, 0, 6)) {
+          $this->nmgp_botoes = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['buttonStatus'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['iframe_filtro']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['iframe_filtro'] == "S")
+      {
+          $this->nmgp_botoes['exit'] = "off";
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['btn_display']) && !empty($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['btn_display']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['btn_display'] as $NM_cada_btn => $NM_cada_opc)
+          {
+              $this->nmgp_botoes[$NM_cada_btn] = $NM_cada_opc;
+          }
+      }
+
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert'] != '')
+      {
+          $this->nmgp_botoes['new']    = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert'];
+          $this->nmgp_botoes['insert'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['insert'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['new']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['new'] != '')
+      {
+          $this->nmgp_botoes['new']    = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['new'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update'] != '')
+      {
+          $this->nmgp_botoes['update'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['update'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete'] != '')
+      {
+          $this->nmgp_botoes['delete'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['delete'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first'] != '')
+      {
+          $this->nmgp_botoes['first'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['first'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back'] != '')
+      {
+          $this->nmgp_botoes['back'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['back'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward'] != '')
+      {
+          $this->nmgp_botoes['forward'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['forward'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last'] != '')
+      {
+          $this->nmgp_botoes['last'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['last'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch'] != '')
+      {
+          $this->nmgp_botoes['qsearch'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['qsearch'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch'] != '')
+      {
+          $this->nmgp_botoes['dynsearch'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['dynsearch'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary'] != '')
+      {
+          $this->nmgp_botoes['summary'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['summary'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage'] != '')
+      {
+          $this->nmgp_botoes['navpage'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['navpage'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto']) && $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto'] != '')
+      {
+          $this->nmgp_botoes['goto'] = $_SESSION['scriptcase']['sc_apl_conf_lig']['form_unidade_relatorio']['goto'];
+      }
+
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_insert']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_insert'] != '')
+      {
+          $this->nmgp_botoes['new']    = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_insert'];
+          $this->nmgp_botoes['insert'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_insert'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_update']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_update'] != '')
+      {
+          $this->nmgp_botoes['update'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_update'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_delete']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_delete'] != '')
+      {
+          $this->nmgp_botoes['delete'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_delete'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'] != '')
+      {
+          $this->nmgp_botoes['first']   = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'];
+          $this->nmgp_botoes['back']    = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'];
+          $this->nmgp_botoes['forward'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'];
+          $this->nmgp_botoes['last']    = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'];
+      }
+
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['under_dashboard']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['under_dashboard'] && !$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['maximized']) {
+          $tmpDashboardApp = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['dashboard_app'];
+          if (isset($_SESSION['scriptcase']['dashboard_toolbar'][$tmpDashboardApp]['form_unidade_relatorio'])) {
+              $tmpDashboardButtons = $_SESSION['scriptcase']['dashboard_toolbar'][$tmpDashboardApp]['form_unidade_relatorio'];
+
+              $this->nmgp_botoes['update']     = $tmpDashboardButtons['form_update']    ? 'on' : 'off';
+              $this->nmgp_botoes['new']        = $tmpDashboardButtons['form_insert']    ? 'on' : 'off';
+              $this->nmgp_botoes['insert']     = $tmpDashboardButtons['form_insert']    ? 'on' : 'off';
+              $this->nmgp_botoes['delete']     = $tmpDashboardButtons['form_delete']    ? 'on' : 'off';
+              $this->nmgp_botoes['copy']       = $tmpDashboardButtons['form_copy']      ? 'on' : 'off';
+              $this->nmgp_botoes['first']      = $tmpDashboardButtons['form_navigate']  ? 'on' : 'off';
+              $this->nmgp_botoes['back']       = $tmpDashboardButtons['form_navigate']  ? 'on' : 'off';
+              $this->nmgp_botoes['last']       = $tmpDashboardButtons['form_navigate']  ? 'on' : 'off';
+              $this->nmgp_botoes['forward']    = $tmpDashboardButtons['form_navigate']  ? 'on' : 'off';
+              $this->nmgp_botoes['navpage']    = $tmpDashboardButtons['form_navpage']   ? 'on' : 'off';
+              $this->nmgp_botoes['goto']       = $tmpDashboardButtons['form_goto']      ? 'on' : 'off';
+              $this->nmgp_botoes['qtline']     = $tmpDashboardButtons['form_lineqty']   ? 'on' : 'off';
+              $this->nmgp_botoes['summary']    = $tmpDashboardButtons['form_summary']   ? 'on' : 'off';
+              $this->nmgp_botoes['qsearch']    = $tmpDashboardButtons['form_qsearch']   ? 'on' : 'off';
+              $this->nmgp_botoes['dynsearch']  = $tmpDashboardButtons['form_dynsearch'] ? 'on' : 'off';
+              $this->nmgp_botoes['reload']     = $tmpDashboardButtons['form_reload']    ? 'on' : 'off';
+          }
+      }
+
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert']) && $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert'] != '')
+      {
+          $this->nmgp_botoes['new']    = $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert'];
+          $this->nmgp_botoes['insert'] = $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['insert'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['update']) && $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['update'] != '')
+      {
+          $this->nmgp_botoes['update'] = $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['update'];
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['delete']) && $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['delete'] != '')
+      {
+          $this->nmgp_botoes['delete'] = $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['delete'];
+      }
+
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_display']) && !empty($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_display']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_display'] as $NM_cada_field => $NM_cada_opc)
+          {
+              $this->nmgp_cmp_hidden[$NM_cada_field] = $NM_cada_opc;
+              $this->NM_ajax_info['fieldDisplay'][$NM_cada_field] = $NM_cada_opc;
+          }
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_readonly']) && !empty($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_readonly']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['field_readonly'] as $NM_cada_field => $NM_cada_opc)
+          {
+              $this->nmgp_cmp_readonly[$NM_cada_field] = "on";
+              $this->NM_ajax_info['readOnly'][$NM_cada_field] = $NM_cada_opc;
+          }
+      }
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['exit']) && $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['exit'] != '')
+      {
+          $_SESSION['scriptcase']['sc_url_saida'][$this->Ini->sc_page]       = $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['exit'];
+          $_SESSION['scriptcase']['sc_force_url_saida'][$this->Ini->sc_page] = true;
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form']))
+      {
+          $this->nmgp_dados_form = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form'];
+          if (!isset($this->rel_id)){$this->rel_id = $this->nmgp_dados_form['rel_id'];} 
+          if (!isset($this->sol_id)){$this->sol_id = $this->nmgp_dados_form['sol_id'];} 
+          if (!isset($this->rel_data)){$this->rel_data = $this->nmgp_dados_form['rel_data'];} 
+      }
+      $glo_senha_protect = (isset($_SESSION['scriptcase']['glo_senha_protect'])) ? $_SESSION['scriptcase']['glo_senha_protect'] : "S";
+      $this->aba_iframe = false;
+      if (isset($_SESSION['scriptcase']['sc_aba_iframe']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_aba_iframe'] as $aba => $apls_aba)
+          {
+              if (in_array("form_unidade_relatorio", $apls_aba))
+              {
+                  $this->aba_iframe = true;
+                  break;
+              }
+          }
+      }
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['iframe_menu'] && (!isset($_SESSION['scriptcase']['menu_mobile']) || empty($_SESSION['scriptcase']['menu_mobile'])))
+      {
+          $this->aba_iframe = true;
+      }
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_gp_limpa.php", "F", "nm_limpa_valor") ; 
+      $this->Ini->sc_Include($this->Ini->path_libs . "/nm_gc.php", "F", "nm_gc") ; 
+      $_SESSION['scriptcase']['sc_tab_meses']['int'] = array(
+                                      $this->Ini->Nm_lang['lang_mnth_janu'],
+                                      $this->Ini->Nm_lang['lang_mnth_febr'],
+                                      $this->Ini->Nm_lang['lang_mnth_marc'],
+                                      $this->Ini->Nm_lang['lang_mnth_apri'],
+                                      $this->Ini->Nm_lang['lang_mnth_mayy'],
+                                      $this->Ini->Nm_lang['lang_mnth_june'],
+                                      $this->Ini->Nm_lang['lang_mnth_july'],
+                                      $this->Ini->Nm_lang['lang_mnth_augu'],
+                                      $this->Ini->Nm_lang['lang_mnth_sept'],
+                                      $this->Ini->Nm_lang['lang_mnth_octo'],
+                                      $this->Ini->Nm_lang['lang_mnth_nove'],
+                                      $this->Ini->Nm_lang['lang_mnth_dece']);
+      $_SESSION['scriptcase']['sc_tab_meses']['abr'] = array(
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_janu'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_febr'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_marc'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_apri'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_mayy'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_june'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_july'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_augu'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_sept'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_octo'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_nove'],
+                                      $this->Ini->Nm_lang['lang_shrt_mnth_dece']);
+      $_SESSION['scriptcase']['sc_tab_dias']['int'] = array(
+                                      $this->Ini->Nm_lang['lang_days_sund'],
+                                      $this->Ini->Nm_lang['lang_days_mond'],
+                                      $this->Ini->Nm_lang['lang_days_tued'],
+                                      $this->Ini->Nm_lang['lang_days_wend'],
+                                      $this->Ini->Nm_lang['lang_days_thud'],
+                                      $this->Ini->Nm_lang['lang_days_frid'],
+                                      $this->Ini->Nm_lang['lang_days_satd']);
+      $_SESSION['scriptcase']['sc_tab_dias']['abr'] = array(
+                                      $this->Ini->Nm_lang['lang_shrt_days_sund'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_mond'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_tued'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_wend'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_thud'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_frid'],
+                                      $this->Ini->Nm_lang['lang_shrt_days_satd']);
+      nm_gc($this->Ini->path_libs);
+      $this->Ini->Gd_missing  = true;
+      if(function_exists("getProdVersion"))
+      {
+         $_SESSION['scriptcase']['sc_prod_Version'] = str_replace(".", "", getProdVersion($this->Ini->path_libs));
+         if(function_exists("gd_info"))
+         {
+            $this->Ini->Gd_missing = false;
+         }
+      }
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_trata_img.php", "C", "nm_trata_img") ; 
+
+      if (is_file($this->Ini->path_aplicacao . 'form_unidade_relatorio_help.txt'))
+      {
+          $arr_link_webhelp = file($this->Ini->path_aplicacao . 'form_unidade_relatorio_help.txt');
+          if ($arr_link_webhelp)
+          {
+              foreach ($arr_link_webhelp as $str_link_webhelp)
+              {
+                  $str_link_webhelp = trim($str_link_webhelp);
+                  if ('form:' == substr($str_link_webhelp, 0, 5))
+                  {
+                      $arr_link_parts = explode(':', $str_link_webhelp);
+                      if ('' != $arr_link_parts[1] && is_file($this->Ini->root . $this->Ini->path_help . $arr_link_parts[1]))
+                      {
+                          $this->url_webhelp = $this->Ini->path_help . $arr_link_parts[1];
+                      }
+                  }
+              }
+          }
+      }
+
+      if (is_dir($this->Ini->path_aplicacao . 'img'))
+      {
+          $Res_dir_img = @opendir($this->Ini->path_aplicacao . 'img');
+          if ($Res_dir_img)
+          {
+              while (FALSE !== ($Str_arquivo = @readdir($Res_dir_img))) 
+              {
+                 if (@is_file($this->Ini->path_aplicacao . 'img/' . $Str_arquivo) && '.' != $Str_arquivo && '..' != $this->Ini->path_aplicacao . 'img/' . $Str_arquivo)
+                 {
+                     @unlink($this->Ini->path_aplicacao . 'img/' . $Str_arquivo);
+                 }
+              }
+          }
+          @closedir($Res_dir_img);
+          rmdir($this->Ini->path_aplicacao . 'img');
+      }
+
+      if ($this->Embutida_proc)
+      { 
+          require_once($this->Ini->path_embutida . 'form_unidade_relatorio/form_unidade_relatorio_erro.class.php');
+      }
+      else
+      { 
+          require_once($this->Ini->path_aplicacao . "form_unidade_relatorio_erro.class.php"); 
+      }
+      $this->Erro      = new form_unidade_relatorio_erro();
+      $this->Erro->Ini = $this->Ini;
+      $this->proc_fast_search = false;
+      if ((!isset($nm_opc_lookup) || $nm_opc_lookup != "lookup") && (!isset($nm_opc_php) || $nm_opc_php != "formphp"))
+      { 
+         if (empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao']))
+         { 
+             if ($this->rel_id != "")   
+             { 
+                 $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = "igual" ;  
+             }   
+         }   
+      } 
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao']) && empty($this->nmgp_refresh_fields))
+      {
+          $this->nmgp_opcao = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'];  
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = "" ;  
+          if ($this->nmgp_opcao == "edit_novo")  
+          {
+             $this->nmgp_opcao = "novo";
+             $this->nm_flag_saida_novo = "S";
+          }
+      } 
+      $this->nm_Start_new = false;
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['start']) && $_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['start'] == 'new')
+      {
+          $this->nmgp_opcao = "novo";
+          $this->nm_Start_new = true;
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = "novo";
+          unset($_SESSION['scriptcase']['sc_apl_conf']['form_unidade_relatorio']['start']);
+      }
+      if ($this->nmgp_opcao == "igual")  
+      {
+          $this->nmgp_opc_ant = $this->nmgp_opcao;
+      } 
+      else
+      {
+          $this->nmgp_opc_ant = (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_ant'])) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_ant'] : "";
+      } 
+      if ($this->nmgp_opcao == "recarga" || $this->nmgp_opcao == "muda_form")  
+      {
+          $this->nmgp_botoes = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['botoes'];
+          $this->Nav_permite_ret = 0 != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'];
+          $this->Nav_permite_ava = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final'];
+      }
+      else
+      {
+      }
+      $this->nm_flag_iframe = false;
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form'])) 
+      {
+         $this->nmgp_dados_form = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form'];
+      }
+      if ($this->nmgp_opcao == "edit_novo")  
+      {
+          $this->nmgp_opcao = "novo";
+          $this->nm_flag_saida_novo = "S";
+      }
+//
+      $this->NM_case_insensitive = false;
+      $this->sc_evento = $this->nmgp_opcao;
+      if (!isset($this->NM_ajax_flag) || ('validate_' != substr($this->NM_ajax_opcao, 0, 9) && 'add_new_line' != $this->NM_ajax_opcao && 'autocomp_' != substr($this->NM_ajax_opcao, 0, 9)))
+      {
+      $_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'on';
+if (isset($this->NM_ajax_flag) && $this->NM_ajax_flag)
+{
+    $original_info_jor = $this->info_jor;
+    $original_info_tra = $this->info_tra;
+    $original_rel_area = $this->rel_area;
+    $original_rel_local_identificacao = $this->rel_local_identificacao;
+}
+  $this->nmgp_cmp_hidden["info_jor"] = "off"; $this->NM_ajax_info['fieldDisplay']['info_jor'] = 'off';
+$this->nmgp_cmp_hidden["info_tra"] = "off"; $this->NM_ajax_info['fieldDisplay']['info_tra'] = 'off';
+$this->nmgp_cmp_hidden["rel_area"] = "off"; $this->NM_ajax_info['fieldDisplay']['rel_area'] = 'off';
+$this->nmgp_cmp_hidden["rel_local_identificacao"] = "off"; $this->NM_ajax_info['fieldDisplay']['rel_local_identificacao'] = 'off';
+if (isset($this->NM_ajax_flag) && $this->NM_ajax_flag)
+{
+    if (($original_info_jor != $this->info_jor || (isset($bFlagRead_info_jor) && $bFlagRead_info_jor)))
+    {
+        $this->ajax_return_values_info_jor(true);
+    }
+    if (($original_info_tra != $this->info_tra || (isset($bFlagRead_info_tra) && $bFlagRead_info_tra)))
+    {
+        $this->ajax_return_values_info_tra(true);
+    }
+    if (($original_rel_area != $this->rel_area || (isset($bFlagRead_rel_area) && $bFlagRead_rel_area)))
+    {
+        $this->ajax_return_values_rel_area(true);
+    }
+    if (($original_rel_local_identificacao != $this->rel_local_identificacao || (isset($bFlagRead_rel_local_identificacao) && $bFlagRead_rel_local_identificacao)))
+    {
+        $this->ajax_return_values_rel_local_identificacao(true);
+    }
+}
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off'; 
+      }
+            if ('ajax_check_file' == $this->nmgp_opcao ){
+                 ob_start(); 
+                 include_once("../_lib/lib/php/nm_api.php"); 
+            switch( $_POST['rsargs'] ){
+               default:
+                   echo 0;exit;
+               break;
+               }
+
+            $out1_img_cache = $_SESSION['scriptcase']['form_unidade_relatorio']['glo_nm_path_imag_temp'] . $file_name;
+            $orig_img = $_SESSION['scriptcase']['form_unidade_relatorio']['glo_nm_path_imag_temp']. '/sc_'.md5(date('YmdHis').basename($_POST['AjaxCheckImg'])).'.gif';
+            copy($__file_download, $_SERVER['DOCUMENT_ROOT'].$orig_img);
+            echo $orig_img . '_@@NM@@_';            copy($__file_download, $_SERVER['DOCUMENT_ROOT'].$out1_img_cache);
+            $sc_obj_img = new nm_trata_img($_SERVER['DOCUMENT_ROOT'].$out1_img_cache, true);
+
+            if(!empty($img_width) && !empty($img_height)){
+                $sc_obj_img->setWidth($img_width);
+                $sc_obj_img->setHeight($img_height);
+            }
+                $sc_obj_img->setManterAspecto(true);
+            $sc_obj_img->createImg($_SERVER['DOCUMENT_ROOT'].$out1_img_cache);
+            echo $out1_img_cache;
+               exit;
+            }
+      if (isset($this->rel_segmento)) { $this->nm_limpa_alfa($this->rel_segmento); }
+      if (isset($this->rel_epi)) { $this->nm_limpa_alfa($this->rel_epi); }
+      if (isset($this->rel_area)) { $this->nm_limpa_alfa($this->rel_area); }
+      if (isset($this->rel_local_trabalho)) { $this->nm_limpa_alfa($this->rel_local_trabalho); }
+      if (isset($this->rel_local_identificacao)) { $this->nm_limpa_alfa($this->rel_local_identificacao); }
+      if (isset($this->rel_supervisores)) { $this->nm_limpa_alfa($this->rel_supervisores); }
+      if (isset($this->rel_jornada)) { $this->nm_limpa_alfa($this->rel_jornada); }
+      if (isset($this->rel_hr_entra_sai)) { $this->nm_limpa_alfa($this->rel_hr_entra_sai); }
+      if (isset($this->rel_hr_almoco)) { $this->nm_limpa_alfa($this->rel_hr_almoco); }
+      if (isset($this->rel_seguro)) { $this->nm_limpa_alfa($this->rel_seguro); }
+      if (isset($this->rel_fechamento)) { $this->nm_limpa_alfa($this->rel_fechamento); }
+      if (isset($this->rel_transporte)) { $this->nm_limpa_alfa($this->rel_transporte); }
+      if (isset($this->rel_alimentacao)) { $this->nm_limpa_alfa($this->rel_alimentacao); }
+      $Campos_Crit       = "";
+      $Campos_erro       = "";
+      $Campos_Falta      = array();
+      $Campos_Erros      = array();
+      $dir_raiz          = strrpos($_SERVER['PHP_SELF'],"/") ;  
+      $dir_raiz          =  substr($_SERVER['PHP_SELF'], 0, $dir_raiz + 1) ;  
+      $this->nm_location = $this->Ini->sc_protocolo . $this->Ini->server . $dir_raiz; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_edit'] = true;  
+     if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_select'])) 
+     {
+        $this->nmgp_dados_select = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_select'];
+     }
+   }
+
+   function loadFieldConfig()
+   {
+      $this->field_config = array();
+      //-- rel_area
+      $this->field_config['rel_area']               = array();
+      $this->field_config['rel_area']['symbol_grp'] = $_SESSION['scriptcase']['reg_conf']['grup_num'];
+      $this->field_config['rel_area']['symbol_fmt'] = $_SESSION['scriptcase']['reg_conf']['num_group_digit'];
+      $this->field_config['rel_area']['symbol_dec'] = $_SESSION['scriptcase']['reg_conf']['dec_num'];
+      $this->field_config['rel_area']['symbol_neg'] = $_SESSION['scriptcase']['reg_conf']['simb_neg'];
+      $this->field_config['rel_area']['format_neg'] = $_SESSION['scriptcase']['reg_conf']['neg_num'];
+      //-- rel_id
+      $this->field_config['rel_id']               = array();
+      $this->field_config['rel_id']['symbol_grp'] = $_SESSION['scriptcase']['reg_conf']['grup_num'];
+      $this->field_config['rel_id']['symbol_fmt'] = $_SESSION['scriptcase']['reg_conf']['num_group_digit'];
+      $this->field_config['rel_id']['symbol_dec'] = '';
+      $this->field_config['rel_id']['symbol_neg'] = $_SESSION['scriptcase']['reg_conf']['simb_neg'];
+      $this->field_config['rel_id']['format_neg'] = $_SESSION['scriptcase']['reg_conf']['neg_num'];
+      //-- rel_data
+      $this->field_config['rel_data']                 = array();
+      $this->field_config['rel_data']['date_format']  = $_SESSION['scriptcase']['reg_conf']['date_format'];
+      $this->field_config['rel_data']['date_sep']     = $_SESSION['scriptcase']['reg_conf']['date_sep'];
+      $this->field_config['rel_data']['date_display'] = "ddmmaaaa";
+      $this->new_date_format('DT', 'rel_data');
+   }
+
+   function controle()
+   {
+        global $nm_url_saida, $teste_validade, 
+               $glo_senha_protect, $nm_apl_dependente, $nm_form_submit, $sc_check_excl, $nm_opc_form_php, $nm_call_php, $nm_opc_lookup;
+
+
+      $this->ini_controle();
+
+      if ('' != $_SESSION['scriptcase']['change_regional_old'])
+      {
+          $_SESSION['scriptcase']['str_conf_reg'] = $_SESSION['scriptcase']['change_regional_old'];
+          $this->Ini->regionalDefault($_SESSION['scriptcase']['str_conf_reg']);
+          $this->loadFieldConfig();
+          $this->nm_tira_formatacao();
+
+          $_SESSION['scriptcase']['str_conf_reg'] = $_SESSION['scriptcase']['change_regional_new'];
+          $this->Ini->regionalDefault($_SESSION['scriptcase']['str_conf_reg']);
+          $this->loadFieldConfig();
+          $guarda_formatado = $this->formatado;
+          $this->nm_formatar_campos();
+          $this->formatado = $guarda_formatado;
+
+          $_SESSION['scriptcase']['change_regional_old'] = '';
+          $_SESSION['scriptcase']['change_regional_new'] = '';
+      }
+
+      if ($nm_form_submit == 1 && ($this->nmgp_opcao == 'inicio' || $this->nmgp_opcao == 'igual'))
+      {
+          $this->nm_tira_formatacao();
+      }
+      if (!$this->NM_ajax_flag || 'alterar' != $this->nmgp_opcao || 'submit_form' != $this->NM_ajax_opcao)
+      {
+      }
+//
+//-----> 
+//
+      if ($this->NM_ajax_flag && 'validate_' == substr($this->NM_ajax_opcao, 0, 9))
+      {
+          if ('validate_rel_segmento' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_segmento');
+          }
+          if ('validate_rel_epi' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_epi');
+          }
+          if ('validate_rel_local_trabalho' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_local_trabalho');
+          }
+          if ('validate_rel_area' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_area');
+          }
+          if ('validate_rel_local_identificacao' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_local_identificacao');
+          }
+          if ('validate_rel_supervisores' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_supervisores');
+          }
+          if ('validate_rel_jornada' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_jornada');
+          }
+          if ('validate_info_jor' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'info_jor');
+          }
+          if ('validate_rel_hr_entra_sai' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_hr_entra_sai');
+          }
+          if ('validate_rel_hr_almoco' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_hr_almoco');
+          }
+          if ('validate_rel_seguro' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_seguro');
+          }
+          if ('validate_rel_fechamento' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_fechamento');
+          }
+          if ('validate_rel_transporte' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_transporte');
+          }
+          if ('validate_info_tra' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'info_tra');
+          }
+          if ('validate_rel_alimentacao' == $this->NM_ajax_opcao)
+          {
+              $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros, 'rel_alimentacao');
+          }
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+      if ($this->NM_ajax_flag && 'event_' == substr($this->NM_ajax_opcao, 0, 6))
+      {
+          $this->nm_tira_formatacao();
+          if ('event_rel_jornada_onclick' == $this->NM_ajax_opcao)
+          {
+              $this->rel_jornada_onClick();
+          }
+          if ('event_rel_local_trabalho_onclick' == $this->NM_ajax_opcao)
+          {
+              $this->rel_local_trabalho_onClick();
+          }
+          if ('event_rel_transporte_onclick' == $this->NM_ajax_opcao)
+          {
+              $this->rel_transporte_onClick();
+          }
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+      if (isset($this->sc_inline_call) && 'Y' == $this->sc_inline_call)
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inline_form_seq'] = $this->sc_seq_row;
+          $this->nm_tira_formatacao();
+      }
+      if ($this->nmgp_opcao == "recarga" || $this->nmgp_opcao == "recarga_mobile" || $this->nmgp_opcao == "muda_form") 
+      {
+          $this->nm_tira_formatacao();
+          $nm_sc_sv_opcao = $this->nmgp_opcao; 
+          $this->nmgp_opcao = "nada"; 
+          $this->nm_acessa_banco();
+          if ($this->NM_ajax_flag)
+          {
+              $this->ajax_return_values();
+              form_unidade_relatorio_pack_ajax_response();
+              exit;
+          }
+          $this->nm_formatar_campos();
+          $this->nmgp_opcao = $nm_sc_sv_opcao; 
+          $this->nm_gera_html();
+          $this->NM_close_db(); 
+          $this->nmgp_opcao = ""; 
+          exit; 
+      }
+      if ($this->nmgp_opcao == "incluir" || $this->nmgp_opcao == "alterar" || $this->nmgp_opcao == "excluir") 
+      {
+          $this->Valida_campos($Campos_Crit, $Campos_Falta, $Campos_Erros) ; 
+          $_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off';
+          if ($Campos_Crit != "") 
+          {
+              $Campos_Crit = $this->Ini->Nm_lang['lang_errm_flds'] . ' ' . $Campos_Crit ; 
+          }
+          if ($Campos_Crit != "" || !empty($Campos_Falta) || $this->Campos_Mens_erro != "")
+          {
+              if ($this->NM_ajax_flag)
+              {
+                  form_unidade_relatorio_pack_ajax_response();
+                  exit;
+              }
+              $campos_erro = $this->Formata_Erros($Campos_Crit, $Campos_Falta, $Campos_Erros, 4);
+              $this->Campos_Mens_erro = ""; 
+              $this->Erro->mensagem(__FILE__, __LINE__, "critica", $campos_erro, '', true, true); 
+              $this->nmgp_opc_ant = $this->nmgp_opcao ; 
+              if ($this->nmgp_opcao == "incluir" && $nm_apl_dependente == 1) 
+              { 
+                  $this->nm_flag_saida_novo = "S";; 
+              }
+              if ($this->nmgp_opcao == "incluir") 
+              { 
+                  $GLOBALS["erro_incl"] = 1; 
+              }
+              $this->nmgp_opcao = "nada" ; 
+          }
+      }
+      elseif (isset($nm_form_submit) && 1 == $nm_form_submit && $this->nmgp_opcao != "menu_link" && $this->nmgp_opcao != "recarga_mobile")
+      {
+      }
+//
+      if ($this->nmgp_opcao != "nada")
+      {
+          $this->nm_acessa_banco();
+      }
+      else
+      {
+           if ($this->nmgp_opc_ant == "incluir") 
+           { 
+               $this->nm_proc_onload(false);
+           }
+           else
+           { 
+              $this->nm_guardar_campos();
+           }
+      }
+      if ($this->nmgp_opcao != "recarga" && $this->nmgp_opcao != "muda_form" && !$this->Apl_com_erro)
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['recarga'] = $this->nmgp_opcao;
+          $nm_url_saida_apl = $this->nm_location;
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_insert']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_insert'] == "ok")
+          {
+              if ($this->sc_evento == "insert" || ($this->nmgp_opc_ant == "novo" && $this->nmgp_opcao == "novo" && $this->sc_evento == "novo"))
+              {
+                  $this->NM_close_db(); 
+                  $this->nmgp_redireciona(2); 
+              }
+          }
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_atualiz']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_atualiz'] == "ok")
+          {
+              if ($this->sc_evento == "update")
+              {
+                  $this->NM_close_db(); 
+                  $this->nmgp_redireciona(2); 
+              }
+              if ($this->sc_evento == "delete")
+              {
+                  $this->NM_close_db(); 
+                  $this->nmgp_redireciona(2); 
+              }
+          }
+          if ($this->sc_evento == "update")
+          {
+              $this->NM_close_db(); 
+              $this->nmgp_redireciona_form($this->Ini->link_cns_solicitacao_unidade, $nm_url_saida_apl, ""); 
+          }
+      }
+      if ($this->NM_ajax_flag && 'navigate_form' == $this->NM_ajax_opcao)
+      {
+          $this->ajax_return_values();
+          $this->ajax_add_parameters();
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+      $this->nm_formatar_campos();
+      if ($this->NM_ajax_flag)
+      {
+          $this->NM_ajax_info['result'] = 'OK';
+          if ('alterar' == $this->NM_ajax_info['param']['nmgp_opcao'])
+          {
+              $this->NM_ajax_info['msgDisplay'] = NM_charset_to_utf8($this->Ini->Nm_lang['lang_othr_ajax_frmu']);
+          }
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+      $this->nm_gera_html();
+      $this->NM_close_db(); 
+      $this->nmgp_opcao = ""; 
+      if ($this->Change_Menu)
+      {
+          $apl_menu  = $_SESSION['scriptcase']['menu_atual'];
+          $Arr_rastro = array();
+          if (isset($_SESSION['scriptcase']['menu_apls'][$apl_menu][$this->sc_init_menu]) && count($_SESSION['scriptcase']['menu_apls'][$apl_menu][$this->sc_init_menu]) > 1)
+          {
+              foreach ($_SESSION['scriptcase']['menu_apls'][$apl_menu][$this->sc_init_menu] as $menu => $apls)
+              {
+                 $Arr_rastro[] = "'<a href=\"" . $apls['link'] . "?script_case_init=" . $this->sc_init_menu . "\" target=\"#NMIframe#\">" . $apls['label'] . "</a>'";
+              }
+              $ult_apl = count($Arr_rastro) - 1;
+              unset($Arr_rastro[$ult_apl]);
+              $rastro = implode(",", $Arr_rastro);
+?>
+  <script type="text/javascript">
+     link_atual = new Array (<?php echo $rastro ?>);
+     parent.writeFastMenu(link_atual);
+  </script>
+<?php
+          }
+          else
+          {
+?>
+  <script type="text/javascript">
+     parent.clearFastMenu();
+  </script>
+<?php
+          }
+      }
+   }
+  function html_export_print($nm_arquivo_html, $nmgp_password)
+  {
+      $Html_password = "";
+          $Arq_base  = $this->Ini->root . $this->Ini->path_imag_temp . $nm_arquivo_html;
+          $Parm_pass = ($Html_password != "") ? " -p" : "";
+          $Zip_name = "sc_prt_" . date("YmdHis") . "_" . rand(0, 1000) . "form_unidade_relatorio.zip";
+          $Arq_htm = $this->Ini->path_imag_temp . "/" . $Zip_name;
+          $Arq_zip = $this->Ini->root . $Arq_htm;
+          $Zip_f     = (FALSE !== strpos($Arq_zip, ' ')) ? " \"" . $Arq_zip . "\"" :  $Arq_zip;
+          $Arq_input = (FALSE !== strpos($Arq_base, ' ')) ? " \"" . $Arq_base . "\"" :  $Arq_base;
+           if (is_file($Arq_zip)) {
+               unlink($Arq_zip);
+           }
+           $str_zip = "";
+           if (FALSE !== strpos(strtolower(php_uname()), 'windows')) 
+           {
+               chdir($this->Ini->path_third . "/zip/windows");
+               $str_zip = "zip.exe " . strtoupper($Parm_pass) . " -j " . $Html_password . " " . $Zip_f . " " . $Arq_input;
+           }
+           elseif (FALSE !== strpos(strtolower(php_uname()), 'linux')) 
+           {
+                if (FALSE !== strpos(strtolower(php_uname()), 'i686')) 
+                {
+                    chdir($this->Ini->path_third . "/zip/linux-i386/bin");
+                }
+                else
+                {
+                    chdir($this->Ini->path_third . "/zip/linux-amd64/bin");
+                }
+               $str_zip = "./7za " . $Parm_pass . $Html_password . " a " . $Zip_f . " " . $Arq_input;
+           }
+           elseif (FALSE !== strpos(strtolower(php_uname()), 'darwin'))
+           {
+               chdir($this->Ini->path_third . "/zip/mac/bin");
+               $str_zip = "./7za " . $Parm_pass . $Html_password . " a " . $Zip_f . " " . $Arq_input;
+           }
+           if (!empty($str_zip)) {
+               exec($str_zip);
+           }
+           // ----- ZIP log
+           $fp = @fopen(trim(str_replace(array(".zip",'"'), array(".log",""), $Zip_f)), 'w');
+           if ($fp)
+           {
+               @fwrite($fp, $str_zip . "\r\n\r\n");
+               @fclose($fp);
+           }
+           foreach ($this->Ini->Img_export_zip as $cada_img_zip)
+           {
+               $str_zip      = "";
+              $cada_img_zip = '"' . $cada_img_zip . '"';
+               if (FALSE !== strpos(strtolower(php_uname()), 'windows')) 
+               {
+                   $str_zip = "zip.exe " . strtoupper($Parm_pass) . " -j -u " . $Html_password . " " . $Zip_f . " " . $cada_img_zip;
+               }
+               elseif (FALSE !== strpos(strtolower(php_uname()), 'linux')) 
+               {
+                   $str_zip = "./7za " . $Parm_pass . $Html_password . " a " . $Zip_f . " " . $cada_img_zip;
+               }
+               elseif (FALSE !== strpos(strtolower(php_uname()), 'darwin'))
+               {
+                   $str_zip = "./7za " . $Parm_pass . $Html_password . " a " . $Zip_f . " " . $cada_img_zip;
+               }
+               if (!empty($str_zip)) {
+                   exec($str_zip);
+               }
+               // ----- ZIP log
+               $fp = @fopen(trim(str_replace(array(".zip",'"'), array(".log",""), $Zip_f)), 'a');
+               if ($fp)
+               {
+                   @fwrite($fp, $str_zip . "\r\n\r\n");
+                   @fclose($fp);
+               }
+           }
+           if (is_file($Arq_zip)) {
+               unlink($Arq_base);
+           } 
+          $path_doc_md5 = md5($Arq_htm);
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio'][$path_doc_md5][0] = $Arq_htm;
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio'][$path_doc_md5][1] = $Zip_name;
+?>
+<HTML<?php echo $_SESSION['scriptcase']['reg_conf']['html_dir'] ?>>
+<HEAD>
+ <TITLE><?php echo strip_tags("CONDIÇÕES CONTRATUAIS DE RESPONSABILIDADE DA UNIDADE PENAL") ?></TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+
+if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'] && $_SESSION['scriptcase']['display_mobile'])
+{
+?>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+}
+
+?>
+ <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+ <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+ <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+ <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+ <META http-equiv="Pragma" content="no-cache"/>
+  <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_all ?>_export.css" /> 
+  <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_all ?>_export<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+  <link rel="stylesheet" type="text/css" href="../_lib/buttons/<?php echo $this->Ini->Str_btn_form . '/' . $this->Ini->Str_btn_form ?>.css" /> 
+  <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_prod; ?>/third/font-awesome/css/all.min.css" /> 
+  <link rel="shortcut icon" href="../_lib/img/usr__NM__menu_img__NM__favico.ico">
+</HEAD>
+<BODY class="scExportPage">
+<table style="border-collapse: collapse; border-width: 0; height: 100%; width: 100%"><tr><td style="padding: 0; text-align: center; vertical-align: top">
+ <table class="scExportTable" align="center">
+  <tr>
+   <td class="scExportTitle" style="height: 25px">PRINT</td>
+  </tr>
+  <tr>
+   <td class="scExportLine" style="width: 100%">
+    <table style="border-collapse: collapse; border-width: 0; width: 100%"><tr><td class="scExportLineFont" style="padding: 3px 0 0 0" id="idMessage">
+    <?php echo $this->Ini->Nm_lang['lang_othr_file_msge'] ?>
+    </td><td class="scExportLineFont" style="text-align:right; padding: 3px 0 0 0">
+   <?php echo nmButtonOutput($this->arr_buttons, "bexportview", "document.Fview.submit()", "document.Fview.submit()", "idBtnView", "", "", "", "absmiddle", "", "0", $this->Ini->path_botoes, "", "", "", "", "");?>
+
+   <?php echo nmButtonOutput($this->arr_buttons, "bdownload", "document.Fdown.submit()", "document.Fdown.submit()", "idBtnDown", "", "", "", "absmiddle", "", "0", $this->Ini->path_botoes, "", "", "", "", "");?>
+
+   <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.F0.submit()", "document.F0.submit()", "idBtnBack", "", "", "", "absmiddle", "", "0", $this->Ini->path_botoes, "", "", "", "", "");?>
+
+    </td></tr></table>
+   </td>
+  </tr>
+ </table>
+</td></tr></table>
+<form name="Fview" method="get" action="<?php echo  $this->form_encode_input($Arq_htm) ?>" target="_self" style="display: none"> 
+</form>
+<form name="Fdown" method="get" action="form_unidade_relatorio_download.php" target="_self" style="display: none"> 
+<input type="hidden" name="script_case_init" value="<?php echo $this->form_encode_input($this->Ini->sc_page); ?>"> 
+<input type="hidden" name="nm_tit_doc" value="form_unidade_relatorio"> 
+<input type="hidden" name="nm_name_doc" value="<?php echo $path_doc_md5 ?>"> 
+</form>
+<form name="F0" method=post action="./" target="_self" style="display: none"> 
+<input type="hidden" name="script_case_init" value="<?php echo $this->form_encode_input($this->Ini->sc_page); ?>"> 
+<input type="hidden" name="nmgp_opcao" value="<?php echo $this->nmgp_opcao ?>"> 
+</form> 
+         </BODY>
+         </HTML>
+<?php
+          exit;
+  }
+//
+//--------------------------------------------------------------------------------------
+   function NM_has_trans()
+   {
+       return !in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access);
+   }
+//
+//--------------------------------------------------------------------------------------
+   function NM_commit_db()
+   {
+       if ($this->Ini->sc_tem_trans_banco && !$this->Embutida_proc)
+       { 
+           $this->Db->CommitTrans(); 
+           $this->Ini->sc_tem_trans_banco = false;
+       } 
+   }
+//
+//--------------------------------------------------------------------------------------
+   function NM_rollback_db()
+   {
+       if ($this->Ini->sc_tem_trans_banco && !$this->Embutida_proc)
+       { 
+           $this->Db->RollbackTrans(); 
+           $this->Ini->sc_tem_trans_banco = false;
+       } 
+   }
+//
+//--------------------------------------------------------------------------------------
+   function NM_close_db()
+   {
+       if ($this->Db && !$this->Embutida_proc)
+       { 
+           $this->Db->Close(); 
+       } 
+   }
+//
+//--------------------------------------------------------------------------------------
+   function Formata_Erros($Campos_Crit, $Campos_Falta, $Campos_Erros, $mode = 3) 
+   {
+       switch ($mode)
+       {
+           case 1:
+               $campos_erro = array();
+               if (!empty($Campos_Crit))
+               {
+                   $campos_erro[] = $Campos_Crit;
+               }
+               if (!empty($Campos_Falta))
+               {
+                   $campos_erro[] = $this->Formata_Campos_Falta($Campos_Falta);
+               }
+               if (!empty($this->Campos_Mens_erro))
+               {
+                   $campos_erro[] = $this->Campos_Mens_erro;
+               }
+               return implode('<br />', $campos_erro);
+               break;
+
+           case 2:
+               $campos_erro = array();
+               if (!empty($Campos_Crit))
+               {
+                   $campos_erro[] = $Campos_Crit;
+               }
+               if (!empty($Campos_Falta))
+               {
+                   $campos_erro[] = $this->Formata_Campos_Falta($Campos_Falta, true);
+               }
+               if (!empty($this->Campos_Mens_erro))
+               {
+                   $campos_erro[] = $this->Campos_Mens_erro;
+               }
+               return implode('<br />', $campos_erro);
+               break;
+
+           case 3:
+               $campos_erro = array();
+               if (!empty($Campos_Erros))
+               {
+                   $campos_erro[] = $this->Formata_Campos_Erros($Campos_Erros);
+               }
+               if (!empty($this->Campos_Mens_erro))
+               {
+                   $campos_mens_erro = str_replace(array('<br />', '<br>', '<BR />'), array('<BR>', '<BR>', '<BR>'), $this->Campos_Mens_erro);
+                   $campos_mens_erro = explode('<BR>', $campos_mens_erro);
+                   foreach ($campos_mens_erro as $msg_erro)
+                   {
+                       if ('' != $msg_erro && !in_array($msg_erro, $campos_erro))
+                       {
+                           $campos_erro[] = $msg_erro;
+                       }
+                   }
+               }
+               return implode('<br />', $campos_erro);
+               break;
+
+           case 4:
+               $campos_erro = array();
+               if (!empty($Campos_Erros))
+               {
+                   $campos_erro[] = $this->Formata_Campos_Erros_SweetAlert($Campos_Erros);
+               }
+               if (!empty($this->Campos_Mens_erro))
+               {
+                   $campos_mens_erro = str_replace(array('<br />', '<br>', '<BR />'), array('<BR>', '<BR>', '<BR>'), $this->Campos_Mens_erro);
+                   $campos_mens_erro = explode('<BR>', $campos_mens_erro);
+                   foreach ($campos_mens_erro as $msg_erro)
+                   {
+                       if ('' != $msg_erro && !in_array($msg_erro, $campos_erro))
+                       {
+                           $campos_erro[] = $msg_erro;
+                       }
+                   }
+               }
+               return implode('<br />', $campos_erro);
+               break;
+       }
+   }
+
+   function Formata_Campos_Falta($Campos_Falta, $table = false) 
+   {
+       $Campos_Falta = array_unique($Campos_Falta);
+
+       if (!$table)
+       {
+           return $this->Ini->Nm_lang['lang_errm_reqd'] . ' ' . implode('; ', $Campos_Falta);
+       }
+
+       $aCols  = array();
+       $iTotal = sizeof($Campos_Falta);
+       $iCols  = 6 > $iTotal ? 1 : (11 > $iTotal ? 2 : (16 > $iTotal ? 3 : 4));
+       $iItems = ceil($iTotal / $iCols);
+       $iNowC  = 0;
+       $iNowI  = 0;
+
+       foreach ($Campos_Falta as $campo)
+       {
+           $aCols[$iNowC][] = $campo;
+           if ($iItems == ++$iNowI)
+           {
+               $iNowC++;
+               $iNowI = 0;
+           }
+       }
+
+       $sError  = '<table style="border-collapse: collapse; border-width: 0px">';
+       $sError .= '<tr>';
+       $sError .= '<td class="scFormErrorMessageFont" style="padding: 0; vertical-align: top; white-space: nowrap">' . $this->Ini->Nm_lang['lang_errm_reqd'] . '</td>';
+       foreach ($aCols as $aCol)
+       {
+           $sError .= '<td class="scFormErrorMessageFont" style="padding: 0 6px; vertical-align: top; white-space: nowrap">' . implode('<br />', $aCol) . '</td>';
+       }
+       $sError .= '</tr>';
+       $sError .= '</table>';
+
+       return $sError;
+   }
+
+   function Formata_Campos_Crit($Campos_Crit, $table = false) 
+   {
+       $Campos_Crit = array_unique($Campos_Crit);
+
+       if (!$table)
+       {
+           return $this->Ini->Nm_lang['lang_errm_flds'] . ' ' . implode('; ', $Campos_Crit);
+       }
+
+       $aCols  = array();
+       $iTotal = sizeof($Campos_Crit);
+       $iCols  = 6 > $iTotal ? 1 : (11 > $iTotal ? 2 : (16 > $iTotal ? 3 : 4));
+       $iItems = ceil($iTotal / $iCols);
+       $iNowC  = 0;
+       $iNowI  = 0;
+
+       foreach ($Campos_Crit as $campo)
+       {
+           $aCols[$iNowC][] = $campo;
+           if ($iItems == ++$iNowI)
+           {
+               $iNowC++;
+               $iNowI = 0;
+           }
+       }
+
+       $sError  = '<table style="border-collapse: collapse; border-width: 0px">';
+       $sError .= '<tr>';
+       $sError .= '<td class="scFormErrorMessageFont" style="padding: 0; vertical-align: top; white-space: nowrap">' . $this->Ini->Nm_lang['lang_errm_flds'] . '</td>';
+       foreach ($aCols as $aCol)
+       {
+           $sError .= '<td class="scFormErrorMessageFont" style="padding: 0 6px; vertical-align: top; white-space: nowrap">' . implode('<br />', $aCol) . '</td>';
+       }
+       $sError .= '</tr>';
+       $sError .= '</table>';
+
+       return $sError;
+   }
+
+   function Formata_Campos_Erros($Campos_Erros) 
+   {
+       $sError  = '<table style="border-collapse: collapse; border-width: 0px">';
+
+       foreach ($Campos_Erros as $campo => $erros)
+       {
+           $sError .= '<tr>';
+           $sError .= '<td class="scFormErrorMessageFont" style="padding: 0; vertical-align: top; white-space: nowrap">' . $this->Recupera_Nome_Campo($campo) . ':</td>';
+           $sError .= '<td class="scFormErrorMessageFont" style="padding: 0 6px; vertical-align: top; white-space: nowrap">' . implode('<br />', array_unique($erros)) . '</td>';
+           $sError .= '</tr>';
+       }
+
+       $sError .= '</table>';
+
+       return $sError;
+   }
+
+   function Formata_Campos_Erros_SweetAlert($Campos_Erros) 
+   {
+       $sError  = '';
+
+       foreach ($Campos_Erros as $campo => $erros)
+       {
+           $sError .= $this->Recupera_Nome_Campo($campo) . ': ' . implode('<br />', array_unique($erros)) . '<br />';
+       }
+
+       return $sError;
+   }
+
+   function Recupera_Nome_Campo($campo) 
+   {
+       switch($campo)
+       {
+           case 'rel_segmento':
+               return "Segmento de atuação da Empresa";
+               break;
+           case 'rel_epi':
+               return "EPI Equipamentos de Segurança Individuais necessários para a atividade";
+               break;
+           case 'rel_local_trabalho':
+               return "Local de Trabalho";
+               break;
+           case 'rel_area':
+               return "individualizar a área (m²)";
+               break;
+           case 'rel_local_identificacao':
+               return "Identificação do local";
+               break;
+           case 'rel_supervisores':
+               return "Supervisores trabalhando";
+               break;
+           case 'rel_jornada':
+               return "Jornada de Trabalho";
+               break;
+           case 'info_jor':
+               return "Especifique";
+               break;
+           case 'rel_hr_entra_sai':
+               return "Horário de entrada e saída ";
+               break;
+           case 'rel_hr_almoco':
+               return "Horário de refeição ";
+               break;
+           case 'rel_seguro':
+               return "Seguro de acidentes pessoais";
+               break;
+           case 'rel_fechamento':
+               return "Período de fechamento ";
+               break;
+           case 'rel_transporte':
+               return "Transporte ";
+               break;
+           case 'info_tra':
+               return "Especifique ";
+               break;
+           case 'rel_alimentacao':
+               return "Alimentação";
+               break;
+           case 'rel_id':
+               return "ID Relatorio";
+               break;
+           case 'sol_id':
+               return "ID Solicitacao";
+               break;
+           case 'rel_data':
+               return "Rel Data";
+               break;
+       }
+
+       return $campo;
+   }
+
+   function dateDefaultFormat()
+   {
+       if (isset($this->Ini->Nm_conf_reg[$this->Ini->str_conf_reg]['data_format']))
+       {
+           $sDate = str_replace('yyyy', 'Y', $this->Ini->Nm_conf_reg[$this->Ini->str_conf_reg]['data_format']);
+           $sDate = str_replace('mm',   'm', $sDate);
+           $sDate = str_replace('dd',   'd', $sDate);
+           return substr(chunk_split($sDate, 1, $this->Ini->Nm_conf_reg[$this->Ini->str_conf_reg]['data_sep']), 0, -1);
+       }
+       elseif ('en_us' == $this->Ini->str_lang)
+       {
+           return 'm/d/Y';
+       }
+       else
+       {
+           return 'd/m/Y';
+       }
+   } // dateDefaultFormat
+
+//
+//--------------------------------------------------------------------------------------
+   function Valida_campos(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros, $filtro = '') 
+   {
+     global $nm_browser, $teste_validade;
+     if (is_array($filtro) && empty($filtro)) {
+         $filtro = '';
+     }
+//---------------------------------------------------------
+     $this->sc_force_zero = array();
+
+     if (!is_array($filtro) && '' == $filtro && isset($this->nm_form_submit) && '1' == $this->nm_form_submit && $this->scCsrfGetToken() != $this->csrf_token)
+     {
+          $this->Campos_Mens_erro .= (empty($this->Campos_Mens_erro)) ? "" : "<br />";
+          $this->Campos_Mens_erro .= "CSRF: " . $this->Ini->Nm_lang['lang_errm_ajax_csrf'];
+          if ($this->NM_ajax_flag)
+          {
+              if (!isset($this->NM_ajax_info['errList']['geral_form_unidade_relatorio']) || !is_array($this->NM_ajax_info['errList']['geral_form_unidade_relatorio']))
+              {
+                  $this->NM_ajax_info['errList']['geral_form_unidade_relatorio'] = array();
+              }
+              $this->NM_ajax_info['errList']['geral_form_unidade_relatorio'][] = "CSRF: " . $this->Ini->Nm_lang['lang_errm_ajax_csrf'];
+          }
+     }
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_segmento' == $filtro)) || (is_array($filtro) && in_array('rel_segmento', $filtro)))
+        $this->ValidateField_rel_segmento($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_epi' == $filtro)) || (is_array($filtro) && in_array('rel_epi', $filtro)))
+        $this->ValidateField_rel_epi($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_local_trabalho' == $filtro)) || (is_array($filtro) && in_array('rel_local_trabalho', $filtro)))
+        $this->ValidateField_rel_local_trabalho($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_area' == $filtro)) || (is_array($filtro) && in_array('rel_area', $filtro)))
+        $this->ValidateField_rel_area($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_local_identificacao' == $filtro)) || (is_array($filtro) && in_array('rel_local_identificacao', $filtro)))
+        $this->ValidateField_rel_local_identificacao($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_supervisores' == $filtro)) || (is_array($filtro) && in_array('rel_supervisores', $filtro)))
+        $this->ValidateField_rel_supervisores($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_jornada' == $filtro)) || (is_array($filtro) && in_array('rel_jornada', $filtro)))
+        $this->ValidateField_rel_jornada($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'info_jor' == $filtro)) || (is_array($filtro) && in_array('info_jor', $filtro)))
+        $this->ValidateField_info_jor($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_hr_entra_sai' == $filtro)) || (is_array($filtro) && in_array('rel_hr_entra_sai', $filtro)))
+        $this->ValidateField_rel_hr_entra_sai($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_hr_almoco' == $filtro)) || (is_array($filtro) && in_array('rel_hr_almoco', $filtro)))
+        $this->ValidateField_rel_hr_almoco($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_seguro' == $filtro)) || (is_array($filtro) && in_array('rel_seguro', $filtro)))
+        $this->ValidateField_rel_seguro($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_fechamento' == $filtro)) || (is_array($filtro) && in_array('rel_fechamento', $filtro)))
+        $this->ValidateField_rel_fechamento($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_transporte' == $filtro)) || (is_array($filtro) && in_array('rel_transporte', $filtro)))
+        $this->ValidateField_rel_transporte($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'info_tra' == $filtro)) || (is_array($filtro) && in_array('info_tra', $filtro)))
+        $this->ValidateField_info_tra($Campos_Crit, $Campos_Falta, $Campos_Erros);
+      if ((!is_array($filtro) && ('' == $filtro || 'rel_alimentacao' == $filtro)) || (is_array($filtro) && in_array('rel_alimentacao', $filtro)))
+        $this->ValidateField_rel_alimentacao($Campos_Crit, $Campos_Falta, $Campos_Erros);
+
+      if (!isset($this->NM_ajax_flag) || 'validate_' != substr($this->NM_ajax_opcao, 0, 9))
+      {
+      $_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'on';
+if (isset($this->NM_ajax_flag) && $this->NM_ajax_flag)
+{
+    $original_info_jor = $this->info_jor;
+    $original_info_tra = $this->info_tra;
+    $original_rel_alimentacao = $this->rel_alimentacao;
+    $original_rel_epi = $this->rel_epi;
+    $original_rel_fechamento = $this->rel_fechamento;
+    $original_rel_hr_almoco = $this->rel_hr_almoco;
+    $original_rel_hr_entra_sai = $this->rel_hr_entra_sai;
+    $original_rel_jornada = $this->rel_jornada;
+    $original_rel_local_trabalho = $this->rel_local_trabalho;
+    $original_rel_segmento = $this->rel_segmento;
+    $original_rel_seguro = $this->rel_seguro;
+    $original_rel_supervisores = $this->rel_supervisores;
+    $original_rel_transporte = $this->rel_transporte;
+}
+  if(!$this->rel_segmento ) 			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Segmento de atuação da Empresa.";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Segmento de atuação da Empresa.";
+ }
+; }
+if(!$this->rel_epi ) 					{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: EPI Equipamentos de Segurança Individuais";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: EPI Equipamentos de Segurança Individuais";
+ }
+; }
+if(!$this->rel_local_trabalho )		{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Local de Trabalho";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Local de Trabalho";
+ }
+; }
+if(!$this->rel_supervisores )			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Supervisores trabalhando";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Supervisores trabalhando";
+ }
+; }
+if(!$this->rel_jornada )				{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Jornada de Trabalho";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Jornada de Trabalho";
+ }
+; }
+if(!$this->rel_hr_entra_sai )			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Horário de entrada e saída";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Horário de entrada e saída";
+ }
+; }
+if(!$this->rel_hr_almoco )			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Horário de refeição";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Horário de refeição";
+ }
+; }
+if(!$this->rel_seguro ) 				{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Seguro de acidentes pessoais";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Seguro de acidentes pessoais";
+ }
+; }
+if(!$this->rel_fechamento ) 			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Período de fechamento";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Período de fechamento";
+ }
+; }
+if(!$this->rel_transporte ) 			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Transporte";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Transporte";
+ }
+; }
+if(!$this->rel_alimentacao ) 			{ 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Alimentação";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Alimentação";
+ }
+; }
+
+
+if($this->rel_jornada  == 'Outros') {
+	if(!$this->info_jor ) { 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Especifique, da jornada de trabalho.";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Especifique, da jornada de trabalho.";
+ }
+; }
+	else {
+		$this->rel_jornada  = $this->info_jor ;
+	}
+	
+}
+else {}
+
+if($this->rel_transporte  == 'Outros') {
+	if(!$this->info_tra ) { 
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Informe o campo: Especifique, dos transporte.";
+ if ('submit_form' == $this->NM_ajax_opcao || 'event_' == substr($this->NM_ajax_opcao, 0, 6) || (isset($this->wizard_action) && 'change_step' == $this->wizard_action))
+ {
+  if (isset($this->wizard_action) && 'change_step' == $this->wizard_action) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } elseif ('submit_form' == $this->NM_ajax_opcao) {
+   $sErrorIndex = 'geral_form_unidade_relatorio';
+  } else {
+   $sErrorIndex = substr(substr($this->NM_ajax_opcao, 0, strrpos($this->NM_ajax_opcao, '_')), 6);
+  }
+  $this->NM_ajax_info['errList'][$sErrorIndex][] = "Informe o campo: Especifique, dos transporte.";
+ }
+; }
+	else {
+		$this->rel_transporte  = $this->info_tra ;
+	}
+}
+else {}
+
+if($this->rel_supervisores  == "Zero") { $this->rel_supervisores  = 0; }
+if (isset($this->NM_ajax_flag) && $this->NM_ajax_flag)
+{
+    if (($original_info_jor != $this->info_jor || (isset($bFlagRead_info_jor) && $bFlagRead_info_jor)))
+    {
+        $this->ajax_return_values_info_jor(true);
+    }
+    if (($original_info_tra != $this->info_tra || (isset($bFlagRead_info_tra) && $bFlagRead_info_tra)))
+    {
+        $this->ajax_return_values_info_tra(true);
+    }
+    if (($original_rel_alimentacao != $this->rel_alimentacao || (isset($bFlagRead_rel_alimentacao) && $bFlagRead_rel_alimentacao)))
+    {
+        $this->ajax_return_values_rel_alimentacao(true);
+    }
+    if (($original_rel_epi != $this->rel_epi || (isset($bFlagRead_rel_epi) && $bFlagRead_rel_epi)))
+    {
+        $this->ajax_return_values_rel_epi(true);
+    }
+    if (($original_rel_fechamento != $this->rel_fechamento || (isset($bFlagRead_rel_fechamento) && $bFlagRead_rel_fechamento)))
+    {
+        $this->ajax_return_values_rel_fechamento(true);
+    }
+    if (($original_rel_hr_almoco != $this->rel_hr_almoco || (isset($bFlagRead_rel_hr_almoco) && $bFlagRead_rel_hr_almoco)))
+    {
+        $this->ajax_return_values_rel_hr_almoco(true);
+    }
+    if (($original_rel_hr_entra_sai != $this->rel_hr_entra_sai || (isset($bFlagRead_rel_hr_entra_sai) && $bFlagRead_rel_hr_entra_sai)))
+    {
+        $this->ajax_return_values_rel_hr_entra_sai(true);
+    }
+    if (($original_rel_jornada != $this->rel_jornada || (isset($bFlagRead_rel_jornada) && $bFlagRead_rel_jornada)))
+    {
+        $this->ajax_return_values_rel_jornada(true);
+    }
+    if (($original_rel_local_trabalho != $this->rel_local_trabalho || (isset($bFlagRead_rel_local_trabalho) && $bFlagRead_rel_local_trabalho)))
+    {
+        $this->ajax_return_values_rel_local_trabalho(true);
+    }
+    if (($original_rel_segmento != $this->rel_segmento || (isset($bFlagRead_rel_segmento) && $bFlagRead_rel_segmento)))
+    {
+        $this->ajax_return_values_rel_segmento(true);
+    }
+    if (($original_rel_seguro != $this->rel_seguro || (isset($bFlagRead_rel_seguro) && $bFlagRead_rel_seguro)))
+    {
+        $this->ajax_return_values_rel_seguro(true);
+    }
+    if (($original_rel_supervisores != $this->rel_supervisores || (isset($bFlagRead_rel_supervisores) && $bFlagRead_rel_supervisores)))
+    {
+        $this->ajax_return_values_rel_supervisores(true);
+    }
+    if (($original_rel_transporte != $this->rel_transporte || (isset($bFlagRead_rel_transporte) && $bFlagRead_rel_transporte)))
+    {
+        $this->ajax_return_values_rel_transporte(true);
+    }
+}
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off'; 
+      }
+      if (!empty($Campos_Crit) || !empty($Campos_Falta) || !empty($this->Campos_Mens_erro))
+      {
+          if (!empty($this->sc_force_zero))
+          {
+              foreach ($this->sc_force_zero as $i_force_zero => $sc_force_zero_field)
+              {
+                  eval('$this->' . $sc_force_zero_field . ' = "";');
+                  unset($this->sc_force_zero[$i_force_zero]);
+              }
+          }
+      }
+   }
+
+    function ValidateField_rel_segmento(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->rel_segmento) > 150) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Segmento de atuação da Empresa " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 150 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['rel_segmento']))
+              {
+                  $Campos_Erros['rel_segmento'] = array();
+              }
+              $Campos_Erros['rel_segmento'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 150 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['rel_segmento']) || !is_array($this->NM_ajax_info['errList']['rel_segmento']))
+              {
+                  $this->NM_ajax_info['errList']['rel_segmento'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_segmento'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 150 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_segmento';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_segmento
+
+    function ValidateField_rel_epi(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->rel_epi) > 250) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "EPI Equipamentos de Segurança Individuais necessários para a atividade " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 250 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['rel_epi']))
+              {
+                  $Campos_Erros['rel_epi'] = array();
+              }
+              $Campos_Erros['rel_epi'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 250 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['rel_epi']) || !is_array($this->NM_ajax_info['errList']['rel_epi']))
+              {
+                  $this->NM_ajax_info['errList']['rel_epi'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_epi'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 250 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_epi';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_epi
+
+    function ValidateField_rel_local_trabalho(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_local_trabalho == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_local_trabalho != "" && !in_array("rel_local_trabalho", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_local_trabalho']) && !in_array($this->rel_local_trabalho, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_local_trabalho']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_local_trabalho']))
+              {
+                  $Campos_Erros['rel_local_trabalho'] = array();
+              }
+              $Campos_Erros['rel_local_trabalho'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_local_trabalho']) || !is_array($this->NM_ajax_info['errList']['rel_local_trabalho']))
+              {
+                  $this->NM_ajax_info['errList']['rel_local_trabalho'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_local_trabalho'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_local_trabalho';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_local_trabalho
+
+    function ValidateField_rel_area(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_area === "" || is_null($this->rel_area))  
+      { 
+          $this->rel_area = 0;
+          $this->sc_force_zero[] = 'rel_area';
+      } 
+      if (!empty($this->field_config['rel_area']['symbol_dec']))
+      {
+          nm_limpa_valor($this->rel_area, $this->field_config['rel_area']['symbol_dec'], $this->field_config['rel_area']['symbol_grp']) ; 
+          if ('.' == substr($this->rel_area, 0, 1))
+          {
+              if ('' == str_replace('0', '', substr($this->rel_area, 1)))
+              {
+                  $this->rel_area = '';
+              }
+              else
+              {
+                  $this->rel_area = '0' . $this->rel_area;
+              }
+          }
+      }
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if ($this->rel_area != '')  
+          { 
+              $iTestSize = 13;
+              if (strlen($this->rel_area) > $iTestSize)  
+              { 
+                  $hasError = true;
+                  $Campos_Crit .= "individualizar a área (m²): " . $this->Ini->Nm_lang['lang_errm_size']; 
+                  if (!isset($Campos_Erros['rel_area']))
+                  {
+                      $Campos_Erros['rel_area'] = array();
+                  }
+                  $Campos_Erros['rel_area'][] = $this->Ini->Nm_lang['lang_errm_size'];
+                  if (!isset($this->NM_ajax_info['errList']['rel_area']) || !is_array($this->NM_ajax_info['errList']['rel_area']))
+                  {
+                      $this->NM_ajax_info['errList']['rel_area'] = array();
+                  }
+                  $this->NM_ajax_info['errList']['rel_area'][] = $this->Ini->Nm_lang['lang_errm_size'];
+              } 
+              if ($teste_validade->Valor($this->rel_area, 10, 2, 0, 0, "N") == false)  
+              { 
+                  $hasError = true;
+                  $Campos_Crit .= "individualizar a área (m²); " ; 
+                  if (!isset($Campos_Erros['rel_area']))
+                  {
+                      $Campos_Erros['rel_area'] = array();
+                  }
+                  $Campos_Erros['rel_area'][] = "" . $this->Ini->Nm_lang['lang_errm_ajax_data'] . "";
+                  if (!isset($this->NM_ajax_info['errList']['rel_area']) || !is_array($this->NM_ajax_info['errList']['rel_area']))
+                  {
+                      $this->NM_ajax_info['errList']['rel_area'] = array();
+                  }
+                  $this->NM_ajax_info['errList']['rel_area'][] = "" . $this->Ini->Nm_lang['lang_errm_ajax_data'] . "";
+              } 
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_area';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_area
+
+    function ValidateField_rel_local_identificacao(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->rel_local_identificacao) > 100) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Identificação do local " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 100 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['rel_local_identificacao']))
+              {
+                  $Campos_Erros['rel_local_identificacao'] = array();
+              }
+              $Campos_Erros['rel_local_identificacao'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 100 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['rel_local_identificacao']) || !is_array($this->NM_ajax_info['errList']['rel_local_identificacao']))
+              {
+                  $this->NM_ajax_info['errList']['rel_local_identificacao'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_local_identificacao'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 100 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_local_identificacao';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_local_identificacao
+
+    function ValidateField_rel_supervisores(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_supervisores == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_supervisores != "" && !in_array("rel_supervisores", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores']) && !in_array($this->rel_supervisores, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_supervisores']))
+              {
+                  $Campos_Erros['rel_supervisores'] = array();
+              }
+              $Campos_Erros['rel_supervisores'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_supervisores']) || !is_array($this->NM_ajax_info['errList']['rel_supervisores']))
+              {
+                  $this->NM_ajax_info['errList']['rel_supervisores'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_supervisores'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_supervisores';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_supervisores
+
+    function ValidateField_rel_jornada(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_jornada == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_jornada != "" && !in_array("rel_jornada", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_jornada']) && !in_array($this->rel_jornada, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_jornada']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_jornada']))
+              {
+                  $Campos_Erros['rel_jornada'] = array();
+              }
+              $Campos_Erros['rel_jornada'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_jornada']) || !is_array($this->NM_ajax_info['errList']['rel_jornada']))
+              {
+                  $this->NM_ajax_info['errList']['rel_jornada'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_jornada'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_jornada';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_jornada
+
+    function ValidateField_info_jor(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->info_jor) > 20) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Especifique " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['info_jor']))
+              {
+                  $Campos_Erros['info_jor'] = array();
+              }
+              $Campos_Erros['info_jor'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['info_jor']) || !is_array($this->NM_ajax_info['errList']['info_jor']))
+              {
+                  $this->NM_ajax_info['errList']['info_jor'] = array();
+              }
+              $this->NM_ajax_info['errList']['info_jor'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'info_jor';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_info_jor
+
+    function ValidateField_rel_hr_entra_sai(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->rel_hr_entra_sai) > 50) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Horário de entrada e saída  " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['rel_hr_entra_sai']))
+              {
+                  $Campos_Erros['rel_hr_entra_sai'] = array();
+              }
+              $Campos_Erros['rel_hr_entra_sai'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['rel_hr_entra_sai']) || !is_array($this->NM_ajax_info['errList']['rel_hr_entra_sai']))
+              {
+                  $this->NM_ajax_info['errList']['rel_hr_entra_sai'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_hr_entra_sai'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_hr_entra_sai';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_hr_entra_sai
+
+    function ValidateField_rel_hr_almoco(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->rel_hr_almoco) > 50) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Horário de refeição  " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['rel_hr_almoco']))
+              {
+                  $Campos_Erros['rel_hr_almoco'] = array();
+              }
+              $Campos_Erros['rel_hr_almoco'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['rel_hr_almoco']) || !is_array($this->NM_ajax_info['errList']['rel_hr_almoco']))
+              {
+                  $this->NM_ajax_info['errList']['rel_hr_almoco'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_hr_almoco'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 50 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_hr_almoco';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_hr_almoco
+
+    function ValidateField_rel_seguro(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_seguro == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_seguro != "" && !in_array("rel_seguro", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_seguro']) && !in_array($this->rel_seguro, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_seguro']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_seguro']))
+              {
+                  $Campos_Erros['rel_seguro'] = array();
+              }
+              $Campos_Erros['rel_seguro'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_seguro']) || !is_array($this->NM_ajax_info['errList']['rel_seguro']))
+              {
+                  $this->NM_ajax_info['errList']['rel_seguro'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_seguro'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_seguro';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_seguro
+
+    function ValidateField_rel_fechamento(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_fechamento == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_fechamento != "" && !in_array("rel_fechamento", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento']) && !in_array($this->rel_fechamento, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_fechamento']))
+              {
+                  $Campos_Erros['rel_fechamento'] = array();
+              }
+              $Campos_Erros['rel_fechamento'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_fechamento']) || !is_array($this->NM_ajax_info['errList']['rel_fechamento']))
+              {
+                  $this->NM_ajax_info['errList']['rel_fechamento'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_fechamento'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_fechamento';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_fechamento
+
+    function ValidateField_rel_transporte(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_transporte == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_transporte != "" && !in_array("rel_transporte", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_transporte']) && !in_array($this->rel_transporte, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_transporte']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_transporte']))
+              {
+                  $Campos_Erros['rel_transporte'] = array();
+              }
+              $Campos_Erros['rel_transporte'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_transporte']) || !is_array($this->NM_ajax_info['errList']['rel_transporte']))
+              {
+                  $this->NM_ajax_info['errList']['rel_transporte'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_transporte'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_transporte';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_transporte
+
+    function ValidateField_info_tra(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->nmgp_opcao != "excluir") 
+      { 
+          if (NM_utf8_strlen($this->info_tra) > 20) 
+          { 
+              $hasError = true;
+              $Campos_Crit .= "Especifique  " . $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr']; 
+              if (!isset($Campos_Erros['info_tra']))
+              {
+                  $Campos_Erros['info_tra'] = array();
+              }
+              $Campos_Erros['info_tra'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+              if (!isset($this->NM_ajax_info['errList']['info_tra']) || !is_array($this->NM_ajax_info['errList']['info_tra']))
+              {
+                  $this->NM_ajax_info['errList']['info_tra'] = array();
+              }
+              $this->NM_ajax_info['errList']['info_tra'][] = $this->Ini->Nm_lang['lang_errm_mxch'] . " 20 " . $this->Ini->Nm_lang['lang_errm_nchr'];
+          } 
+      } 
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'info_tra';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_info_tra
+
+    function ValidateField_rel_alimentacao(&$Campos_Crit, &$Campos_Falta, &$Campos_Erros)
+    {
+        global $teste_validade;
+        $hasError = false;
+      if ($this->rel_alimentacao == "" && $this->nmgp_opcao != "excluir")
+      { 
+      } 
+      if ($this->rel_alimentacao != "" && !in_array("rel_alimentacao", $this->sc_force_zero))
+      { 
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_alimentacao']) && !in_array($this->rel_alimentacao, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_alimentacao']))
+          {
+              $hasError = true;
+              $Campos_Crit .= $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($Campos_Erros['rel_alimentacao']))
+              {
+                  $Campos_Erros['rel_alimentacao'] = array();
+              }
+              $Campos_Erros['rel_alimentacao'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+              if (!isset($this->NM_ajax_info['errList']['rel_alimentacao']) || !is_array($this->NM_ajax_info['errList']['rel_alimentacao']))
+              {
+                  $this->NM_ajax_info['errList']['rel_alimentacao'] = array();
+              }
+              $this->NM_ajax_info['errList']['rel_alimentacao'][] = $this->Ini->Nm_lang['lang_errm_ajax_data'];
+          }
+      }
+        if ($hasError) {
+            global $sc_seq_vert;
+            $fieldName = 'rel_alimentacao';
+            if (isset($sc_seq_vert) && '' != $sc_seq_vert) {
+                $fieldName .= $sc_seq_vert;
+            }
+            $this->NM_ajax_info['fieldsWithErrors'][] = $fieldName;
+        }
+    } // ValidateField_rel_alimentacao
+
+    function removeDuplicateDttmError($aErrDate, &$aErrTime)
+    {
+        if (empty($aErrDate) || empty($aErrTime))
+        {
+            return;
+        }
+
+        foreach ($aErrDate as $sErrDate)
+        {
+            foreach ($aErrTime as $iErrTime => $sErrTime)
+            {
+                if ($sErrDate == $sErrTime)
+                {
+                    unset($aErrTime[$iErrTime]);
+                }
+            }
+        }
+    } // removeDuplicateDttmError
+
+   function nm_guardar_campos()
+   {
+    global
+           $sc_seq_vert;
+    $this->nmgp_dados_form['rel_segmento'] = $this->rel_segmento;
+    $this->nmgp_dados_form['rel_epi'] = $this->rel_epi;
+    $this->nmgp_dados_form['rel_local_trabalho'] = $this->rel_local_trabalho;
+    $this->nmgp_dados_form['rel_area'] = $this->rel_area;
+    $this->nmgp_dados_form['rel_local_identificacao'] = $this->rel_local_identificacao;
+    $this->nmgp_dados_form['rel_supervisores'] = $this->rel_supervisores;
+    $this->nmgp_dados_form['rel_jornada'] = $this->rel_jornada;
+    $this->nmgp_dados_form['info_jor'] = $this->info_jor;
+    $this->nmgp_dados_form['rel_hr_entra_sai'] = $this->rel_hr_entra_sai;
+    $this->nmgp_dados_form['rel_hr_almoco'] = $this->rel_hr_almoco;
+    $this->nmgp_dados_form['rel_seguro'] = $this->rel_seguro;
+    $this->nmgp_dados_form['rel_fechamento'] = $this->rel_fechamento;
+    $this->nmgp_dados_form['rel_transporte'] = $this->rel_transporte;
+    $this->nmgp_dados_form['info_tra'] = $this->info_tra;
+    $this->nmgp_dados_form['rel_alimentacao'] = $this->rel_alimentacao;
+    $this->nmgp_dados_form['rel_id'] = $this->rel_id;
+    $this->nmgp_dados_form['sol_id'] = $this->sol_id;
+    $this->nmgp_dados_form['rel_data'] = $this->rel_data;
+    $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form'] = $this->nmgp_dados_form;
+   }
+   function nm_tira_formatacao()
+   {
+      global $nm_form_submit;
+         $this->Before_unformat = array();
+         $this->formatado = false;
+      $this->Before_unformat['rel_area'] = $this->rel_area;
+      if (!empty($this->field_config['rel_area']['symbol_dec']))
+      {
+         nm_limpa_valor($this->rel_area, $this->field_config['rel_area']['symbol_dec'], $this->field_config['rel_area']['symbol_grp']);
+      }
+      $this->Before_unformat['rel_id'] = $this->rel_id;
+      nm_limpa_numero($this->rel_id, $this->field_config['rel_id']['symbol_grp']) ; 
+      $this->Before_unformat['rel_data'] = $this->rel_data;
+      nm_limpa_data($this->rel_data, $this->field_config['rel_data']['date_sep']) ; 
+   }
+   function sc_add_currency(&$value, $symbol, $pos)
+   {
+       if ('' == $value)
+       {
+           return;
+       }
+       $value = (1 == $pos || 3 == $pos) ? $symbol . ' ' . $value : $value . ' ' . $symbol;
+   }
+   function sc_remove_currency(&$value, $symbol_dec, $symbol_tho, $symbol_mon)
+   {
+       $value = preg_replace('~&#x0*([0-9a-f]+);~i', '', $value);
+       $sNew  = str_replace($symbol_mon, '', $value);
+       if ($sNew != $value)
+       {
+           $value = str_replace(' ', '', $sNew);
+           return;
+       }
+       $aTest = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '-', $symbol_dec, $symbol_tho);
+       $sNew  = '';
+       for ($i = 0; $i < strlen($value); $i++)
+       {
+           if ($this->sc_test_currency_char($value[$i], $aTest))
+           {
+               $sNew .= $value[$i];
+           }
+       }
+       $value = $sNew;
+   }
+   function sc_test_currency_char($char, $test)
+   {
+       $found = false;
+       foreach ($test as $test_char)
+       {
+           if ($char === $test_char)
+           {
+               $found = true;
+           }
+       }
+       return $found;
+   }
+   function nm_clear_val($Nome_Campo)
+   {
+      if ($Nome_Campo == "rel_area")
+      {
+          if (!empty($this->field_config['rel_area']['symbol_dec']))
+          {
+             nm_limpa_valor($this->rel_area, $this->field_config['rel_area']['symbol_dec'], $this->field_config['rel_area']['symbol_grp']);
+          }
+      }
+      if ($Nome_Campo == "rel_id")
+      {
+          nm_limpa_numero($this->rel_id, $this->field_config['rel_id']['symbol_grp']) ; 
+      }
+   }
+   function nm_formatar_campos($format_fields = array())
+   {
+      global $nm_form_submit;
+     if (isset($this->formatado) && $this->formatado)
+     {
+         return;
+     }
+     $this->formatado = true;
+      if ('' !== $this->rel_area || (!empty($format_fields) && isset($format_fields['rel_area'])))
+      {
+          nmgp_Form_Num_Val($this->rel_area, $this->field_config['rel_area']['symbol_grp'], $this->field_config['rel_area']['symbol_dec'], "2", "S", $this->field_config['rel_area']['format_neg'], "", "", "-", $this->field_config['rel_area']['symbol_fmt']) ; 
+      }
+   }
+   function nm_gera_mask(&$nm_campo, $nm_mask)
+   { 
+      $trab_campo = $nm_campo;
+      $trab_mask  = $nm_mask;
+      $tam_campo  = strlen($nm_campo);
+      $trab_saida = "";
+
+      if (false !== strpos($nm_mask, '9') || false !== strpos($nm_mask, 'a') || false !== strpos($nm_mask, '*'))
+      {
+          $new_campo = '';
+          $a_mask_ord  = array();
+          $i_mask_size = -1;
+
+          foreach (explode(';', $nm_mask) as $str_mask)
+          {
+              $a_mask_ord[ $this->nm_conta_mask_chars($str_mask) ] = $str_mask;
+          }
+          ksort($a_mask_ord);
+
+          foreach ($a_mask_ord as $i_size => $s_mask)
+          {
+              if (-1 == $i_mask_size)
+              {
+                  $i_mask_size = $i_size;
+              }
+              elseif (strlen($nm_campo) >= $i_size && strlen($nm_campo) > $i_mask_size)
+              {
+                  $i_mask_size = $i_size;
+              }
+          }
+          $nm_mask = $a_mask_ord[$i_mask_size];
+
+          for ($i = 0; $i < strlen($nm_mask); $i++)
+          {
+              $test_mask = substr($nm_mask, $i, 1);
+              
+              if ('9' == $test_mask || 'a' == $test_mask || '*' == $test_mask)
+              {
+                  $new_campo .= substr($nm_campo, 0, 1);
+                  $nm_campo   = substr($nm_campo, 1);
+              }
+              else
+              {
+                  $new_campo .= $test_mask;
+              }
+          }
+
+                  $nm_campo = $new_campo;
+
+          return;
+      }
+
+      $mask_num = false;
+      for ($x=0; $x < strlen($trab_mask); $x++)
+      {
+          if (substr($trab_mask, $x, 1) == "#")
+          {
+              $mask_num = true;
+              break;
+          }
+      }
+      if ($mask_num )
+      {
+          $ver_duas = explode(";", $trab_mask);
+          if (isset($ver_duas[1]) && !empty($ver_duas[1]))
+          {
+              $cont1 = count(explode("#", $ver_duas[0])) - 1;
+              $cont2 = count(explode("#", $ver_duas[1])) - 1;
+              if ($cont1 < $cont2 && $tam_campo <= $cont2 && $tam_campo > $cont1)
+              {
+                  $trab_mask = $ver_duas[1];
+              }
+              elseif ($cont1 > $cont2 && $tam_campo <= $cont2)
+              {
+                  $trab_mask = $ver_duas[1];
+              }
+              else
+              {
+                  $trab_mask = $ver_duas[0];
+              }
+          }
+          $tam_mask = strlen($trab_mask);
+          $xdados = 0;
+          for ($x=0; $x < $tam_mask; $x++)
+          {
+              if (substr($trab_mask, $x, 1) == "#" && $xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_campo, $xdados, 1);
+                  $xdados++;
+              }
+              elseif ($xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_mask, $x, 1);
+              }
+          }
+          if ($xdados < $tam_campo)
+          {
+              $trab_saida .= substr($trab_campo, $xdados);
+          }
+          $nm_campo = $trab_saida;
+          return;
+      }
+      for ($ix = strlen($trab_mask); $ix > 0; $ix--)
+      {
+           $char_mask = substr($trab_mask, $ix - 1, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               $trab_saida = $char_mask . $trab_saida;
+           }
+           else
+           {
+               if ($tam_campo != 0)
+               {
+                   $trab_saida = substr($trab_campo, $tam_campo - 1, 1) . $trab_saida;
+                   $tam_campo--;
+               }
+               else
+               {
+                   $trab_saida = "0" . $trab_saida;
+               }
+           }
+      }
+      if ($tam_campo != 0)
+      {
+          $trab_saida = substr($trab_campo, 0, $tam_campo) . $trab_saida;
+          $trab_mask  = str_repeat("z", $tam_campo) . $trab_mask;
+      }
+   
+      $iz = 0; 
+      for ($ix = 0; $ix < strlen($trab_mask); $ix++)
+      {
+           $char_mask = substr($trab_mask, $ix, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               if ($char_mask == "." || $char_mask == ",")
+               {
+                   $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+               }
+               else
+               {
+                   $iz++;
+               }
+           }
+           elseif ($char_mask == "x" || substr($trab_saida, $iz, 1) != "0")
+           {
+               $ix = strlen($trab_mask) + 1;
+           }
+           else
+           {
+               $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+           }
+      }
+      $nm_campo = $trab_saida;
+   } 
+   function nm_conta_mask_chars($sMask)
+   {
+       $iLength = 0;
+
+       for ($i = 0; $i < strlen($sMask); $i++)
+       {
+           if (in_array($sMask[$i], array('9', 'a', '*')))
+           {
+               $iLength++;
+           }
+       }
+
+       return $iLength;
+   }
+   function nm_tira_mask(&$nm_campo, $nm_mask, $nm_chars = '')
+   { 
+      $mask_dados = $nm_campo;
+      $trab_mask  = $nm_mask;
+      $tam_campo  = strlen($nm_campo);
+      $tam_mask   = strlen($nm_mask);
+      $trab_saida = "";
+
+      if (false !== strpos($nm_mask, '9') || false !== strpos($nm_mask, 'a') || false !== strpos($nm_mask, '*'))
+      {
+          $raw_campo = $this->sc_clear_mask($nm_campo, $nm_chars);
+          $raw_mask  = $this->sc_clear_mask($nm_mask, $nm_chars);
+          $new_campo = '';
+
+          $test_mask = substr($raw_mask, 0, 1);
+          $raw_mask  = substr($raw_mask, 1);
+
+          while ('' != $raw_campo)
+          {
+              $test_val  = substr($raw_campo, 0, 1);
+              $raw_campo = substr($raw_campo, 1);
+              $ord       = ord($test_val);
+              $found     = false;
+
+              switch ($test_mask)
+              {
+                  case '9':
+                      if (48 <= $ord && 57 >= $ord)
+                      {
+                          $new_campo .= $test_val;
+                          $found      = true;
+                      }
+                      break;
+
+                  case 'a':
+                      if ((65 <= $ord && 90 >= $ord) || (97 <= $ord && 122 >= $ord))
+                      {
+                          $new_campo .= $test_val;
+                          $found      = true;
+                      }
+                      break;
+
+                  case '*':
+                      if ((48 <= $ord && 57 >= $ord) || (65 <= $ord && 90 >= $ord) || (97 <= $ord && 122 >= $ord))
+                      {
+                          $new_campo .= $test_val;
+                          $found      = true;
+                      }
+                      break;
+              }
+
+              if ($found)
+              {
+                  $test_mask = substr($raw_mask, 0, 1);
+                  $raw_mask  = substr($raw_mask, 1);
+              }
+          }
+
+          $nm_campo = $new_campo;
+
+          return;
+      }
+
+      $mask_num = false;
+      for ($x=0; $x < strlen($trab_mask); $x++)
+      {
+          if (substr($trab_mask, $x, 1) == "#")
+          {
+              $mask_num = true;
+              break;
+          }
+      }
+      if ($mask_num )
+      {
+          for ($x=0; $x < strlen($mask_dados); $x++)
+          {
+              if (is_numeric(substr($mask_dados, $x, 1)))
+              {
+                  $trab_saida .= substr($mask_dados, $x, 1);
+              }
+          }
+          $nm_campo = $trab_saida;
+          return;
+      }
+      if ($tam_mask > $tam_campo)
+      {
+         $mask_desfaz = "";
+         for ($mask_ind = 0; $tam_mask > $tam_campo; $mask_ind++)
+         {
+              $mask_char = substr($trab_mask, $mask_ind, 1);
+              if ($mask_char == "z")
+              {
+                  $tam_mask--;
+              }
+              else
+              {
+                  $mask_desfaz .= $mask_char;
+              }
+              if ($mask_ind == $tam_campo)
+              {
+                  $tam_mask = $tam_campo;
+              }
+         }
+         $trab_mask = $mask_desfaz . substr($trab_mask, $mask_ind);
+      }
+      $mask_saida = "";
+      for ($mask_ind = strlen($trab_mask); $mask_ind > 0; $mask_ind--)
+      {
+          $mask_char = substr($trab_mask, $mask_ind - 1, 1);
+          if ($mask_char == "x" || $mask_char == "z")
+          {
+              if ($tam_campo > 0)
+              {
+                  $mask_saida = substr($mask_dados, $tam_campo - 1, 1) . $mask_saida;
+              }
+          }
+          else
+          {
+              if ($mask_char != substr($mask_dados, $tam_campo - 1, 1) && $tam_campo > 0)
+              {
+                  $mask_saida = substr($mask_dados, $tam_campo - 1, 1) . $mask_saida;
+                  $mask_ind--;
+              }
+          }
+          $tam_campo--;
+      }
+      if ($tam_campo > 0)
+      {
+         $mask_saida = substr($mask_dados, 0, $tam_campo) . $mask_saida;
+      }
+      $nm_campo = $mask_saida;
+   }
+
+   function sc_clear_mask($value, $chars)
+   {
+       $new = '';
+
+       for ($i = 0; $i < strlen($value); $i++)
+       {
+           if (false === strpos($chars, $value[$i]))
+           {
+               $new .= $value[$i];
+           }
+       }
+
+       return $new;
+   }
+//
+   function nm_limpa_alfa(&$str)
+   {
+   }
+   function nm_conv_data_db($dt_in, $form_in, $form_out, $replaces = array())
+   {
+       $dt_out = $dt_in;
+       if (strtoupper($form_in) == "DB_FORMAT") {
+           if ($dt_out == "null" || $dt_out == "")
+           {
+               $dt_out = "";
+               return $dt_out;
+           }
+           $form_in = "AAAA-MM-DD";
+       }
+       if (strtoupper($form_out) == "DB_FORMAT") {
+           if (empty($dt_out))
+           {
+               $dt_out = "null";
+               return $dt_out;
+           }
+           $form_out = "AAAA-MM-DD";
+       }
+       if (strtoupper($form_out) == "SC_FORMAT_REGION") {
+           $this->nm_data->SetaData($dt_in, strtoupper($form_in));
+           $prep_out  = (strpos(strtolower($form_in), "dd") !== false) ? "dd" : "";
+           $prep_out .= (strpos(strtolower($form_in), "mm") !== false) ? "mm" : "";
+           $prep_out .= (strpos(strtolower($form_in), "aa") !== false) ? "aaaa" : "";
+           $prep_out .= (strpos(strtolower($form_in), "yy") !== false) ? "aaaa" : "";
+           return $this->nm_data->FormataSaida($this->nm_data->FormatRegion("DT", $prep_out));
+       }
+       else {
+           nm_conv_form_data($dt_out, $form_in, $form_out, $replaces);
+           return $dt_out;
+       }
+   }
+
+   function returnWhere($aCond, $sOp = 'AND')
+   {
+       $aWhere = array();
+       foreach ($aCond as $sCond)
+       {
+           $this->handleWhereCond($sCond);
+           if ('' != $sCond)
+           {
+               $aWhere[] = $sCond;
+           }
+       }
+       if (empty($aWhere))
+       {
+           return '';
+       }
+       else
+       {
+           return ' WHERE (' . implode(') ' . $sOp . ' (', $aWhere) . ')';
+       }
+   } // returnWhere
+
+   function handleWhereCond(&$sCond)
+   {
+       $sCond = trim($sCond);
+       if ('where' == strtolower(substr($sCond, 0, 5)))
+       {
+           $sCond = trim(substr($sCond, 5));
+       }
+   } // handleWhereCond
+
+   function ajax_return_values()
+   {
+          $this->ajax_return_values_rel_segmento();
+          $this->ajax_return_values_rel_epi();
+          $this->ajax_return_values_rel_local_trabalho();
+          $this->ajax_return_values_rel_area();
+          $this->ajax_return_values_rel_local_identificacao();
+          $this->ajax_return_values_rel_supervisores();
+          $this->ajax_return_values_rel_jornada();
+          $this->ajax_return_values_info_jor();
+          $this->ajax_return_values_rel_hr_entra_sai();
+          $this->ajax_return_values_rel_hr_almoco();
+          $this->ajax_return_values_rel_seguro();
+          $this->ajax_return_values_rel_fechamento();
+          $this->ajax_return_values_rel_transporte();
+          $this->ajax_return_values_info_tra();
+          $this->ajax_return_values_rel_alimentacao();
+          if ('navigate_form' == $this->NM_ajax_opcao)
+          {
+              $this->NM_ajax_info['clearUpload']      = 'S';
+              $this->NM_ajax_info['navStatus']['ret'] = $this->Nav_permite_ret ? 'S' : 'N';
+              $this->NM_ajax_info['navStatus']['ava'] = $this->Nav_permite_ava ? 'S' : 'N';
+              $this->NM_ajax_info['fldList']['rel_id']['keyVal'] = form_unidade_relatorio_pack_protect_string($this->nmgp_dados_form['rel_id']);
+          }
+   } // ajax_return_values
+
+          //----- rel_segmento
+   function ajax_return_values_rel_segmento($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_segmento", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_segmento);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_segmento'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_epi
+   function ajax_return_values_rel_epi($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_epi", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_epi);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_epi'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_local_trabalho
+   function ajax_return_values_rel_local_trabalho($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_local_trabalho", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_local_trabalho);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_local_trabalho = $this->rel_local_trabalho;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Unidade Prisional') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Unidade Prisional")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Empresa') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Empresa")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_local_trabalho'][] = 'Unidade Prisional';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_local_trabalho'][] = 'Empresa';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_local_trabalho']) && !empty($this->NM_ajax_info['select_html']['rel_local_trabalho']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_local_trabalho']);
+          }
+          $this->NM_ajax_info['fldList']['rel_local_trabalho'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 2,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_local_trabalho']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_local_trabalho']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_local_trabalho']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_local_trabalho']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_local_trabalho']['labList'] = $aLabel;
+          }
+   }
+
+          //----- rel_area
+   function ajax_return_values_rel_area($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_area", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_area);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_area'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($sTmpValue),
+              );
+          }
+   }
+
+          //----- rel_local_identificacao
+   function ajax_return_values_rel_local_identificacao($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_local_identificacao", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_local_identificacao);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_local_identificacao'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_supervisores
+   function ajax_return_values_rel_supervisores($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_supervisores", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_supervisores);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_supervisores = $this->rel_supervisores;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Zero') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("0")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('1') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("1")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('2') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("2")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('3') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("3")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('4') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("4")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('5') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("5")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('6') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("6")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('7') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("7")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('8') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("8")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('9') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("9")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('10') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("10")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = 'Zero';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '1';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '2';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '3';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '4';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '5';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '6';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '7';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '8';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '9';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_supervisores'][] = '10';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_supervisores']) && !empty($this->NM_ajax_info['select_html']['rel_supervisores']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_supervisores']);
+          }
+          $this->NM_ajax_info['fldList']['rel_supervisores'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 11,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_supervisores']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_supervisores']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_supervisores']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_supervisores']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_supervisores']['labList'] = $aLabel;
+          }
+   }
+
+          //----- rel_jornada
+   function ajax_return_values_rel_jornada($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_jornada", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_jornada);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_jornada = $this->rel_jornada;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Segunda-Feira à Sexta-Feira') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Segunda-Feira à Sexta-Feria")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Segunda à Sábado extraordinário/ eventual') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Segunda-Feira à Sábado extraordinário/ eventual")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Outros') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Outros")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_jornada'][] = 'Segunda-Feira à Sexta-Feira';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_jornada'][] = 'Segunda à Sábado extraordinário/ eventual';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_jornada'][] = 'Outros';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_jornada']) && !empty($this->NM_ajax_info['select_html']['rel_jornada']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_jornada']);
+          }
+          $this->NM_ajax_info['fldList']['rel_jornada'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 1,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_jornada']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_jornada']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_jornada']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_jornada']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_jornada']['labList'] = $aLabel;
+          }
+   }
+
+          //----- info_jor
+   function ajax_return_values_info_jor($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("info_jor", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->info_jor);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['info_jor'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_hr_entra_sai
+   function ajax_return_values_rel_hr_entra_sai($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_hr_entra_sai", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_hr_entra_sai);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_hr_entra_sai'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_hr_almoco
+   function ajax_return_values_rel_hr_almoco($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_hr_almoco", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_hr_almoco);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['rel_hr_almoco'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_seguro
+   function ajax_return_values_rel_seguro($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_seguro", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_seguro);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_seguro = $this->rel_seguro;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Sim ') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Sim ")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Não') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Não")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_seguro'][] = 'Sim ';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_seguro'][] = 'Não';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_seguro']) && !empty($this->NM_ajax_info['select_html']['rel_seguro']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_seguro']);
+          }
+          $this->NM_ajax_info['fldList']['rel_seguro'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 2,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_seguro']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_seguro']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_seguro']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_seguro']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_seguro']['labList'] = $aLabel;
+          }
+   }
+
+          //----- rel_fechamento
+   function ajax_return_values_rel_fechamento($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_fechamento", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_fechamento);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_fechamento = $this->rel_fechamento;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('01 a 30') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("01 a 30")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('15 a 14') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("15 a 14")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('21 a 20') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("21 a 20")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('25 a 24') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("25 a 24")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento'][] = '01 a 30';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento'][] = '15 a 14';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento'][] = '21 a 20';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_fechamento'][] = '25 a 24';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_fechamento']) && !empty($this->NM_ajax_info['select_html']['rel_fechamento']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_fechamento']);
+          }
+          $this->NM_ajax_info['fldList']['rel_fechamento'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 4,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_fechamento']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_fechamento']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_fechamento']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_fechamento']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_fechamento']['labList'] = $aLabel;
+          }
+   }
+
+          //----- rel_transporte
+   function ajax_return_values_rel_transporte($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_transporte", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_transporte);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_transporte = $this->rel_transporte;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Oferecido pela empresa') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Oferecido pela empresa")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Outros') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Outros")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_transporte'][] = 'Oferecido pela empresa';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_transporte'][] = 'Outros';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_transporte']) && !empty($this->NM_ajax_info['select_html']['rel_transporte']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_transporte']);
+          }
+          $this->NM_ajax_info['fldList']['rel_transporte'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 2,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_transporte']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_transporte']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_transporte']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_transporte']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_transporte']['labList'] = $aLabel;
+          }
+   }
+
+          //----- info_tra
+   function ajax_return_values_info_tra($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("info_tra", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->info_tra);
+              $aLookup = array();
+          $aLookupOrig = $aLookup;
+          $this->NM_ajax_info['fldList']['info_tra'] = array(
+                       'row'    => '',
+               'type'    => 'text',
+               'valList' => array($this->form_encode_input($sTmpValue)),
+              );
+          }
+   }
+
+          //----- rel_alimentacao
+   function ajax_return_values_rel_alimentacao($bForce = false)
+   {
+          if ('navigate_form' == $this->NM_ajax_opcao || 'backup_line' == $this->NM_ajax_opcao || (isset($this->nmgp_refresh_fields) && in_array("rel_alimentacao", $this->nmgp_refresh_fields)) || $bForce)
+          {
+              $sTmpValue = NM_charset_to_utf8($this->rel_alimentacao);
+              $aLookup = array();
+              $this->_tmp_lookup_rel_alimentacao = $this->rel_alimentacao;
+
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Unidade Prisional ') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Unidade Prisional ")));
+$aLookup[] = array(form_unidade_relatorio_pack_protect_string('Empresa') => str_replace('<', '&lt;',form_unidade_relatorio_pack_protect_string("Empresa")));
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_alimentacao'][] = 'Unidade Prisional ';
+$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['Lookup_rel_alimentacao'][] = 'Empresa';
+          $aLookupOrig = $aLookup;
+          $sOptComp = "";
+          if (isset($this->NM_ajax_info['select_html']['rel_alimentacao']) && !empty($this->NM_ajax_info['select_html']['rel_alimentacao']))
+          {
+              $sOptComp = str_replace('{SC_100PERC_CLASS_INPUT}', $this->classes_100perc_fields['input'], $this->NM_ajax_info['select_html']['rel_alimentacao']);
+          }
+          $this->NM_ajax_info['fldList']['rel_alimentacao'] = array(
+                       'row'    => '',
+               'type'    => 'radio',
+               'switch'  => false,
+               'valList' => array($sTmpValue),
+               'colNum'  => 2,
+               'optComp'  => $sOptComp,
+              );
+          $aLabel     = array();
+          $aLabelTemp = array();
+          foreach ($this->NM_ajax_info['fldList']['rel_alimentacao']['valList'] as $i => $v)
+          {
+              $this->NM_ajax_info['fldList']['rel_alimentacao']['valList'][$i] = form_unidade_relatorio_pack_protect_string($v);
+          }
+          foreach ($aLookupOrig as $aValData)
+          {
+              if (in_array(key($aValData), $this->NM_ajax_info['fldList']['rel_alimentacao']['valList']))
+              {
+                  $aLabelTemp[key($aValData)] = current($aValData);
+              }
+          }
+          foreach ($this->NM_ajax_info['fldList']['rel_alimentacao']['valList'] as $iIndex => $sValue)
+          {
+              $aLabel[$iIndex] = (isset($aLabelTemp[$sValue])) ? $aLabelTemp[$sValue] : $sValue;
+          }
+          $this->NM_ajax_info['fldList']['rel_alimentacao']['labList'] = $aLabel;
+          }
+   }
+
+    function fetchUniqueUploadName($originalName, $uploadDir, $fieldName)
+    {
+        $originalName = trim($originalName);
+        if ('' == $originalName)
+        {
+            return $originalName;
+        }
+        if (!@is_dir($uploadDir))
+        {
+            return $originalName;
+        }
+        if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName]))
+        {
+            $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName] = array();
+            $resDir = @opendir($uploadDir);
+            if (!$resDir)
+            {
+                return $originalName;
+            }
+            while (false !== ($fileName = @readdir($resDir)))
+            {
+                if (@is_file($uploadDir . $fileName))
+                {
+                    $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName][] = $fileName;
+                }
+            }
+            @closedir($resDir);
+        }
+        if (!in_array($originalName, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName]))
+        {
+            $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName][] = $originalName;
+            return $originalName;
+        }
+        else
+        {
+            $newName = $this->fetchFileNextName($originalName, $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName]);
+            $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['upload_dir'][$fieldName][] = $newName;
+            return $newName;
+        }
+    } // fetchUniqueUploadName
+
+    function fetchFileNextName($uniqueName, $uniqueList)
+    {
+        $aPathinfo     = pathinfo($uniqueName);
+        $fileExtension = $aPathinfo['extension'];
+        $fileName      = $aPathinfo['filename'];
+        $foundName     = false;
+        $nameIt        = 1;
+        if ('' != $fileExtension)
+        {
+            $fileExtension = '.' . $fileExtension;
+        }
+        while (!$foundName)
+        {
+            $testName = $fileName . '(' . $nameIt . ')' . $fileExtension;
+            if (in_array($testName, $uniqueList))
+            {
+                $nameIt++;
+            }
+            else
+            {
+                $foundName = true;
+                return $testName;
+            }
+        }
+    } // fetchFileNextName
+
+   function ajax_add_parameters()
+   {
+   } // ajax_add_parameters
+  function nm_proc_onload($bFormat = true)
+  {
+      $this->nm_guardar_campos();
+      if ($bFormat) $this->nm_formatar_campos();
+  }
+//
+//----------------------------------------------------
+//-----> 
+//----------------------------------------------------
+//
+   function nm_troca_decimal($sc_parm1, $sc_parm2) 
+   { 
+      $this->rel_area = str_replace($sc_parm1, $sc_parm2, $this->rel_area); 
+   } 
+   function nm_poe_aspas_decimal() 
+   { 
+      $this->rel_area = "'" . $this->rel_area . "'";
+   } 
+   function nm_tira_aspas_decimal() 
+   { 
+      $this->rel_area = str_replace("'", "", $this->rel_area); 
+   } 
+//----------- 
+
+   function controle_navegacao()
+   {
+      global $sc_where;
+
+          if (false && !isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']))
+          {
+               $sc_where_pos = " WHERE ((rel_id < $this->rel_id))";
+               if ('' != $sc_where)
+               {
+                   if ('where ' == strtolower(substr(trim($sc_where), 0, 6)))
+                   {
+                       $sc_where = substr(trim($sc_where), 6);
+                   }
+                   if ('and ' == strtolower(substr(trim($sc_where), 0, 4)))
+                   {
+                       $sc_where = substr(trim($sc_where), 4);
+                   }
+                   $sc_where_pos .= ' AND (' . $sc_where . ')';
+                   $sc_where = ' WHERE ' . $sc_where;
+               }
+               $nmgp_sel_count = 'SELECT COUNT(*) AS countTest FROM ' . $this->Ini->nm_tabela . $sc_where;
+               $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_sel_count; 
+               $rsc = $this->Db->Execute($nmgp_sel_count); 
+               if ($rsc === false && !$rsc->EOF)  
+               { 
+                   $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                   exit; 
+               }  
+               $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] = $rsc->fields[0];
+               $rsc->Close(); 
+               if ('' != $this->rel_id)
+               {
+               $nmgp_sel_count = 'SELECT COUNT(*) AS countTest FROM ' . $this->Ini->nm_tabela . $sc_where_pos;
+               $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_sel_count; 
+               $rsc = $this->Db->Execute($nmgp_sel_count); 
+               if ($rsc === false && !$rsc->EOF)  
+               { 
+                   $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                   exit; 
+               }  
+               $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = $rsc->fields[0];
+               if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] < 0)
+               {
+                   $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0;
+               }
+               $rsc->Close(); 
+               }
+               else
+               {
+                   $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0;
+               }
+          }
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['qt_reg_grid'] = 1;
+          if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio']))
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0;
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final']  = 0;
+          }
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = $this->NM_ajax_info['param']['nmgp_opcao'];
+          if (in_array($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'], array('incluir', 'alterar', 'excluir')))
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = '';
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] == 'inicio')
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0;
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] == 'retorna')
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] - $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['qt_reg_grid'];
+              if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] < 0)
+              {
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0 ;
+              }
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] == 'avanca' && (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] > $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final']))
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final'];
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] == 'final')
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] - $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['qt_reg_grid'];
+              if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] < 0)
+              {
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] = 0;
+              }
+          }
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'] + $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['qt_reg_grid'];
+          $this->Nav_permite_ret = 0 != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['inicio'];
+          $this->Nav_permite_ava = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['final'];
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = '';
+
+   }
+
+   function temRegistros($sWhere)
+   {
+       if ('' == $sWhere)
+       {
+           return false;
+       }
+       $nmgp_sel_count = 'SELECT COUNT(*) AS countTest FROM ' . $this->Ini->nm_tabela . ' WHERE ' . $sWhere;
+       $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_sel_count; 
+       $rsc = $this->Db->Execute($nmgp_sel_count); 
+       if ($rsc === false && !$rsc->EOF)
+       {
+           $this->Erro->mensagem(__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg());
+           exit; 
+       }
+       $iTotal = $rsc->fields[0];
+       $rsc->Close();
+       return 0 < $iTotal;
+   } // temRegistros
+
+   function deletaRegistros($sWhere)
+   {
+       if ('' == $sWhere)
+       {
+           return false;
+       }
+       $nmgp_sel_count = 'DELETE FROM ' . $this->Ini->nm_tabela . ' WHERE ' . $sWhere;
+       $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_sel_count; 
+       $rsc = $this->Db->Execute($nmgp_sel_count); 
+       $bResult = $rsc;
+       $rsc->Close();
+       return $bResult == true;
+   } // deletaRegistros
+    function handleDbErrorMessage(&$dbErrorMessage, $dbErrorCode)
+    {
+        if (1267 == $dbErrorCode) {
+            $dbErrorMessage = $this->Ini->Nm_lang['lang_errm_db_invalid_collation'];
+        }
+    }
+
+
+   function nm_acessa_banco() 
+   { 
+      global  $nm_form_submit, $teste_validade, $sc_where;
+ 
+      $NM_val_null = array();
+      $NM_val_form = array();
+      $this->sc_erro_insert = "";
+      $this->sc_erro_update = "";
+      $this->sc_erro_delete = "";
+      if (!empty($this->sc_force_zero))
+      {
+          foreach ($this->sc_force_zero as $i_force_zero => $sc_force_zero_field)
+          {
+              eval('if ($this->' . $sc_force_zero_field . ' == 0) {$this->' . $sc_force_zero_field . ' = "";}');
+          }
+      }
+      $this->sc_force_zero = array();
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $salva_opcao = $this->nmgp_opcao; 
+      if ($this->sc_evento != "novo" && $this->sc_evento != "incluir") 
+      { 
+          $this->sc_evento = ""; 
+      } 
+      if ((!isset($this->Ini->nm_bases_access) || !in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access)) && !$this->Ini->sc_tem_trans_banco && in_array($this->nmgp_opcao, array('excluir', 'incluir', 'alterar')))
+      { 
+          $this->Ini->sc_tem_trans_banco = $this->Db->BeginTrans(); 
+      } 
+      $NM_val_form['rel_segmento'] = $this->rel_segmento;
+      $NM_val_form['rel_epi'] = $this->rel_epi;
+      $NM_val_form['rel_local_trabalho'] = $this->rel_local_trabalho;
+      $NM_val_form['rel_area'] = $this->rel_area;
+      $NM_val_form['rel_local_identificacao'] = $this->rel_local_identificacao;
+      $NM_val_form['rel_supervisores'] = $this->rel_supervisores;
+      $NM_val_form['rel_jornada'] = $this->rel_jornada;
+      $NM_val_form['info_jor'] = $this->info_jor;
+      $NM_val_form['rel_hr_entra_sai'] = $this->rel_hr_entra_sai;
+      $NM_val_form['rel_hr_almoco'] = $this->rel_hr_almoco;
+      $NM_val_form['rel_seguro'] = $this->rel_seguro;
+      $NM_val_form['rel_fechamento'] = $this->rel_fechamento;
+      $NM_val_form['rel_transporte'] = $this->rel_transporte;
+      $NM_val_form['info_tra'] = $this->info_tra;
+      $NM_val_form['rel_alimentacao'] = $this->rel_alimentacao;
+      $NM_val_form['rel_id'] = $this->rel_id;
+      $NM_val_form['sol_id'] = $this->sol_id;
+      $NM_val_form['rel_data'] = $this->rel_data;
+      if ($this->rel_id === "" || is_null($this->rel_id))  
+      { 
+          $this->rel_id = 0;
+      } 
+      if ($this->sol_id === "" || is_null($this->sol_id))  
+      { 
+          $this->sol_id = 0;
+          $this->sc_force_zero[] = 'sol_id';
+      } 
+      if ($this->rel_area === "" || is_null($this->rel_area))  
+      { 
+          $this->rel_area = 0;
+          $this->sc_force_zero[] = 'rel_area';
+      } 
+      $nm_bases_lob_geral = array_merge($this->Ini->nm_bases_oracle, $this->Ini->nm_bases_ibase, $this->Ini->nm_bases_informix, $this->Ini->nm_bases_mysql, $this->Ini->nm_bases_access, $this->Ini->nm_bases_sqlite, array('pdo_ibm'), array('pdo_sqlsrv'));
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['decimal_db'] == ",") 
+      {
+          $this->nm_troca_decimal(".", ",");
+      }
+      if ($this->nmgp_opcao == "alterar" || $this->nmgp_opcao == "incluir") 
+      {
+          $this->rel_segmento_before_qstr = $this->rel_segmento;
+          $this->rel_segmento = substr($this->Db->qstr($this->rel_segmento), 1, -1); 
+          if ($this->rel_segmento == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_segmento = "null"; 
+              $NM_val_null[] = "rel_segmento";
+          } 
+          $this->rel_epi_before_qstr = $this->rel_epi;
+          $this->rel_epi = substr($this->Db->qstr($this->rel_epi), 1, -1); 
+          if ($this->rel_epi == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_epi = "null"; 
+              $NM_val_null[] = "rel_epi";
+          } 
+          $this->rel_local_trabalho_before_qstr = $this->rel_local_trabalho;
+          $this->rel_local_trabalho = substr($this->Db->qstr($this->rel_local_trabalho), 1, -1); 
+          if ($this->rel_local_trabalho == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_local_trabalho = "null"; 
+              $NM_val_null[] = "rel_local_trabalho";
+          } 
+          $this->rel_local_identificacao_before_qstr = $this->rel_local_identificacao;
+          $this->rel_local_identificacao = substr($this->Db->qstr($this->rel_local_identificacao), 1, -1); 
+          if ($this->rel_local_identificacao == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_local_identificacao = "null"; 
+              $NM_val_null[] = "rel_local_identificacao";
+          } 
+          $this->rel_supervisores_before_qstr = $this->rel_supervisores;
+          $this->rel_supervisores = substr($this->Db->qstr($this->rel_supervisores), 1, -1); 
+          if ($this->rel_supervisores == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_supervisores = "null"; 
+              $NM_val_null[] = "rel_supervisores";
+          } 
+          $this->rel_jornada_before_qstr = $this->rel_jornada;
+          $this->rel_jornada = substr($this->Db->qstr($this->rel_jornada), 1, -1); 
+          if ($this->rel_jornada == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_jornada = "null"; 
+              $NM_val_null[] = "rel_jornada";
+          } 
+          $this->rel_hr_entra_sai_before_qstr = $this->rel_hr_entra_sai;
+          $this->rel_hr_entra_sai = substr($this->Db->qstr($this->rel_hr_entra_sai), 1, -1); 
+          if ($this->rel_hr_entra_sai == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_hr_entra_sai = "null"; 
+              $NM_val_null[] = "rel_hr_entra_sai";
+          } 
+          $this->rel_hr_almoco_before_qstr = $this->rel_hr_almoco;
+          $this->rel_hr_almoco = substr($this->Db->qstr($this->rel_hr_almoco), 1, -1); 
+          if ($this->rel_hr_almoco == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_hr_almoco = "null"; 
+              $NM_val_null[] = "rel_hr_almoco";
+          } 
+          $this->rel_seguro_before_qstr = $this->rel_seguro;
+          $this->rel_seguro = substr($this->Db->qstr($this->rel_seguro), 1, -1); 
+          if ($this->rel_seguro == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_seguro = "null"; 
+              $NM_val_null[] = "rel_seguro";
+          } 
+          $this->rel_fechamento_before_qstr = $this->rel_fechamento;
+          $this->rel_fechamento = substr($this->Db->qstr($this->rel_fechamento), 1, -1); 
+          if ($this->rel_fechamento == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_fechamento = "null"; 
+              $NM_val_null[] = "rel_fechamento";
+          } 
+          $this->rel_transporte_before_qstr = $this->rel_transporte;
+          $this->rel_transporte = substr($this->Db->qstr($this->rel_transporte), 1, -1); 
+          if ($this->rel_transporte == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_transporte = "null"; 
+              $NM_val_null[] = "rel_transporte";
+          } 
+          $this->rel_alimentacao_before_qstr = $this->rel_alimentacao;
+          $this->rel_alimentacao = substr($this->Db->qstr($this->rel_alimentacao), 1, -1); 
+          if ($this->rel_alimentacao == "" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))  
+          { 
+              $this->rel_alimentacao = "null"; 
+              $NM_val_null[] = "rel_alimentacao";
+          } 
+          if ($this->rel_data == "")  
+          { 
+              $this->rel_data = "null"; 
+              $NM_val_null[] = "rel_data";
+          } 
+      }
+      if ($this->nmgp_opcao == "alterar") 
+      {
+          $SC_fields_update = array(); 
+          if (($this->Embutida_form || $this->Embutida_multi) && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']))
+          {
+              foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key'] as $sFKName => $sFKValue)
+              {
+                   if (isset($this->sc_conv_var[$sFKName]))
+                   {
+                       $sFKName = $this->sc_conv_var[$sFKName];
+                   }
+                  eval("\$this->" . $sFKName . " = \"" . $sFKValue . "\";");
+              }
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['decimal_db'] == ",") 
+          {
+              $this->nm_poe_aspas_decimal();
+          }
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id ";
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id ";
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id ";
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id ";
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          else  
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id ";
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          if ($rs1 === false)  
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+              if ($this->NM_ajax_flag)
+              {
+                 form_unidade_relatorio_pack_ajax_response();
+              }
+              exit; 
+          }  
+          $bUpdateOk = true;
+          $tmp_result = (int) $rs1->fields[0]; 
+          if ($tmp_result != 1) 
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "critica", $this->Ini->Nm_lang['lang_errm_nfnd']); 
+              $this->nmgp_opcao = "nada"; 
+              $bUpdateOk = false;
+              $this->sc_evento = 'update';
+          } 
+          $aUpdateOk = array();
+          $bUpdateOk = $bUpdateOk && empty($aUpdateOk);
+          if ($bUpdateOk)
+          { 
+              $rs1->Close(); 
+              $aDoNotUpdate = array();
+              $this->rel_data =  date('Y') . "-" . date('m')  . "-" . date('d');
+              $NM_val_form['rel_data'] = $this->rel_data;
+              $this->NM_ajax_changed['rel_data'] = true;
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              else 
+              { 
+                  $comando = "UPDATE " . $this->Ini->nm_tabela . " SET ";  
+                  $SC_fields_update[] = "rel_segmento = '$this->rel_segmento', rel_epi = '$this->rel_epi', rel_area = $this->rel_area, rel_local_trabalho = '$this->rel_local_trabalho', rel_local_identificacao = '$this->rel_local_identificacao', rel_supervisores = '$this->rel_supervisores', rel_jornada = '$this->rel_jornada', rel_hr_entra_sai = '$this->rel_hr_entra_sai', rel_hr_almoco = '$this->rel_hr_almoco', rel_seguro = '$this->rel_seguro', rel_fechamento = '$this->rel_fechamento', rel_transporte = '$this->rel_transporte', rel_alimentacao = '$this->rel_alimentacao'"; 
+              } 
+              if (isset($NM_val_form['sol_id']) && $NM_val_form['sol_id'] != $this->nmgp_dados_select['sol_id']) 
+              { 
+                  $SC_fields_update[] = "sol_id = $this->sol_id"; 
+              } 
+              if (isset($NM_val_form['rel_data']) && $NM_val_form['rel_data'] != $this->nmgp_dados_select['rel_data']) 
+              { 
+                  if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+                  { 
+                      $SC_fields_update[] = "rel_data = #$this->rel_data#"; 
+                  } 
+                  elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+                  { 
+                      $SC_fields_update[] = "rel_data = EXTEND('" . $this->rel_data . "', YEAR TO DAY)"; 
+                  } 
+                  else
+                  { 
+                      $SC_fields_update[] = "rel_data = " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ""; 
+                  } 
+              } 
+              $comando .= implode(",", $SC_fields_update);  
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+              {
+                  $comando .= " WHERE rel_id = $this->rel_id ";  
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              {
+                  $comando .= " WHERE rel_id = $this->rel_id ";  
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              {
+                  $comando .= " WHERE rel_id = $this->rel_id ";  
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                  $comando .= " WHERE rel_id = $this->rel_id ";  
+              }  
+              else  
+              {
+                  $comando .= " WHERE rel_id = $this->rel_id ";  
+              }  
+              $comando = str_replace("N'null'", "null", $comando) ; 
+              $comando = str_replace("'null'", "null", $comando) ; 
+              $comando = str_replace("#null#", "null", $comando) ; 
+              $comando = str_replace($this->Ini->date_delim . "null" . $this->Ini->date_delim1, "null", $comando) ; 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                $comando = str_replace("EXTEND('', YEAR TO FRACTION)", "null", $comando) ; 
+                $comando = str_replace("EXTEND(null, YEAR TO FRACTION)", "null", $comando) ; 
+                $comando = str_replace("EXTEND('', YEAR TO DAY)", "null", $comando) ; 
+                $comando = str_replace("EXTEND(null, YEAR TO DAY)", "null", $comando) ; 
+              }  
+              $useUpdateProcedure = false;
+              if (!empty($SC_fields_update) || $useUpdateProcedure)
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = $comando; 
+                  $rs = $this->Db->Execute($comando);  
+                  if ($rs === false) 
+                  { 
+                      if (FALSE === strpos(strtoupper($this->Db->ErrorMsg()), "MAIL SENT") && FALSE === strpos(strtoupper($this->Db->ErrorMsg()), "WARNING"))
+                      {
+                          $dbErrorMessage = $this->Db->ErrorMsg();
+                          $dbErrorCode = $this->Db->ErrorNo();
+                          $this->handleDbErrorMessage($dbErrorMessage, $dbErrorCode);
+                          $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_updt'], $dbErrorMessage, true);
+                          if (isset($_SESSION['scriptcase']['erro_handler']) && $_SESSION['scriptcase']['erro_handler']) 
+                          { 
+                              $this->sc_erro_update = $dbErrorMessage;
+                              $this->NM_rollback_db(); 
+                              if ($this->NM_ajax_flag)
+                              {
+                                  form_unidade_relatorio_pack_ajax_response();
+                              }
+                              exit;  
+                          }   
+                      }   
+                  }   
+              }   
+              $this->rel_segmento = $this->rel_segmento_before_qstr;
+              $this->rel_epi = $this->rel_epi_before_qstr;
+              $this->rel_local_trabalho = $this->rel_local_trabalho_before_qstr;
+              $this->rel_local_identificacao = $this->rel_local_identificacao_before_qstr;
+              $this->rel_supervisores = $this->rel_supervisores_before_qstr;
+              $this->rel_jornada = $this->rel_jornada_before_qstr;
+              $this->rel_hr_entra_sai = $this->rel_hr_entra_sai_before_qstr;
+              $this->rel_hr_almoco = $this->rel_hr_almoco_before_qstr;
+              $this->rel_seguro = $this->rel_seguro_before_qstr;
+              $this->rel_fechamento = $this->rel_fechamento_before_qstr;
+              $this->rel_transporte = $this->rel_transporte_before_qstr;
+              $this->rel_alimentacao = $this->rel_alimentacao_before_qstr;
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $nm_bases_lob_geral))
+              { 
+              }   
+              $this->sc_evento = "update"; 
+              $this->nmgp_opcao = "igual"; 
+              $this->nm_flag_iframe = true;
+              if ($this->lig_edit_lookup)
+              {
+                  $this->lig_edit_lookup_call = true;
+              }
+
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['db_changed'] = true;
+              if ($this->NM_ajax_flag) {
+                  $this->NM_ajax_info['clearUpload'] = 'S';
+              }
+
+
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_segmento'])) { $this->rel_segmento = $NM_val_form['rel_segmento']; }
+              elseif (isset($this->rel_segmento)) { $this->nm_limpa_alfa($this->rel_segmento); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_epi'])) { $this->rel_epi = $NM_val_form['rel_epi']; }
+              elseif (isset($this->rel_epi)) { $this->nm_limpa_alfa($this->rel_epi); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_area'])) { $this->rel_area = $NM_val_form['rel_area']; }
+              elseif (isset($this->rel_area)) { $this->nm_limpa_alfa($this->rel_area); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_local_trabalho'])) { $this->rel_local_trabalho = $NM_val_form['rel_local_trabalho']; }
+              elseif (isset($this->rel_local_trabalho)) { $this->nm_limpa_alfa($this->rel_local_trabalho); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_local_identificacao'])) { $this->rel_local_identificacao = $NM_val_form['rel_local_identificacao']; }
+              elseif (isset($this->rel_local_identificacao)) { $this->nm_limpa_alfa($this->rel_local_identificacao); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_supervisores'])) { $this->rel_supervisores = $NM_val_form['rel_supervisores']; }
+              elseif (isset($this->rel_supervisores)) { $this->nm_limpa_alfa($this->rel_supervisores); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_jornada'])) { $this->rel_jornada = $NM_val_form['rel_jornada']; }
+              elseif (isset($this->rel_jornada)) { $this->nm_limpa_alfa($this->rel_jornada); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_hr_entra_sai'])) { $this->rel_hr_entra_sai = $NM_val_form['rel_hr_entra_sai']; }
+              elseif (isset($this->rel_hr_entra_sai)) { $this->nm_limpa_alfa($this->rel_hr_entra_sai); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_hr_almoco'])) { $this->rel_hr_almoco = $NM_val_form['rel_hr_almoco']; }
+              elseif (isset($this->rel_hr_almoco)) { $this->nm_limpa_alfa($this->rel_hr_almoco); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_seguro'])) { $this->rel_seguro = $NM_val_form['rel_seguro']; }
+              elseif (isset($this->rel_seguro)) { $this->nm_limpa_alfa($this->rel_seguro); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_fechamento'])) { $this->rel_fechamento = $NM_val_form['rel_fechamento']; }
+              elseif (isset($this->rel_fechamento)) { $this->nm_limpa_alfa($this->rel_fechamento); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_transporte'])) { $this->rel_transporte = $NM_val_form['rel_transporte']; }
+              elseif (isset($this->rel_transporte)) { $this->nm_limpa_alfa($this->rel_transporte); }
+              if     (isset($NM_val_form) && isset($NM_val_form['rel_alimentacao'])) { $this->rel_alimentacao = $NM_val_form['rel_alimentacao']; }
+              elseif (isset($this->rel_alimentacao)) { $this->nm_limpa_alfa($this->rel_alimentacao); }
+
+              $this->nm_formatar_campos();
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              {
+              }
+
+              $aOldRefresh               = $this->nmgp_refresh_fields;
+              $this->nmgp_refresh_fields = array_diff(array('rel_segmento', 'rel_epi', 'rel_local_trabalho', 'rel_area', 'rel_local_identificacao', 'rel_supervisores', 'rel_jornada', 'info_jor', 'rel_hr_entra_sai', 'rel_hr_almoco', 'rel_seguro', 'rel_fechamento', 'rel_transporte', 'info_tra', 'rel_alimentacao'), $aDoNotUpdate);
+              $this->ajax_return_values();
+              $this->nmgp_refresh_fields = $aOldRefresh;
+
+              $this->nm_tira_formatacao();
+          }  
+      }  
+      if ($this->nmgp_opcao == "incluir") 
+      { 
+          $NM_cmp_auto = "";
+          $NM_seq_auto = "";
+          if (($this->Embutida_form || $this->Embutida_multi) && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']))
+          {
+              foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key'] as $sFKName => $sFKValue)
+              {
+                   if (isset($this->sc_conv_var[$sFKName]))
+                   {
+                       $sFKName = $this->sc_conv_var[$sFKName];
+                   }
+                  eval("\$this->" . $sFKName . " = \"" . $sFKValue . "\";");
+              }
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['decimal_db'] == ",") 
+          {
+              $this->nm_poe_aspas_decimal();
+          }
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+          { 
+              $NM_seq_auto = "NULL, ";
+              $NM_cmp_auto = "rel_id, ";
+          } 
+              $this->rel_data =  date('Y') . "-" . date('m')  . "-" . date('d');
+          $bInsertOk = true;
+          $aInsertOk = array(); 
+          $bInsertOk = $bInsertOk && empty($aInsertOk);
+          if (!isset($_POST['nmgp_ins_valid']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['insert_validation'] != $_POST['nmgp_ins_valid'])
+          {
+              $bInsertOk = false;
+              $this->Erro->mensagem(__FILE__, __LINE__, 'security', $this->Ini->Nm_lang['lang_errm_inst_vald']);
+              if (isset($_SESSION['scriptcase']['erro_handler']) && $_SESSION['scriptcase']['erro_handler'])
+              {
+                  $this->nmgp_opcao = 'refresh_insert';
+                  if ($this->NM_ajax_flag)
+                  {
+                      form_unidade_relatorio_pack_ajax_response();
+                      exit;
+                  }
+              }
+          }
+          if ($bInsertOk)
+          { 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+              { 
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES ($this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', #$this->rel_data#)"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              { 
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+              { 
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', EXTEND('$this->rel_data', YEAR TO DAY))"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              elseif ($this->Ini->nm_tpbanco == 'pdo_ibm')
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              else
+              {
+                  $comando = "INSERT INTO " . $this->Ini->nm_tabela . " (" . $NM_cmp_auto . "sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data) VALUES (" . $NM_seq_auto . "$this->sol_id, '$this->rel_segmento', '$this->rel_epi', $this->rel_area, '$this->rel_local_trabalho', '$this->rel_local_identificacao', '$this->rel_supervisores', '$this->rel_jornada', '$this->rel_hr_entra_sai', '$this->rel_hr_almoco', '$this->rel_seguro', '$this->rel_fechamento', '$this->rel_transporte', '$this->rel_alimentacao', " . $this->Ini->date_delim . $this->rel_data . $this->Ini->date_delim1 . ")"; 
+              }
+              $comando = str_replace("N'null'", "null", $comando) ; 
+              $comando = str_replace("'null'", "null", $comando) ; 
+              $comando = str_replace("#null#", "null", $comando) ; 
+              $comando = str_replace($this->Ini->date_delim . "null" . $this->Ini->date_delim1, "null", $comando) ; 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                $comando = str_replace("EXTEND('', YEAR TO FRACTION)", "null", $comando) ; 
+                $comando = str_replace("EXTEND(null, YEAR TO FRACTION)", "null", $comando) ; 
+                $comando = str_replace("EXTEND('', YEAR TO DAY)", "null", $comando) ; 
+                $comando = str_replace("EXTEND(null, YEAR TO DAY)", "null", $comando) ; 
+              }  
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = $comando; 
+              $rs = $this->Db->Execute($comando); 
+              if ($rs === false)  
+              { 
+                  if (FALSE === strpos(strtoupper($this->Db->ErrorMsg()), "MAIL SENT") && FALSE === strpos(strtoupper($this->Db->ErrorMsg()), "WARNING"))
+                  {
+                      $dbErrorMessage = $this->Db->ErrorMsg();
+                      $dbErrorCode = $this->Db->ErrorNo();
+                      $this->handleDbErrorMessage($dbErrorMessage, $dbErrorCode);
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_inst'], $dbErrorMessage, true);
+                      if (isset($_SESSION['scriptcase']['erro_handler']) && $_SESSION['scriptcase']['erro_handler'])
+                      { 
+                          $this->sc_erro_insert = $dbErrorMessage;
+                          $this->nmgp_opcao     = 'refresh_insert';
+                          $this->NM_rollback_db(); 
+                          if ($this->NM_ajax_flag)
+                          {
+                              form_unidade_relatorio_pack_ajax_response();
+                              exit; 
+                          }
+                      }  
+                  }  
+              }  
+              if ('refresh_insert' != $this->nmgp_opcao)
+              {
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql) || in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access) || in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase)) 
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select @@identity"; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      $this->NM_rollback_db(); 
+                      if ($this->NM_ajax_flag)
+                      {
+                          form_unidade_relatorio_pack_ajax_response();
+                      }
+                      exit; 
+                  } 
+                  $this->rel_id =  $rsy->fields[0];
+                 $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select last_insert_id()"; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "SELECT dbinfo('sqlca.sqlerrd1') FROM " . $this->Ini->nm_tabela; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select .currval from dual"; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_db2))
+              { 
+                  $str_tabela = "SYSIBM.SYSDUMMY1"; 
+                  if($this->Ini->nm_con_use_schema == "N") 
+                  { 
+                          $str_tabela = "SYSDUMMY1"; 
+                  } 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "SELECT IDENTITY_VAL_LOCAL() FROM " . $str_tabela; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select CURRVAL('')"; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select gen_id(, 0) from " . $this->Ini->nm_tabela; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+              { 
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select last_insert_rowid()"; 
+                  $rsy = $this->Db->Execute($_SESSION['scriptcase']['sc_sql_ult_comando']); 
+                  if ($rsy === false && !$rsy->EOF)  
+                  { 
+                      $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+                      exit; 
+                  } 
+                  $this->rel_id = $rsy->fields[0];
+                  $rsy->Close(); 
+              } 
+              $this->rel_segmento = $this->rel_segmento_before_qstr;
+              $this->rel_epi = $this->rel_epi_before_qstr;
+              $this->rel_local_trabalho = $this->rel_local_trabalho_before_qstr;
+              $this->rel_local_identificacao = $this->rel_local_identificacao_before_qstr;
+              $this->rel_supervisores = $this->rel_supervisores_before_qstr;
+              $this->rel_jornada = $this->rel_jornada_before_qstr;
+              $this->rel_hr_entra_sai = $this->rel_hr_entra_sai_before_qstr;
+              $this->rel_hr_almoco = $this->rel_hr_almoco_before_qstr;
+              $this->rel_seguro = $this->rel_seguro_before_qstr;
+              $this->rel_fechamento = $this->rel_fechamento_before_qstr;
+              $this->rel_transporte = $this->rel_transporte_before_qstr;
+              $this->rel_alimentacao = $this->rel_alimentacao_before_qstr;
+              }
+
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['db_changed'] = true;
+
+              if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']))
+              {
+                  unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']);
+              }
+
+              $this->sc_evento = "insert"; 
+              $this->rel_segmento = $this->rel_segmento_before_qstr;
+              $this->rel_epi = $this->rel_epi_before_qstr;
+              $this->rel_local_trabalho = $this->rel_local_trabalho_before_qstr;
+              $this->rel_local_identificacao = $this->rel_local_identificacao_before_qstr;
+              $this->rel_supervisores = $this->rel_supervisores_before_qstr;
+              $this->rel_jornada = $this->rel_jornada_before_qstr;
+              $this->rel_hr_entra_sai = $this->rel_hr_entra_sai_before_qstr;
+              $this->rel_hr_almoco = $this->rel_hr_almoco_before_qstr;
+              $this->rel_seguro = $this->rel_seguro_before_qstr;
+              $this->rel_fechamento = $this->rel_fechamento_before_qstr;
+              $this->rel_transporte = $this->rel_transporte_before_qstr;
+              $this->rel_alimentacao = $this->rel_alimentacao_before_qstr;
+              if (empty($this->sc_erro_insert)) {
+                  $this->record_insert_ok = true;
+              } 
+              if ('refresh_insert' != $this->nmgp_opcao && (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_insert']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_redir_insert'] != "S"))
+              {
+              $this->nmgp_opcao = "novo"; 
+              if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "R")
+              { 
+                   $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['return_edit'] = "new";
+              } 
+              }
+              $this->nm_flag_iframe = true;
+          } 
+          if ($this->lig_edit_lookup)
+          {
+              $this->lig_edit_lookup_call = true;
+          }
+      } 
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['decimal_db'] == ",") 
+      {
+          $this->nm_tira_aspas_decimal();
+      }
+      if ($this->nmgp_opcao == "excluir") 
+      { 
+          $this->rel_id = substr($this->Db->qstr($this->rel_id), 1, -1); 
+
+          $bDelecaoOk = true;
+          $sMsgErro   = '';
+
+          if ($bDelecaoOk)
+          {
+
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id"; 
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id"; 
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id"; 
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id"; 
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          else  
+          {
+              $_SESSION['scriptcase']['sc_sql_ult_comando'] = "select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id"; 
+              $rs1 = $this->Db->Execute("select count(*) AS countTest from " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+          }  
+          if ($rs1 === false)  
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+              exit; 
+          }  
+          if ($rs1 === false)  
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dbas'], $this->Db->ErrorMsg()); 
+              exit; 
+          }  
+          $tmp_result = (int) $rs1->fields[0]; 
+          if ($tmp_result != 1) 
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "critica", $this->Ini->Nm_lang['lang_errm_dele_nfnd']); 
+              $this->nmgp_opcao = "nada"; 
+              $this->sc_evento = 'delete';
+          } 
+          else 
+          { 
+              $rs1->Close(); 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+              {
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "; 
+                  $rs = $this->Db->Execute("DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              {
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "; 
+                  $rs = $this->Db->Execute("DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              {
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "; 
+                  $rs = $this->Db->Execute("DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "; 
+                  $rs = $this->Db->Execute("DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+              }  
+              else  
+              {
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = "DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "; 
+                  $rs = $this->Db->Execute("DELETE FROM " . $this->Ini->nm_tabela . " where rel_id = $this->rel_id "); 
+              }  
+              if ($rs === false) 
+              { 
+                  $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dele'], $this->Db->ErrorMsg(), true); 
+                  if (isset($_SESSION['scriptcase']['erro_handler']) && $_SESSION['scriptcase']['erro_handler']) 
+                  { 
+                      $this->sc_erro_delete = $this->Db->ErrorMsg();  
+                      $this->NM_rollback_db(); 
+                      if ($this->NM_ajax_flag)
+                      {
+                          form_unidade_relatorio_pack_ajax_response();
+                          exit; 
+                      }
+                  } 
+              } 
+              $this->sc_evento = "delete"; 
+              if (empty($this->sc_erro_delete)) {
+                  $this->record_delete_ok = true;
+              }
+              $this->nmgp_opcao = "avanca"; 
+              $this->nm_flag_iframe = true;
+
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['db_changed'] = true;
+
+              if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']))
+              {
+                  unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']);
+              }
+
+              if ($this->lig_edit_lookup)
+              {
+                  $this->lig_edit_lookup_call = true;
+              }
+          }
+
+          }
+          else
+          {
+              $this->sc_evento = "delete"; 
+              $this->nmgp_opcao = "igual"; 
+              $this->Erro->mensagem(__FILE__, __LINE__, "critica", $sMsgErro); 
+          }
+
+      }  
+      if (!empty($this->sc_force_zero))
+      {
+          foreach ($this->sc_force_zero as $i_force_zero => $sc_force_zero_field)
+          {
+              eval('if ($this->' . $sc_force_zero_field . ' == 0) {$this->' . $sc_force_zero_field . ' = "";}');
+          }
+      }
+      $this->sc_force_zero = array();
+      if (!empty($NM_val_null))
+      {
+          foreach ($NM_val_null as $i_val_null => $sc_val_null_field)
+          {
+              eval('$this->' . $sc_val_null_field . ' = "";');
+          }
+      }
+      if ($salva_opcao == "incluir" && $GLOBALS["erro_incl"] != 1) 
+      { 
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['parms'] = "rel_id?#?$this->rel_id?@?"; 
+      }
+      $this->NM_commit_db(); 
+      if ($this->sc_evento == "update")
+      { 
+          return; 
+      } 
+      if ($this->sc_evento != "insert" && $this->sc_evento != "update" && $this->sc_evento != "delete")
+      { 
+          $this->rel_id = null === $this->rel_id ? null : substr($this->Db->qstr($this->rel_id), 1, -1); 
+      } 
+      if (isset($this->NM_where_filter))
+      {
+          $this->NM_where_filter = str_replace("@percent@", "%", $this->NM_where_filter);
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'] = trim($this->NM_where_filter);
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']))
+          {
+              unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']);
+          }
+      }
+      $sc_where_filter = '';
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form'])
+      {
+          $sc_where_filter = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'] && $sc_where_filter != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'])
+      {
+          if (empty($sc_where_filter))
+          {
+              $sc_where_filter = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'];
+          }
+          else
+          {
+              $sc_where_filter .= " and (" . $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'] . ")";
+          }
+      }
+      if ($this->nmgp_opcao != "novo" && $this->nmgp_opcao != "nada" && $this->nmgp_opcao != "inicio")
+      { 
+          $this->nmgp_opcao = "igual"; 
+      } 
+      $GLOBALS["NM_ERRO_IBASE"] = 0;  
+//---------- 
+      if ($this->nmgp_opcao != "novo" && $this->nmgp_opcao != "nada" && $this->nmgp_opcao != "refresh_insert") 
+      { 
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['parms'] = ""; 
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+          { 
+              $GLOBALS["NM_ERRO_IBASE"] = 1;  
+          } 
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+          { 
+              $nmgp_select = "SELECT rel_id, sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, str_replace (convert(char(10),rel_data,102), '.', '-') + ' ' + convert(char(8),rel_data,20) from " . $this->Ini->nm_tabela ; 
+          } 
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+          { 
+              $nmgp_select = "SELECT rel_id, sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, convert(char(23),rel_data,121) from " . $this->Ini->nm_tabela ; 
+          } 
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+          { 
+              $nmgp_select = "SELECT rel_id, sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data from " . $this->Ini->nm_tabela ; 
+          } 
+          elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+          { 
+              $nmgp_select = "SELECT rel_id, sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, EXTEND(rel_data, YEAR TO DAY) from " . $this->Ini->nm_tabela ; 
+          } 
+          else 
+          { 
+              $nmgp_select = "SELECT rel_id, sol_id, rel_segmento, rel_epi, rel_area, rel_local_trabalho, rel_local_identificacao, rel_supervisores, rel_jornada, rel_hr_entra_sai, rel_hr_almoco, rel_seguro, rel_fechamento, rel_transporte, rel_alimentacao, rel_data from " . $this->Ini->nm_tabela ; 
+          } 
+          $aWhere = array();
+          $aWhere[] = $sc_where_filter;
+          if ($this->nmgp_opcao == "igual" || (($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "R") && ($this->sc_evento == "insert" || $this->sc_evento == "update")) )
+          { 
+              if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+              {
+                  $aWhere[] = "rel_id = $this->rel_id"; 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+              {
+                  $aWhere[] = "rel_id = $this->rel_id"; 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+              {
+                  $aWhere[] = "rel_id = $this->rel_id"; 
+              }  
+              elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+              {
+                  $aWhere[] = "rel_id = $this->rel_id"; 
+              }  
+              else  
+              {
+                  $aWhere[] = "rel_id = $this->rel_id"; 
+              }  
+              if (!empty($sc_where_filter))  
+              {
+                  $teste_select = $nmgp_select . $this->returnWhere($aWhere);
+                  $_SESSION['scriptcase']['sc_sql_ult_comando'] = $teste_select; 
+                  $rs = $this->Db->Execute($teste_select); 
+                  if ($rs->EOF)
+                  {
+                     $aWhere = array($sc_where_filter);
+                  }  
+                  $rs->Close(); 
+              }  
+          } 
+          $nmgp_select .= $this->returnWhere($aWhere) . ' ';
+          $sc_order_by = "";
+          $sc_order_by = "rel_id";
+          $sc_order_by = str_replace("order by ", "", $sc_order_by);
+          $sc_order_by = str_replace("ORDER BY ", "", trim($sc_order_by));
+          if (!empty($sc_order_by))
+          {
+              $nmgp_select .= " order by $sc_order_by "; 
+          }
+          if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "R")
+          {
+              if ($this->sc_evento == "update")
+              {
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['select'] = $nmgp_select;
+                  $this->nm_gera_html();
+              } 
+              elseif (!empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['select']))
+              { 
+                  $nmgp_select = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['select'];
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['select'] = ""; 
+              } 
+          } 
+          $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_select; 
+          $rs = $this->Db->Execute($nmgp_select) ; 
+          if ($rs === false && !$rs->EOF && $GLOBALS["NM_ERRO_IBASE"] != 1) 
+          { 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+              exit ; 
+          }  
+          if ($rs === false && $GLOBALS["NM_ERRO_IBASE"] == 1) 
+          { 
+              $GLOBALS["NM_ERRO_IBASE"] = 0; 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_nfnd_extr'], $this->Db->ErrorMsg()); 
+              exit ; 
+          }  
+          if ($rs->EOF) 
+          { 
+              if (!empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter']))
+              {
+                  $this->nmgp_form_empty        = true;
+                  $this->NM_ajax_info['buttonDisplay']['first']   = $this->nmgp_botoes['first']   = "off";
+                  $this->NM_ajax_info['buttonDisplay']['back']    = $this->nmgp_botoes['back']    = "off";
+                  $this->NM_ajax_info['buttonDisplay']['forward'] = $this->nmgp_botoes['forward'] = "off";
+                  $this->NM_ajax_info['buttonDisplay']['last']    = $this->nmgp_botoes['last']    = "off";
+                  $this->NM_ajax_info['buttonDisplay']['update']  = $this->nmgp_botoes['update']  = "off";
+                  $this->NM_ajax_info['buttonDisplay']['delete']  = $this->nmgp_botoes['delete']  = "off";
+                  $this->NM_ajax_info['buttonDisplay']['first']   = $this->nmgp_botoes['insert']  = "off";
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter'] = true;
+                  return; 
+              }
+              if ($this->nmgp_botoes['insert'] != "on")
+              {
+                  $this->nmgp_form_empty        = true;
+                  $this->NM_ajax_info['buttonDisplay']['first']   = $this->nmgp_botoes['first']   = "off";
+                  $this->NM_ajax_info['buttonDisplay']['back']    = $this->nmgp_botoes['back']    = "off";
+                  $this->NM_ajax_info['buttonDisplay']['forward'] = $this->nmgp_botoes['forward'] = "off";
+                  $this->NM_ajax_info['buttonDisplay']['last']    = $this->nmgp_botoes['last']    = "off";
+              }
+              $this->NM_ajax_info['buttonDisplay']['update'] = $this->nmgp_botoes['update'] = "off";
+              $this->NM_ajax_info['buttonDisplay']['delete'] = $this->nmgp_botoes['delete'] = "off";
+              return; 
+          } 
+          if ($rs === false && $GLOBALS["NM_ERRO_IBASE"] == 1) 
+          { 
+              $GLOBALS["NM_ERRO_IBASE"] = 0; 
+              $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_nfnd_extr'], $this->Db->ErrorMsg()); 
+              exit ; 
+          }  
+          if ($this->nmgp_opcao != "novo") 
+          { 
+              $this->rel_id = $rs->fields[0] ; 
+              $this->nmgp_dados_select['rel_id'] = $this->rel_id;
+              $this->sol_id = $rs->fields[1] ; 
+              $this->nmgp_dados_select['sol_id'] = $this->sol_id;
+              $this->rel_segmento = $rs->fields[2] ; 
+              $this->nmgp_dados_select['rel_segmento'] = $this->rel_segmento;
+              $this->rel_epi = $rs->fields[3] ; 
+              $this->nmgp_dados_select['rel_epi'] = $this->rel_epi;
+              $this->rel_area = trim($rs->fields[4]) ; 
+              $this->nmgp_dados_select['rel_area'] = $this->rel_area;
+              $this->rel_local_trabalho = $rs->fields[5] ; 
+              $this->nmgp_dados_select['rel_local_trabalho'] = $this->rel_local_trabalho;
+              $this->rel_local_identificacao = $rs->fields[6] ; 
+              $this->nmgp_dados_select['rel_local_identificacao'] = $this->rel_local_identificacao;
+              $this->rel_supervisores = $rs->fields[7] ; 
+              $this->nmgp_dados_select['rel_supervisores'] = $this->rel_supervisores;
+              $this->rel_jornada = $rs->fields[8] ; 
+              $this->nmgp_dados_select['rel_jornada'] = $this->rel_jornada;
+              $this->rel_hr_entra_sai = $rs->fields[9] ; 
+              $this->nmgp_dados_select['rel_hr_entra_sai'] = $this->rel_hr_entra_sai;
+              $this->rel_hr_almoco = $rs->fields[10] ; 
+              $this->nmgp_dados_select['rel_hr_almoco'] = $this->rel_hr_almoco;
+              $this->rel_seguro = $rs->fields[11] ; 
+              $this->nmgp_dados_select['rel_seguro'] = $this->rel_seguro;
+              $this->rel_fechamento = $rs->fields[12] ; 
+              $this->nmgp_dados_select['rel_fechamento'] = $this->rel_fechamento;
+              $this->rel_transporte = $rs->fields[13] ; 
+              $this->nmgp_dados_select['rel_transporte'] = $this->rel_transporte;
+              $this->rel_alimentacao = $rs->fields[14] ; 
+              $this->nmgp_dados_select['rel_alimentacao'] = $this->rel_alimentacao;
+              $this->rel_data = $rs->fields[15] ; 
+              $this->nmgp_dados_select['rel_data'] = $this->rel_data;
+          $GLOBALS["NM_ERRO_IBASE"] = 0; 
+              $this->nm_troca_decimal(",", ".");
+              $this->rel_id = (string)$this->rel_id; 
+              $this->sol_id = (string)$this->sol_id; 
+              $this->rel_area = (strpos(strtolower($this->rel_area), "e")) ? (float)$this->rel_area : $this->rel_area; 
+              $this->rel_area = (string)$this->rel_area; 
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['parms'] = "rel_id?#?$this->rel_id?@?";
+          } 
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_select'] = $this->nmgp_dados_select;
+          if (!$this->NM_ajax_flag || 'backup_line' != $this->NM_ajax_opcao)
+          {
+              $this->controle_navegacao();
+          }
+      } 
+      if ($this->nmgp_opcao == "novo" || $this->nmgp_opcao == "refresh_insert") 
+      { 
+          $this->sc_evento_old = $this->sc_evento;
+          $this->sc_evento = "novo";
+          if ('refresh_insert' == $this->nmgp_opcao)
+          {
+              $this->nmgp_opcao = 'novo';
+          }
+          else
+          {
+              $this->nm_formatar_campos();
+              $this->rel_id = "";  
+              $this->nmgp_dados_form["rel_id"] = $this->rel_id;
+              $this->sol_id = "";  
+              $this->nmgp_dados_form["sol_id"] = $this->sol_id;
+              $this->rel_segmento = "";  
+              $this->nmgp_dados_form["rel_segmento"] = $this->rel_segmento;
+              $this->rel_epi = "";  
+              $this->nmgp_dados_form["rel_epi"] = $this->rel_epi;
+              $this->rel_area = "";  
+              $this->nmgp_dados_form["rel_area"] = $this->rel_area;
+              $this->rel_local_trabalho = "";  
+              $this->nmgp_dados_form["rel_local_trabalho"] = $this->rel_local_trabalho;
+              $this->rel_local_identificacao = "";  
+              $this->nmgp_dados_form["rel_local_identificacao"] = $this->rel_local_identificacao;
+              $this->rel_supervisores = "";  
+              $this->nmgp_dados_form["rel_supervisores"] = $this->rel_supervisores;
+              $this->rel_jornada = "";  
+              $this->nmgp_dados_form["rel_jornada"] = $this->rel_jornada;
+              $this->rel_hr_entra_sai = "";  
+              $this->nmgp_dados_form["rel_hr_entra_sai"] = $this->rel_hr_entra_sai;
+              $this->rel_hr_almoco = "";  
+              $this->nmgp_dados_form["rel_hr_almoco"] = $this->rel_hr_almoco;
+              $this->rel_seguro = "";  
+              $this->nmgp_dados_form["rel_seguro"] = $this->rel_seguro;
+              $this->rel_fechamento = "";  
+              $this->nmgp_dados_form["rel_fechamento"] = $this->rel_fechamento;
+              $this->rel_transporte = "";  
+              $this->nmgp_dados_form["rel_transporte"] = $this->rel_transporte;
+              $this->rel_alimentacao = "";  
+              $this->nmgp_dados_form["rel_alimentacao"] = $this->rel_alimentacao;
+              $this->rel_data = "";  
+              $this->rel_data_hora = "" ;  
+              $this->nmgp_dados_form["rel_data"] = $this->rel_data;
+              $this->info_jor = "";  
+              $this->nmgp_dados_form["info_jor"] = $this->info_jor;
+              $this->info_tra = "";  
+              $this->nmgp_dados_form["info_tra"] = $this->info_tra;
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dados_form'] = $this->nmgp_dados_form;
+              $this->formatado = false;
+          }
+          if (($this->Embutida_form || $this->Embutida_multi) && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key']))
+          {
+              foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['foreign_key'] as $sFKName => $sFKValue)
+              {
+                   if (isset($this->sc_conv_var[$sFKName]))
+                   {
+                       $sFKName = $this->sc_conv_var[$sFKName];
+                   }
+                  eval("\$this->" . $sFKName . " = \"" . $sFKValue . "\";");
+              }
+          }
+      }  
+//
+//
+//-- 
+      if ($this->nmgp_opcao != "novo") 
+      {
+      }
+      if (!isset($this->nmgp_refresh_fields)) 
+      { 
+          $this->nm_proc_onload();
+      }
+  }
+        function initializeRecordState() {
+                $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'] = array();
+        }
+
+        function storeRecordState($sc_seq_vert = 0) {
+                if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'])) {
+                        $this->initializeRecordState();
+                }
+                if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert])) {
+                        $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert] = array();
+                }
+
+                $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert]['buttons'] = array(
+                        'delete' => $this->nmgp_botoes['delete'],
+                        'update' => $this->nmgp_botoes['update']
+                );
+        }
+
+        function loadRecordState($sc_seq_vert = 0) {
+                if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state']) || !isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert])) {
+                        return;
+                }
+
+                if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert]['buttons']['delete'])) {
+                        $this->nmgp_botoes['delete'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert]['buttons']['delete'];
+                }
+                if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert]['buttons']['update'])) {
+                        $this->nmgp_botoes['update'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['record_state'][$sc_seq_vert]['buttons']['update'];
+                }
+        }
+
+//
+function rel_jornada_onClick()
+{
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'on';
+  
+$original_rel_jornada = $this->rel_jornada;
+$original_info_jor = $this->info_jor;
+
+if($this->rel_jornada  == 'Outros') {
+	$this->nmgp_cmp_hidden["info_jor"] = "on"; $this->NM_ajax_info['fieldDisplay']['info_jor'] = 'on';
+}
+else {
+	$this->nmgp_cmp_hidden["info_jor"] = "off"; $this->NM_ajax_info['fieldDisplay']['info_jor'] = 'off';
+}
+
+$modificado_rel_jornada = $this->rel_jornada;
+$modificado_info_jor = $this->info_jor;
+$this->nm_formatar_campos('rel_jornada', 'info_jor');
+if ($original_rel_jornada !== $modificado_rel_jornada || isset($this->nmgp_cmp_readonly['rel_jornada']) || (isset($bFlagRead_rel_jornada) && $bFlagRead_rel_jornada))
+{
+    $this->ajax_return_values_rel_jornada(true);
+}
+if ($original_info_jor !== $modificado_info_jor || isset($this->nmgp_cmp_readonly['info_jor']) || (isset($bFlagRead_info_jor) && $bFlagRead_info_jor))
+{
+    $this->ajax_return_values_info_jor(true);
+}
+$this->NM_ajax_info['event_field'] = 'rel';
+form_unidade_relatorio_pack_ajax_response();
+exit;
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off';
+}
+function rel_local_trabalho_onClick()
+{
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'on';
+  
+$original_rel_local_trabalho = $this->rel_local_trabalho;
+$original_rel_area = $this->rel_area;
+$original_rel_local_identificacao = $this->rel_local_identificacao;
+
+if($this->rel_local_trabalho  == 'Unidade Prisional') {
+	$this->nmgp_cmp_hidden["rel_area"] = "on"; $this->NM_ajax_info['fieldDisplay']['rel_area'] = 'on';
+	$this->nmgp_cmp_hidden["rel_local_identificacao"] = "on"; $this->NM_ajax_info['fieldDisplay']['rel_local_identificacao'] = 'on';
+}
+else {
+	$this->nmgp_cmp_hidden["rel_area"] = "off"; $this->NM_ajax_info['fieldDisplay']['rel_area'] = 'off';
+	$this->nmgp_cmp_hidden["rel_local_identificacao"] = "off"; $this->NM_ajax_info['fieldDisplay']['rel_local_identificacao'] = 'off';
+}
+
+$modificado_rel_local_trabalho = $this->rel_local_trabalho;
+$modificado_rel_area = $this->rel_area;
+$modificado_rel_local_identificacao = $this->rel_local_identificacao;
+$this->nm_formatar_campos('rel_local_trabalho', 'rel_area', 'rel_local_identificacao');
+if ($original_rel_local_trabalho !== $modificado_rel_local_trabalho || isset($this->nmgp_cmp_readonly['rel_local_trabalho']) || (isset($bFlagRead_rel_local_trabalho) && $bFlagRead_rel_local_trabalho))
+{
+    $this->ajax_return_values_rel_local_trabalho(true);
+}
+if ($original_rel_area !== $modificado_rel_area || isset($this->nmgp_cmp_readonly['rel_area']) || (isset($bFlagRead_rel_area) && $bFlagRead_rel_area))
+{
+    $this->ajax_return_values_rel_area(true);
+}
+if ($original_rel_local_identificacao !== $modificado_rel_local_identificacao || isset($this->nmgp_cmp_readonly['rel_local_identificacao']) || (isset($bFlagRead_rel_local_identificacao) && $bFlagRead_rel_local_identificacao))
+{
+    $this->ajax_return_values_rel_local_identificacao(true);
+}
+$this->NM_ajax_info['event_field'] = 'rel';
+form_unidade_relatorio_pack_ajax_response();
+exit;
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off';
+}
+function rel_transporte_onClick()
+{
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'on';
+  
+$original_rel_transporte = $this->rel_transporte;
+$original_info_tra = $this->info_tra;
+
+if($this->rel_transporte  == 'Outros') {
+	$this->nmgp_cmp_hidden["info_tra"] = "on"; $this->NM_ajax_info['fieldDisplay']['info_tra'] = 'on';
+}
+else {
+	$this->nmgp_cmp_hidden["info_tra"] = "off"; $this->NM_ajax_info['fieldDisplay']['info_tra'] = 'off';
+}
+
+$modificado_rel_transporte = $this->rel_transporte;
+$modificado_info_tra = $this->info_tra;
+$this->nm_formatar_campos('rel_transporte', 'info_tra');
+if ($original_rel_transporte !== $modificado_rel_transporte || isset($this->nmgp_cmp_readonly['rel_transporte']) || (isset($bFlagRead_rel_transporte) && $bFlagRead_rel_transporte))
+{
+    $this->ajax_return_values_rel_transporte(true);
+}
+if ($original_info_tra !== $modificado_info_tra || isset($this->nmgp_cmp_readonly['info_tra']) || (isset($bFlagRead_info_tra) && $bFlagRead_info_tra))
+{
+    $this->ajax_return_values_info_tra(true);
+}
+$this->NM_ajax_info['event_field'] = 'rel';
+form_unidade_relatorio_pack_ajax_response();
+exit;
+$_SESSION['scriptcase']['form_unidade_relatorio']['contr_erro'] = 'off';
+}
+//
+ function nm_gera_html()
+ {
+    global
+           $nm_url_saida, $nmgp_url_saida, $nm_saida_global, $nm_apl_dependente, $glo_subst, $sc_check_excl, $sc_check_incl, $nmgp_num_form, $NM_run_iframe;
+     if ($this->Embutida_proc)
+     {
+         return;
+     }
+     if ($this->nmgp_form_show == 'off')
+     {
+         exit;
+     }
+      if (isset($NM_run_iframe) && $NM_run_iframe == 1)
+      {
+          $this->nmgp_botoes['exit'] = "off";
+      }
+     $HTTP_REFERER = (isset($_SERVER['HTTP_REFERER'])) ? $_SERVER['HTTP_REFERER'] : ""; 
+     $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+     $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['botoes'] = $this->nmgp_botoes;
+     if ($this->nmgp_opcao != "recarga" && $this->nmgp_opcao != "muda_form")
+     {
+         $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_ant'] = $this->nmgp_opcao;
+     }
+     else
+     {
+         $this->nmgp_opcao = $this->nmgp_opc_ant;
+     }
+     if (!empty($this->Campos_Mens_erro)) 
+     {
+         $this->Erro->mensagem(__FILE__, __LINE__, "critica", $this->Campos_Mens_erro); 
+         $this->Campos_Mens_erro = "";
+     }
+     if (($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "R") && $this->nm_flag_iframe && empty($this->nm_todas_criticas))
+     {
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe_ajax']))
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] = array("edit", "");
+          }
+          else
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] .= "&nmgp_opcao=edit";
+          }
+          if ($this->sc_evento == "insert" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F")
+          {
+              if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe_ajax']))
+              {
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] = array("edit", "fim");
+              }
+              else
+              {
+                  $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] .= "&rec=fim";
+              }
+          }
+          $this->NM_close_db(); 
+          $sJsParent = '';
+          if ($this->NM_ajax_flag && isset($this->NM_ajax_info['param']['buffer_output']) && $this->NM_ajax_info['param']['buffer_output'])
+          {
+              if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe_ajax']))
+              {
+                  $this->NM_ajax_info['ajaxJavascript'][] = array("parent.ajax_navigate", $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit']);
+              }
+              else
+              {
+                  $sJsParent .= 'parent';
+                  $this->NM_ajax_info['redir']['metodo'] = 'location';
+                  $this->NM_ajax_info['redir']['action'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'];
+                  $this->NM_ajax_info['redir']['target'] = $sJsParent;
+              }
+              form_unidade_relatorio_pack_ajax_response();
+              exit;
+          }
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+         <html><body>
+         <script type="text/javascript">
+<?php
+    
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe_ajax']))
+    {
+        $opc = ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] == "F" && $this->sc_evento == "insert") ? "fim" : "";
+        echo "parent.ajax_navigate('edit', '" .$opc . "');";
+    }
+    else
+    {
+        echo $sJsParent . "parent.location = '" . $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] . "';";
+    }
+?>
+         </script>
+         </body></html>
+<?php
+         exit;
+     }
+        $this->initFormPages();
+    include_once("form_unidade_relatorio_form0.php");
+        $this->hideFormPages();
+ }
+
+        function initFormPages() {
+        } // initFormPages
+
+        function hideFormPages() {
+        } // hideFormPages
+
+    function form_format_readonly($field, $value)
+    {
+        $result = $value;
+
+        $this->form_highlight_search($result, $field, $value);
+
+        return $result;
+    }
+
+    function form_highlight_search(&$result, $field, $value)
+    {
+        if ($this->proc_fast_search) {
+            $this->form_highlight_search_quicksearch($result, $field, $value);
+        }
+    }
+
+    function form_highlight_search_quicksearch(&$result, $field, $value)
+    {
+        $searchOk = false;
+        if ('SC_all_Cmp' == $this->nmgp_fast_search && in_array($field, array("rel_segmento", "rel_epi", "rel_local_trabalho", "rel_area", "rel_local_identificacao", "rel_supervisores", "rel_jornada", "rel_hr_entra_sai", "rel_hr_almoco", "rel_seguro", "rel_fechamento", "rel_transporte", "rel_alimentacao"))) {
+            $searchOk = true;
+        }
+        elseif ($field == $this->nmgp_fast_search && in_array($field, array("rel_segmento", "rel_epi", "rel_local_trabalho", "rel_area", "rel_local_identificacao", "rel_supervisores", "rel_jornada", "rel_hr_entra_sai", "rel_hr_almoco", "rel_seguro", "rel_fechamento", "rel_transporte", "rel_alimentacao"))) {
+            $searchOk = true;
+        }
+
+        if (!$searchOk || '' == $this->nmgp_arg_fast_search) {
+            return;
+        }
+
+        $htmlIni = '<div class="highlight" style="background-color: #fafaca; display: inline-block">';
+        $htmlFim = '</div>';
+
+        if ('qp' == $this->nmgp_cond_fast_search) {
+            $keywords = preg_quote($this->nmgp_arg_fast_search, '/');
+            $result = preg_replace('/'. $keywords .'/i', $htmlIni . '$0' . $htmlFim, $result);
+        } elseif ('eq' == $this->nmgp_cond_fast_search) {
+            if (strcasecmp($this->nmgp_arg_fast_search, $value) == 0) {
+                $result = $htmlIni. $result .$htmlFim;
+            }
+        }
+    }
+
+
+    function form_encode_input($string)
+    {
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['table_refresh']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['table_refresh'])
+        {
+            return NM_encode_input(NM_encode_input($string));
+        }
+        else
+        {
+            return NM_encode_input($string);
+        }
+    } // form_encode_input
+
+   function jqueryCalendarDtFormat($sFormat, $sSep)
+   {
+       $sFormat = chunk_split(str_replace('yyyy', 'yy', $sFormat), 2, $sSep);
+
+       if ($sSep == substr($sFormat, -1))
+       {
+           $sFormat = substr($sFormat, 0, -1);
+       }
+
+       return $sFormat;
+   } // jqueryCalendarDtFormat
+
+   function jqueryCalendarTimeStart($sFormat)
+   {
+       $aDateParts = explode(';', $sFormat);
+
+       if (2 == sizeof($aDateParts))
+       {
+           $sTime = $aDateParts[1];
+       }
+       else
+       {
+           $sTime = 'hh:mm:ss';
+       }
+
+       return str_replace(array('h', 'm', 'i', 's'), array('0', '0', '0', '0'), $sTime);
+   } // jqueryCalendarTimeStart
+
+   function jqueryCalendarWeekInit($sDay)
+   {
+       switch ($sDay) {
+           case 'MO': return 1; break;
+           case 'TU': return 2; break;
+           case 'WE': return 3; break;
+           case 'TH': return 4; break;
+           case 'FR': return 5; break;
+           case 'SA': return 6; break;
+           default  : return 7; break;
+       }
+   } // jqueryCalendarWeekInit
+
+   function jqueryIconFile($sModule)
+   {
+       $sImage = '';
+       if ('calendar' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalendario']) && isset($this->arr_buttons['bcalendario']['type']) && 'image' == $this->arr_buttons['bcalendario']['type'] && 'only_fontawesomeicon' != $this->arr_buttons['bcalendario']['display'])
+           {
+               $sImage = $this->arr_buttons['bcalendario']['image'];
+           }
+       }
+       elseif ('calculator' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalculadora']) && isset($this->arr_buttons['bcalculadora']['type']) && 'image' == $this->arr_buttons['bcalculadora']['type'] && 'only_fontawesomeicon' != $this->arr_buttons['bcalculadora']['display'])
+           {
+               $sImage = $this->arr_buttons['bcalculadora']['image'];
+           }
+       }
+
+       return '' == $sImage ? '' : $this->Ini->path_icones . '/' . $sImage;
+   } // jqueryIconFile
+
+   function jqueryFAFile($sModule)
+   {
+       $sFA = '';
+       if ('calendar' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalendario']) && isset($this->arr_buttons['bcalendario']['type']) && ('image' == $this->arr_buttons['bcalendario']['type'] || 'button' == $this->arr_buttons['bcalendario']['type']) && 'only_fontawesomeicon' == $this->arr_buttons['bcalendario']['display'])
+           {
+               $sFA = $this->arr_buttons['bcalendario']['fontawesomeicon'];
+           }
+       }
+       elseif ('calculator' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalculadora']) && isset($this->arr_buttons['bcalculadora']['type']) && ('image' == $this->arr_buttons['bcalculadora']['type'] || 'button' == $this->arr_buttons['bcalculadora']['type']) && 'only_fontawesomeicon' == $this->arr_buttons['bcalculadora']['display'])
+           {
+               $sFA = $this->arr_buttons['bcalculadora']['fontawesomeicon'];
+           }
+       }
+
+       return '' == $sFA ? '' : "<span class='scButton_fontawesome " . $sFA . "'></span>";
+   } // jqueryFAFile
+
+   function jqueryButtonText($sModule)
+   {
+       $sClass = '';
+       $sText  = '';
+       if ('calendar' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalendario']) && isset($this->arr_buttons['bcalendario']['type']) && ('image' == $this->arr_buttons['bcalendario']['type'] || 'button' == $this->arr_buttons['bcalendario']['type']))
+           {
+               if ('only_text' == $this->arr_buttons['bcalendario']['display'])
+               {
+                   $sClass = 'scButton_' . $this->arr_buttons['bcalendario']['style'];
+                   $sText  = $this->arr_buttons['bcalendario']['value'];
+               }
+               elseif ('text_fontawesomeicon' == $this->arr_buttons['bcalendario']['display'])
+               {
+                   $sClass = 'scButton_' . $this->arr_buttons['bcalendario']['style'];
+                   if ('text_right' == $this->arr_buttons['bcalendario']['display_position'])
+                   {
+                       $sText = "<i class='icon_fa " . $this->arr_buttons['bcalendario']['fontawesomeicon'] . "'></i> " . $this->arr_buttons['bcalendario']['value'];
+                   }
+                   else
+                   {
+                       $sText = $this->arr_buttons['bcalendario']['value'] . " <i class='icon_fa " . $this->arr_buttons['bcalendario']['fontawesomeicon'] . "'></i>";
+                   }
+               }
+           }
+       }
+       elseif ('calculator' == $sModule)
+       {
+           if (isset($this->arr_buttons['bcalculadora']) && isset($this->arr_buttons['bcalculadora']['type']) && ('image' == $this->arr_buttons['bcalculadora']['type'] || 'button' == $this->arr_buttons['bcalculadora']['type']))
+           {
+               if ('only_text' == $this->arr_buttons['bcalculadora']['display'])
+               {
+                   $sClass = 'scButton_' . $this->arr_buttons['bcalendario']['style'];
+                   $sText  = $this->arr_buttons['bcalculadora']['value'];
+               }
+               elseif ('text_fontawesomeicon' == $this->arr_buttons['bcalculadora']['display'])
+               {
+                   $sClass = 'scButton_' . $this->arr_buttons['bcalendario']['style'];
+                   if ('text_right' == $this->arr_buttons['bcalendario']['display_position'])
+                   {
+                       $sText = "<i class='icon_fa " . $this->arr_buttons['bcalculadora']['fontawesomeicon'] . "'></i> " . $this->arr_buttons['bcalculadora']['value'];
+                   }
+                   else
+                   {
+                       $sText = $this->arr_buttons['bcalculadora']['value'] . " <i class='icon_fa " . $this->arr_buttons['bcalculadora']['fontawesomeicon'] . "'></i> ";
+                   }
+               }
+           }
+       }
+
+       return '' == $sText ? array('', '') : array($sText, $sClass);
+   } // jqueryButtonText
+
+
+    function scCsrfGetToken()
+    {
+        if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['csrf_token']))
+        {
+            $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['csrf_token'] = $this->scCsrfGenerateToken();
+        }
+
+        return $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['csrf_token'];
+    }
+
+    function scCsrfGenerateToken()
+    {
+        $aSources = array(
+            'abcdefghijklmnopqrstuvwxyz',
+            'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            '1234567890',
+            '!@$*()-_[]{},.;:'
+        );
+
+        $sRandom = '';
+
+        $aSourcesSizes = array();
+        $iSourceSize   = sizeof($aSources) - 1;
+        for ($i = 0; $i <= $iSourceSize; $i++)
+        {
+            $aSourcesSizes[$i] = strlen($aSources[$i]) - 1;
+        }
+
+        for ($i = 0; $i < 64; $i++)
+        {
+            $iSource = $this->scCsrfRandom(0, $iSourceSize);
+            $sRandom .= substr($aSources[$iSource], $this->scCsrfRandom(0, $aSourcesSizes[$iSource]), 1);
+        }
+
+        return $sRandom;
+    }
+
+    function scCsrfRandom($iMin, $iMax)
+    {
+        return mt_rand($iMin, $iMax);
+    }
+
+        function addUrlParam($url, $param, $value) {
+                $urlParts  = explode('?', $url);
+                $urlParams = isset($urlParts[1]) ? explode('&', $urlParts[1]) : array();
+                $objParams = array();
+                foreach ($urlParams as $paramInfo) {
+                        $paramParts = explode('=', $paramInfo);
+                        $objParams[ $paramParts[0] ] = isset($paramParts[1]) ? $paramParts[1] : '';
+                }
+                $objParams[$param] = $value;
+                $urlParams = array();
+                foreach ($objParams as $paramName => $paramValue) {
+                        $urlParams[] = $paramName . '=' . $paramValue;
+                }
+                return $urlParts[0] . '?' . implode('&', $urlParams);
+        }
+ function allowedCharsCharset($charlist)
+ {
+     if ($_SESSION['scriptcase']['charset'] != 'UTF-8')
+     {
+         $charlist = NM_conv_charset($charlist, $_SESSION['scriptcase']['charset'], 'UTF-8');
+     }
+     return str_replace("'", "\'", $charlist);
+ }
+
+function sc_file_size($file, $format = false)
+{
+    if ('' == $file) {
+        return '';
+    }
+    if (!@is_file($file)) {
+        return '';
+    }
+    $fileSize = @filesize($file);
+    if ($format) {
+        $suffix = '';
+        if (1024 >= $fileSize) {
+            $fileSize /= 1024;
+            $suffix    = ' KB';
+        }
+        if (1024 >= $fileSize) {
+            $fileSize /= 1024;
+            $suffix    = ' MB';
+        }
+        if (1024 >= $fileSize) {
+            $fileSize /= 1024;
+            $suffix    = ' GB';
+        }
+        $fileSize = $fileSize . $suffix;
+    }
+    return $fileSize;
+}
+
+
+ function new_date_format($type, $field)
+ {
+     $new_date_format_out = '';
+
+     if ('DT' == $type)
+     {
+         $date_format  = $this->field_config[$field]['date_format'];
+         $date_sep     = $this->field_config[$field]['date_sep'];
+         $date_display = $this->field_config[$field]['date_display'];
+         $time_format  = '';
+         $time_sep     = '';
+         $time_display = '';
+     }
+     elseif ('DH' == $type)
+     {
+         $date_format  = false !== strpos($this->field_config[$field]['date_format'] , ';') ? substr($this->field_config[$field]['date_format'] , 0, strpos($this->field_config[$field]['date_format'] , ';')) : $this->field_config[$field]['date_format'];
+         $date_sep     = $this->field_config[$field]['date_sep'];
+         $date_display = false !== strpos($this->field_config[$field]['date_display'], ';') ? substr($this->field_config[$field]['date_display'], 0, strpos($this->field_config[$field]['date_display'], ';')) : $this->field_config[$field]['date_display'];
+         $time_format  = false !== strpos($this->field_config[$field]['date_format'] , ';') ? substr($this->field_config[$field]['date_format'] , strpos($this->field_config[$field]['date_format'] , ';') + 1) : '';
+         $time_sep     = $this->field_config[$field]['time_sep'];
+         $time_display = false !== strpos($this->field_config[$field]['date_display'], ';') ? substr($this->field_config[$field]['date_display'], strpos($this->field_config[$field]['date_display'], ';') + 1) : '';
+     }
+     elseif ('HH' == $type)
+     {
+         $date_format  = '';
+         $date_sep     = '';
+         $date_display = '';
+         $time_format  = $this->field_config[$field]['date_format'];
+         $time_sep     = $this->field_config[$field]['time_sep'];
+         $time_display = $this->field_config[$field]['date_display'];
+     }
+
+     if ('DT' == $type || 'DH' == $type)
+     {
+         $date_array = array();
+         $date_index = 0;
+         $date_ult   = '';
+         for ($i = 0; $i < strlen($date_format); $i++)
+         {
+             $char = strtolower(substr($date_format, $i, 1));
+             if (in_array($char, array('d', 'm', 'y', 'a')))
+             {
+                 if ('a' == $char)
+                 {
+                     $char = 'y';
+                 }
+                 if ($char == $date_ult)
+                 {
+                     $date_array[$date_index] .= $char;
+                 }
+                 else
+                 {
+                     if ('' != $date_ult)
+                     {
+                         $date_index++;
+                     }
+                     $date_array[$date_index] = $char;
+                 }
+             }
+             $date_ult = $char;
+         }
+
+         $disp_array = array();
+         $date_index = 0;
+         $date_ult   = '';
+         for ($i = 0; $i < strlen($date_display); $i++)
+         {
+             $char = strtolower(substr($date_display, $i, 1));
+             if (in_array($char, array('d', 'm', 'y', 'a')))
+             {
+                 if ('a' == $char)
+                 {
+                     $char = 'y';
+                 }
+                 if ($char == $date_ult)
+                 {
+                     $disp_array[$date_index] .= $char;
+                 }
+                 else
+                 {
+                     if ('' != $date_ult)
+                     {
+                         $date_index++;
+                     }
+                     $disp_array[$date_index] = $char;
+                 }
+             }
+             $date_ult = $char;
+         }
+
+         $date_final = array();
+         foreach ($date_array as $date_part)
+         {
+             if (in_array($date_part, $disp_array))
+             {
+                 $date_final[] = $date_part;
+             }
+         }
+
+         $date_format = implode($date_sep, $date_final);
+     }
+     if ('HH' == $type || 'DH' == $type)
+     {
+         $time_array = array();
+         $time_index = 0;
+         $time_ult   = '';
+         for ($i = 0; $i < strlen($time_format); $i++)
+         {
+             $char = strtolower(substr($time_format, $i, 1));
+             if (in_array($char, array('h', 'i', 's')))
+             {
+                 if ($char == $time_ult)
+                 {
+                     $time_array[$time_index] .= $char;
+                 }
+                 else
+                 {
+                     if ('' != $time_ult)
+                     {
+                         $time_index++;
+                     }
+                     $time_array[$time_index] = $char;
+                 }
+             }
+             $time_ult = $char;
+         }
+
+         $disp_array = array();
+         $time_index = 0;
+         $time_ult   = '';
+         for ($i = 0; $i < strlen($time_display); $i++)
+         {
+             $char = strtolower(substr($time_display, $i, 1));
+             if (in_array($char, array('h', 'i', 's')))
+             {
+                 if ($char == $time_ult)
+                 {
+                     $disp_array[$time_index] .= $char;
+                 }
+                 else
+                 {
+                     if ('' != $time_ult)
+                     {
+                         $time_index++;
+                     }
+                     $disp_array[$time_index] = $char;
+                 }
+             }
+             $time_ult = $char;
+         }
+
+         $time_final = array();
+         foreach ($time_array as $time_part)
+         {
+             if (in_array($time_part, $disp_array))
+             {
+                 $time_final[] = $time_part;
+             }
+         }
+
+         $time_format = implode($time_sep, $time_final);
+     }
+
+     if ('DT' == $type)
+     {
+         $old_date_format = $date_format;
+     }
+     elseif ('DH' == $type)
+     {
+         $old_date_format = $date_format . ';' . $time_format;
+     }
+     elseif ('HH' == $type)
+     {
+         $old_date_format = $time_format;
+     }
+
+     for ($i = 0; $i < strlen($old_date_format); $i++)
+     {
+         $char = substr($old_date_format, $i, 1);
+         if ('/' == $char)
+         {
+             $new_date_format_out .= $date_sep;
+         }
+         elseif (':' == $char)
+         {
+             $new_date_format_out .= $time_sep;
+         }
+         else
+         {
+             $new_date_format_out .= $char;
+         }
+     }
+
+     $this->field_config[$field]['date_format'] = $new_date_format_out;
+     if ('DH' == $type)
+     {
+         $new_date_format_out                                  = explode(';', $new_date_format_out);
+         $this->field_config[$field]['date_format_js']        = $new_date_format_out[0];
+         $this->field_config[$field . '_hora']['date_format'] = $new_date_format_out[1];
+         $this->field_config[$field . '_hora']['time_sep']    = $this->field_config[$field]['time_sep'];
+     }
+ } // new_date_format
+
+   function Form_lookup_rel_local_trabalho()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "Unidade Prisional?#?Unidade Prisional?#?N?@?";
+       $nmgp_def_dados .= "Empresa?#?Empresa?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_supervisores()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "0?#?Zero?#?N?@?";
+       $nmgp_def_dados .= "1?#?1?#?N?@?";
+       $nmgp_def_dados .= "2?#?2?#?N?@?";
+       $nmgp_def_dados .= "3?#?3?#?N?@?";
+       $nmgp_def_dados .= "4?#?4?#?N?@?";
+       $nmgp_def_dados .= "5?#?5?#?N?@?";
+       $nmgp_def_dados .= "6?#?6?#?N?@?";
+       $nmgp_def_dados .= "7?#?7?#?N?@?";
+       $nmgp_def_dados .= "8?#?8?#?N?@?";
+       $nmgp_def_dados .= "9?#?9?#?N?@?";
+       $nmgp_def_dados .= "10?#?10?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_jornada()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "Segunda-Feira à Sexta-Feria?#?Segunda-Feira à Sexta-Feira?#?N?@?";
+       $nmgp_def_dados .= "Segunda-Feira à Sábado extraordinário/ eventual?#?Segunda à Sábado extraordinário/ eventual?#?N?@?";
+       $nmgp_def_dados .= "Outros?#?Outros?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_seguro()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "Sim ?#?Sim ?#?N?@?";
+       $nmgp_def_dados .= "Não?#?Não?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_fechamento()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "01 a 30?#?01 a 30?#?N?@?";
+       $nmgp_def_dados .= "15 a 14?#?15 a 14?#?N?@?";
+       $nmgp_def_dados .= "21 a 20?#?21 a 20?#?N?@?";
+       $nmgp_def_dados .= "25 a 24?#?25 a 24?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_transporte()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "Oferecido pela empresa?#?Oferecido pela empresa?#?N?@?";
+       $nmgp_def_dados .= "Outros?#?Outros?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function Form_lookup_rel_alimentacao()
+   {
+       $nmgp_def_dados  = "";
+       $nmgp_def_dados .= "Unidade Prisional ?#?Unidade Prisional ?#?N?@?";
+       $nmgp_def_dados .= "Empresa?#?Empresa?#?N?@?";
+       $todo = explode("?@?", $nmgp_def_dados);
+       return $todo;
+
+   }
+   function SC_fast_search($in_fields, $arg_search, $data_search)
+   {
+      $fields = (strpos($in_fields, "SC_all_Cmp") !== false) ? array("SC_all_Cmp") : explode(";", $in_fields);
+      $this->NM_case_insensitive = false;
+      if (empty($data_search)) 
+      {
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter']);
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total']);
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['fast_search']);
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal'])) 
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'] = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal'];
+          }
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter'])
+          {
+              unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter']);
+              $this->NM_ajax_info['empty_filter'] = 'ok';
+              form_unidade_relatorio_pack_ajax_response();
+              exit;
+          }
+          return;
+      }
+      $comando = "";
+      if ($_SESSION['scriptcase']['charset'] != "UTF-8" && NM_is_utf8($data_search))
+      {
+          $data_search = NM_conv_charset($data_search, $_SESSION['scriptcase']['charset'], "UTF-8");
+      }
+      $sv_data = $data_search;
+      foreach ($fields as $field) {
+          if ($field == "SC_all_Cmp" || $field == "rel_segmento") 
+          {
+              $this->SC_monta_condicao($comando, "rel_segmento", $arg_search, $data_search, "VARCHAR", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_epi") 
+          {
+              $this->SC_monta_condicao($comando, "rel_epi", $arg_search, $data_search, "VARCHAR", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_local_trabalho") 
+          {
+              $data_lookup = $this->SC_lookup_rel_local_trabalho($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_local_trabalho", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_area") 
+          {
+              $this->SC_monta_condicao($comando, "rel_area", $arg_search, str_replace(",", ".", $data_search), "FLOAT", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_local_identificacao") 
+          {
+              $this->SC_monta_condicao($comando, "rel_local_identificacao", $arg_search, $data_search, "VARCHAR", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_supervisores") 
+          {
+              $data_lookup = $this->SC_lookup_rel_supervisores($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_supervisores", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_jornada") 
+          {
+              $data_lookup = $this->SC_lookup_rel_jornada($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_jornada", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_hr_entra_sai") 
+          {
+              $this->SC_monta_condicao($comando, "rel_hr_entra_sai", $arg_search, $data_search, "VARCHAR", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_hr_almoco") 
+          {
+              $this->SC_monta_condicao($comando, "rel_hr_almoco", $arg_search, $data_search, "VARCHAR", false);
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_seguro") 
+          {
+              $data_lookup = $this->SC_lookup_rel_seguro($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_seguro", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_fechamento") 
+          {
+              $data_lookup = $this->SC_lookup_rel_fechamento($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_fechamento", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_transporte") 
+          {
+              $data_lookup = $this->SC_lookup_rel_transporte($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_transporte", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+          if ($field == "SC_all_Cmp" || $field == "rel_alimentacao") 
+          {
+              $data_lookup = $this->SC_lookup_rel_alimentacao($arg_search, $data_search);
+              if (is_array($data_lookup) && !empty($data_lookup)) 
+              {
+                  $this->SC_monta_condicao($comando, "rel_alimentacao", $arg_search, $data_lookup, "VARCHAR", false);
+              }
+          }
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal']) && !empty($comando)) 
+      {
+          $comando = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_detal'] . " and (" .  $comando . ")";
+      }
+      if (empty($comando)) 
+      {
+          $comando = " 1 <> 1 "; 
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form'])
+      {
+          $sc_where = " where " . $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter_form'] . " and (" . $comando . ")";
+      }
+      else
+      {
+         $sc_where = " where " . $comando;
+      }
+      $nmgp_select = "SELECT count(*) AS countTest from " . $this->Ini->nm_tabela . $sc_where; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_select; 
+      $rt = $this->Db->Execute($nmgp_select) ; 
+      if ($rt === false && !$rt->EOF && $GLOBALS["NM_ERRO_IBASE"] != 1) 
+      { 
+          $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+          exit ; 
+      }  
+      $qt_geral_reg_form_unidade_relatorio = isset($rt->fields[0]) ? $rt->fields[0] - 1 : 0; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['total'] = $qt_geral_reg_form_unidade_relatorio;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['where_filter'] = $comando;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['fast_search'][0] = $field;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['fast_search'][1] = $arg_search;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['fast_search'][2] = $sv_data;
+      $rt->Close(); 
+      if (isset($rt->fields[0]) && $rt->fields[0] > 0 &&  isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter'])
+      {
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter']);
+          $this->NM_ajax_info['empty_filter'] = 'ok';
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+      elseif (!isset($rt->fields[0]) || $rt->fields[0] == 0)
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['empty_filter'] = true;
+          $this->NM_ajax_info['empty_filter'] = 'ok';
+          form_unidade_relatorio_pack_ajax_response();
+          exit;
+      }
+   }
+   function SC_monta_condicao(&$comando, $nome, $condicao, $campo, $tp_campo="", $tp_unaccent=false)
+   {
+      $nm_aspas   = "'";
+      $nm_aspas1  = "'";
+      $nm_numeric = array();
+      $Nm_datas   = array();
+      $nm_esp_postgres = array();
+      $campo_join = strtolower(str_replace(".", "_", $nome));
+      $nm_ini_lower = "";
+      $nm_fim_lower = "";
+      $Nm_accent = $this->Ini->Nm_accent_no;
+      if ($tp_unaccent) {
+          $Nm_accent = $this->Ini->Nm_accent_yes;
+      }
+      $nm_numeric[] = "rel_id";$nm_numeric[] = "sol_id";$nm_numeric[] = "rel_area";
+      if (in_array($campo_join, $nm_numeric))
+      {
+         if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['decimal_db'] == ".")
+         {
+             $nm_aspas  = "";
+             $nm_aspas1 = "";
+         }
+         if (is_array($campo))
+         {
+             foreach ($campo as $Ind => $Cmp)
+             {
+                if (!is_numeric($Cmp))
+                {
+                    return;
+                }
+                if ($Cmp == "")
+                {
+                    $campo[$Ind] = 0;
+                }
+             }
+         }
+         else
+         {
+             if (!is_numeric($campo))
+             {
+                 return;
+             }
+             if ($campo == "")
+             {
+                $campo = 0;
+             }
+         }
+      }
+         if (in_array($campo_join, $nm_numeric) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && (strtoupper($condicao) == "II" || strtoupper($condicao) == "QP" || strtoupper($condicao) == "NP"))
+         {
+             $nome      = "CAST ($nome AS TEXT)";
+             $nm_aspas  = "'";
+             $nm_aspas1 = "'";
+         }
+         if (in_array($campo_join, $nm_esp_postgres) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+         {
+             $nome      = "CAST ($nome AS TEXT)";
+             $nm_aspas  = "'";
+             $nm_aspas1 = "'";
+         }
+         if (in_array($campo_join, $nm_numeric) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase) && (strtoupper($condicao) == "II" || strtoupper($condicao) == "QP" || strtoupper($condicao) == "NP"))
+         {
+             $nome      = "CAST ($nome AS VARCHAR)";
+             $nm_aspas  = "'";
+             $nm_aspas1 = "'";
+         }
+         if (in_array($campo_join, $nm_numeric) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress) && (strtoupper($condicao) == "II" || strtoupper($condicao) == "QP" || strtoupper($condicao) == "NP"))
+         {
+             $nome      = "CAST ($nome AS VARCHAR(255))";
+             $nm_aspas  = "'";
+             $nm_aspas1 = "'";
+         }
+      $Nm_datas["rel_data"] = "date";
+         if (isset($Nm_datas[$campo_join]))
+         {
+             for ($x = 0; $x < strlen($campo); $x++)
+             {
+                 $tst = substr($campo, $x, 1);
+                 if (!is_numeric($tst) && ($tst != "-" && $tst != ":" && $tst != " "))
+                 {
+                     return;
+                 }
+             }
+         }
+          if (isset($Nm_datas[$campo_join]))
+          {
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+          {
+             $nm_aspas  = "#";
+             $nm_aspas1 = "#";
+          }
+              if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['SC_sep_date']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['SC_sep_date']))
+              {
+                  $nm_aspas  = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['SC_sep_date'];
+                  $nm_aspas1 = $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['SC_sep_date1'];
+              }
+          }
+      if (isset($Nm_datas[$campo_join]) && (strtoupper($condicao) == "II" || strtoupper($condicao) == "QP" || strtoupper($condicao) == "NP" || strtoupper($condicao) == "DF"))
+      {
+          if (strtoupper($condicao) == "DF")
+          {
+              $condicao = "NP";
+          }
+          if (($Nm_datas[$campo_join] == "datetime" || $Nm_datas[$campo_join] == "timestamp") && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+          {
+              $nome = "to_char (" . $nome . ", 'YYYY-MM-DD hh24:mi:ss')";
+          }
+          elseif ($Nm_datas[$campo_join] == "date" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+          {
+              $nome = "to_char (" . $nome . ", 'YYYY-MM-DD')";
+          }
+          elseif ($Nm_datas[$campo_join] == "time" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+          {
+              $nome = "to_char (" . $nome . ", 'hh24:mi:ss')";
+          }
+          elseif ($Nm_datas[$campo_join] == "date" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+          {
+              $nome = "convert(char(10)," . $nome . ",121)";
+          }
+          elseif (($Nm_datas[$campo_join] == "datetime" || $Nm_datas[$campo_join] == "timestamp") && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+          {
+              $nome = "convert(char(19)," . $nome . ",121)";
+          }
+          elseif (($Nm_datas[$campo_join] == "times" || $Nm_datas[$campo_join] == "datetime" || $Nm_datas[$campo_join] == "timestamp") && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+          {
+              $nome  = "TO_DATE(TO_CHAR(" . $nome . ", 'yyyy-mm-dd hh24:mi:ss'), 'yyyy-mm-dd hh24:mi:ss')";
+          }
+          elseif ($Nm_datas[$campo_join] == "datetime" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+          {
+              $nome = "EXTEND(" . $nome . ", YEAR TO FRACTION)";
+          }
+          elseif ($Nm_datas[$campo_join] == "date" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+          {
+              $nome = "EXTEND(" . $nome . ", YEAR TO DAY)";
+          }
+          elseif ($Nm_datas[$campo_join] == "datetime" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+          {
+              $nome = "to_char (" . $nome . ", 'YYYY-MM-DD hh24:mi:ss')";
+          }
+          elseif ($Nm_datas[$campo_join] == "date" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+          {
+              $nome = "to_char (" . $nome . ", 'YYYY-MM-DD')";
+          }
+      }
+         $comando .= (!empty($comando) ? " or " : "");
+         if (is_array($campo))
+         {
+             $prep = "";
+             foreach ($campo as $Ind => $Cmp)
+             {
+                 $prep .= (!empty($prep)) ? "," : "";
+                 $Cmp   = substr($this->Db->qstr($Cmp), 1, -1);
+                 $prep .= $nm_ini_lower . $nm_aspas . $Cmp . $nm_aspas1 . $nm_fim_lower;
+             }
+             $prep .= (empty($prep)) ? $nm_aspas . $nm_aspas1 : "";
+             $comando .= $nm_ini_lower . $nome . $nm_fim_lower . " in (" . $prep . ")";
+             return;
+         }
+         $campo  = substr($this->Db->qstr($campo), 1, -1);
+         $cond_tst = strtoupper($condicao);
+         if ($cond_tst == "II" || $cond_tst == "QP" || $cond_tst == "NP")
+         {
+             if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && $this->NM_case_insensitive)
+             {
+                 $op_like      = " ilike ";
+                 $nm_ini_lower = "";
+                 $nm_fim_lower = "";
+             }
+             else
+             {
+                 $op_like = " like ";
+             }
+         }
+         switch ($cond_tst)
+         {
+            case "EQ":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " = " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+            case "II":     // 
+               $comando        .= $nm_ini_lower . $Nm_accent['cmp_i'] . $nome . $Nm_accent['cmp_f'] . $nm_fim_lower . $Nm_accent['cmp_apos'] . $op_like . $nm_ini_lower . "'" . $Nm_accent['arg_i'] . $campo . $Nm_accent['arg_f'] . "%'" . $nm_fim_lower . $Nm_accent['arg_apos'];
+            break;
+            case "QP":     // 
+               $comando        .= $nm_ini_lower . $Nm_accent['cmp_i'] . $nome . $Nm_accent['cmp_f'] . $nm_fim_lower . $Nm_accent['cmp_apos'] . $op_like . $nm_ini_lower . "'%" . $Nm_accent['arg_i'] . $campo . $Nm_accent['arg_f'] . "%'" . $nm_fim_lower . $Nm_accent['arg_apos'];
+            break;
+            case "NP":     // 
+               $comando        .= $nm_ini_lower . $Nm_accent['cmp_i'] . $nome . $Nm_accent['cmp_f'] . $nm_fim_lower . $Nm_accent['cmp_apos'] . " not" . $op_like . $nm_ini_lower . "'%" . $Nm_accent['arg_i'] . $campo . $Nm_accent['arg_f'] . "%'" . $nm_fim_lower . $Nm_accent['arg_apos'];
+            break;
+            case "DF":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " <> " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+            case "GT":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " > " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+            case "GE":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " >= " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+            case "LT":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " < " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+            case "LE":     // 
+               $comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " <= " . $nm_ini_lower . $nm_aspas . $campo . $nm_aspas1 . $nm_fim_lower;
+            break;
+         }
+   }
+   function SC_lookup_rel_local_trabalho($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Unidade Prisional'] = "Unidade Prisional";
+       $data_look['Empresa'] = "Empresa";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_supervisores($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Zero'] = "0";
+       $data_look['1'] = "1";
+       $data_look['2'] = "2";
+       $data_look['3'] = "3";
+       $data_look['4'] = "4";
+       $data_look['5'] = "5";
+       $data_look['6'] = "6";
+       $data_look['7'] = "7";
+       $data_look['8'] = "8";
+       $data_look['9'] = "9";
+       $data_look['10'] = "10";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_jornada($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Segunda-Feira à Sexta-Feira'] = "Segunda-Feira à Sexta-Feria";
+       $data_look['Segunda à Sábado extraordinário/ eventual'] = "Segunda-Feira à Sábado extraordinário/ eventual";
+       $data_look['Outros'] = "Outros";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_seguro($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Sim'] = "Sim ";
+       $data_look['Não'] = "Não";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_fechamento($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['01 a 30'] = "01 a 30";
+       $data_look['15 a 14'] = "15 a 14";
+       $data_look['21 a 20'] = "21 a 20";
+       $data_look['25 a 24'] = "25 a 24";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_transporte($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Oferecido pela empresa'] = "Oferecido pela empresa";
+       $data_look['Outros'] = "Outros";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+   function SC_lookup_rel_alimentacao($condicao, $campo)
+   {
+       $data_look = array();
+       $campo  = substr($this->Db->qstr($campo), 1, -1);
+       $data_look['Unidade Prisional'] = "Unidade Prisional ";
+       $data_look['Empresa'] = "Empresa";
+       $result = array();
+       foreach ($data_look as $chave => $label) 
+       {
+           if ($condicao == "eq" && $campo == $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ii" && $campo == substr($label, 0, strlen($campo)))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "qp" && strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "np" && !strstr($label, $campo))
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "df" && $campo != $label)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "gt" && $label > $campo )
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "ge" && $label >= $campo)
+            {
+               $result[] = $chave;
+           }
+           if ($condicao == "lt" && $label < $campo)
+           {
+               $result[] = $chave;
+           }
+           if ($condicao == "le" && $label <= $campo)
+           {
+               $result[] = $chave;
+           }
+          
+       }
+       return $result;
+   }
+function nmgp_redireciona($tipo=0)
+{
+   global $nm_apl_dependente;
+   if (isset($_SESSION['scriptcase']['nm_sc_retorno']) && !empty($_SESSION['scriptcase']['nm_sc_retorno']) && $_SESSION['scriptcase']['sc_tp_saida'] != "D" && $nm_apl_dependente != 1) 
+   {
+       $nmgp_saida_form = $_SESSION['scriptcase']['nm_sc_retorno'];
+   }
+   else
+   {
+       $nmgp_saida_form = $_SESSION['scriptcase']['sc_url_saida'][$this->Ini->sc_page];
+   }
+   if ($tipo == 2)
+   {
+       $nmgp_saida_form = "form_unidade_relatorio_fim.php";
+   }
+   if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['redir']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['redir'] == 'redir')
+   {
+       unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']);
+   }
+   unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_ant']);
+   if ($tipo == 2 && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['nm_run_menu']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['nm_run_menu'] == 1)
+   {
+       $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['nm_run_menu'] = 2;
+       $nmgp_saida_form = "form_unidade_relatorio_fim.php";
+   }
+   $diretorio = explode("/", $nmgp_saida_form);
+   $cont = count($diretorio);
+   $apl = $diretorio[$cont - 1];
+   $apl = str_replace(".php", "", $apl);
+   $pos = strpos($apl, "?");
+   if ($pos !== false)
+   {
+       $apl = substr($apl, 0, $pos);
+   }
+   if ($tipo != 1 && $tipo != 2)
+   {
+       unset($_SESSION['sc_session'][$this->Ini->sc_page][$apl]['where_orig']);
+   }
+   if ($this->NM_ajax_flag)
+   {
+       $sTarget = '_self';
+       $this->NM_ajax_info['redir']['metodo']              = 'post';
+       $this->NM_ajax_info['redir']['action']              = $nmgp_saida_form;
+       $this->NM_ajax_info['redir']['target']              = $sTarget;
+       $this->NM_ajax_info['redir']['script_case_init']    = $this->Ini->sc_page;
+       if (0 == $tipo)
+       {
+           $this->NM_ajax_info['redir']['nmgp_url_saida'] = $this->nm_location;
+       }
+       form_unidade_relatorio_pack_ajax_response();
+       exit;
+   }
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+   <HTML>
+   <HEAD>
+    <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+
+   if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'] && $_SESSION['scriptcase']['display_mobile'])
+   {
+?>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+   }
+
+?>
+    <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+    <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+    <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+    <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+    <META http-equiv="Pragma" content="no-cache"/>
+    <link rel="shortcut icon" href="../_lib/img/usr__NM__menu_img__NM__favico.ico">
+   </HEAD>
+   <BODY>
+   <FORM name="form_ok" method="POST" action="<?php echo $this->form_encode_input($nmgp_saida_form); ?>" target="_self">
+<?php
+   if ($tipo == 0)
+   {
+?>
+     <INPUT type="hidden" name="nmgp_url_saida" value="<?php echo $this->form_encode_input($this->nm_location); ?>"> 
+<?php
+   }
+?>
+     <INPUT type="hidden" name="script_case_init" value="<?php echo $this->form_encode_input($this->Ini->sc_page); ?>"> 
+   </FORM>
+   <SCRIPT type="text/javascript">
+      bLigEditLookupCall = <?php if ($this->lig_edit_lookup_call) { ?>true<?php } else { ?>false<?php } ?>;
+      function scLigEditLookupCall()
+      {
+<?php
+   if ($this->lig_edit_lookup && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_modal']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['sc_modal'])
+   {
+?>
+        parent.<?php echo $this->lig_edit_lookup_cb; ?>(<?php echo $this->lig_edit_lookup_row; ?>);
+<?php
+   }
+   elseif ($this->lig_edit_lookup)
+   {
+?>
+        opener.<?php echo $this->lig_edit_lookup_cb; ?>(<?php echo $this->lig_edit_lookup_row; ?>);
+<?php
+   }
+?>
+      }
+      if (bLigEditLookupCall)
+      {
+        scLigEditLookupCall();
+      }
+<?php
+if ($tipo == 2 && isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue']))
+{
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['under_dashboard']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['under_dashboard']) {
+?>
+var dbParentFrame = $(parent.document).find("[name='<?php echo $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['parent_widget']; ?>']");
+if (dbParentFrame && dbParentFrame[0] && dbParentFrame[0].contentWindow.scAjaxDetailValue)
+{
+<?php
+        foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue'] as $cmp_master => $val_master)
+        {
+?>
+    dbParentFrame[0].contentWindow.scAjaxDetailValue('<?php echo $cmp_master ?>', '<?php echo $val_master ?>');
+<?php
+        }
+        unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue']);
+?>
+}
+<?php
+    }
+    else {
+?>
+if (parent && parent.scAjaxDetailValue)
+{
+<?php
+        foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue'] as $cmp_master => $val_master)
+        {
+?>
+    parent.scAjaxDetailValue('<?php echo $cmp_master ?>', '<?php echo $val_master ?>');
+<?php
+        }
+        unset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['masterValue']);
+?>
+}
+<?php
+    }
+}
+?>
+      document.form_ok.submit();
+   </SCRIPT>
+   </BODY>
+   </HTML>
+<?php
+  exit;
+}
+function nmgp_redireciona_form($nm_apl_dest, $nm_apl_retorno, $nm_apl_parms, $nm_target="", $opc="", $alt_modal=430, $larg_modal=630)
+{
+   if (isset($this->NM_is_redirected) && $this->NM_is_redirected)
+   {
+       return;
+   }
+   if (is_array($nm_apl_parms))
+   {
+       $tmp_parms = "";
+       foreach ($nm_apl_parms as $par => $val)
+       {
+           $par = trim($par);
+           $val = trim($val);
+           $tmp_parms .= str_replace(".", "_", $par) . "?#?";
+           if (substr($val, 0, 1) == "$")
+           {
+               $tmp_parms .= $$val;
+           }
+           elseif (substr($val, 0, 1) == "{")
+           {
+               $val        = substr($val, 1, -1);
+               $tmp_parms .= $this->$val;
+           }
+           elseif (substr($val, 0, 1) == "[")
+           {
+               $tmp_parms .= $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio'][substr($val, 1, -1)];
+           }
+           else
+           {
+               $tmp_parms .= $val;
+           }
+           $tmp_parms .= "?@?";
+       }
+       $nm_apl_parms = $tmp_parms;
+   }
+   if (empty($opc))
+   {
+       $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opcao'] = "";
+       $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['opc_ant'] = "";
+       $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['retorno_edit'] = "";
+   }
+   $nm_target_form = (empty($nm_target)) ? "_self" : $nm_target;
+   if (strtolower(substr($nm_apl_dest, -4)) != ".php" && (strtolower(substr($nm_apl_dest, 0, 7)) == "http://" || strtolower(substr($nm_apl_dest, 0, 8)) == "https://" || strtolower(substr($nm_apl_dest, 0, 3)) == "../"))
+   {
+       if ($this->NM_ajax_flag)
+       {
+           $this->NM_ajax_info['redir']['metodo'] = 'location';
+           $this->NM_ajax_info['redir']['action'] = $nm_apl_dest;
+           $this->NM_ajax_info['redir']['target'] = $nm_target_form;
+           form_unidade_relatorio_pack_ajax_response();
+           exit;
+       }
+       echo "<SCRIPT language=\"javascript\">";
+       if (strtolower($nm_target) == "_blank")
+       {
+           echo "window.open ('" . $nm_apl_dest . "');";
+           echo "</SCRIPT>";
+           return;
+       }
+       else
+       {
+           echo "window.location='" . $nm_apl_dest . "';";
+           echo "</SCRIPT>";
+           $this->NM_close_db();
+           exit;
+       }
+   }
+   $dir = explode("/", $nm_apl_dest);
+   if (count($dir) == 1)
+   {
+       $nm_apl_dest = str_replace(".php", "", $nm_apl_dest);
+       $nm_apl_dest = $this->Ini->path_link . SC_dir_app_name($nm_apl_dest) . "/" . $nm_apl_dest . ".php";
+   }
+   if ($this->NM_ajax_flag)
+   {
+       $nm_apl_parms = str_replace("?#?", "*scin", NM_charset_to_utf8($nm_apl_parms));
+       $nm_apl_parms = str_replace("?@?", "*scout", $nm_apl_parms);
+       $this->NM_ajax_info['redir']['metodo']     = 'post';
+       $this->NM_ajax_info['redir']['action']     = $nm_apl_dest;
+       $this->NM_ajax_info['redir']['nmgp_parms'] = $nm_apl_parms;
+       $this->NM_ajax_info['redir']['target']     = $nm_target_form;
+       $this->NM_ajax_info['redir']['h_modal']    = $alt_modal;
+       $this->NM_ajax_info['redir']['w_modal']    = $larg_modal;
+       if ($nm_target_form == "_blank")
+       {
+           $this->NM_ajax_info['redir']['nmgp_outra_jan'] = 'true';
+       }
+       else
+       {
+           $this->NM_ajax_info['redir']['nmgp_url_saida']      = $nm_apl_retorno;
+           $this->NM_ajax_info['redir']['script_case_init']    = $this->Ini->sc_page;
+       }
+       form_unidade_relatorio_pack_ajax_response();
+       exit;
+   }
+   if ($nm_target == "modal")
+   {
+       if (!empty($nm_apl_parms))
+       {
+           $nm_apl_parms = str_replace("?#?", "*scin", $nm_apl_parms);
+           $nm_apl_parms = str_replace("?@?", "*scout", $nm_apl_parms);
+           $nm_apl_parms = "nmgp_parms=" . $nm_apl_parms . "&";
+       }
+       $par_modal = "?script_case_init=" . $this->Ini->sc_page . "&nmgp_outra_jan=true&nmgp_url_saida=modal&NMSC_modal=ok&";
+       $this->redir_modal = "$(function() { tb_show('', '" . $nm_apl_dest . $par_modal . $nm_apl_parms . "TB_iframe=true&modal=true&height=" . $alt_modal . "&width=" . $larg_modal . "', '') })";
+       $this->NM_is_redirected = true;
+       return;
+   }
+   if ($nm_target == "_blank")
+   {
+?>
+<form name="Fredir" method="post" target="_blank" action="<?php echo $nm_apl_dest; ?>">
+  <input type="hidden" name="nmgp_parms" value="<?php echo $this->form_encode_input($nm_apl_parms); ?>"/>
+</form>
+<script type="text/javascript">
+setTimeout(function() { document.Fredir.submit(); }, 250);
+</script>
+<?php
+    return;
+   }
+?>
+<?php
+   if ($nm_target_form != "_blank" && $nm_target_form != "modal")
+   {
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+   <HTML>
+   <HEAD>
+    <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+
+   if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'] && $_SESSION['scriptcase']['display_mobile'])
+   {
+?>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+   }
+
+?>
+    <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+    <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+    <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+    <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+    <META http-equiv="Pragma" content="no-cache"/>
+    <link rel="shortcut icon" href="../_lib/img/usr__NM__menu_img__NM__favico.ico">
+    <SCRIPT type="text/javascript" src="../_lib/lib/js/jquery-3.6.0.min.js"></SCRIPT>
+   </HEAD>
+   <BODY>
+<?php
+   }
+?>
+<form name="Fredir" method="post" 
+                  target="_self"> 
+  <input type="hidden" name="nmgp_parms" value="<?php echo $this->form_encode_input($nm_apl_parms); ?>"/>
+<?php
+   if ($nm_target_form == "_blank")
+   {
+?>
+  <input type="hidden" name="nmgp_outra_jan" value="true"/> 
+<?php
+   }
+   else
+   {
+?>
+  <input type="hidden" name="nmgp_url_saida" value="<?php echo $this->form_encode_input($nm_apl_retorno) ?>">
+  <input type="hidden" name="script_case_init" value="<?php echo $this->form_encode_input($this->Ini->sc_page); ?>"/> 
+<?php
+   }
+?>
+</form> 
+   <SCRIPT type="text/javascript">
+<?php
+   if ($nm_target_form == "modal")
+   {
+?>
+       $(document).ready(function(){
+           tb_show('', '<?php echo $nm_apl_dest ?>?script_case_init=<?php echo $this->Ini->sc_page; ?>&nmgp_url_saida=modal&nmgp_parms=<?php echo $this->form_encode_input($nm_apl_parms); ?>&nmgp_outra_jan=true&TB_iframe=true&height=<?php echo $alt_modal; ?>&width=<?php echo $larg_modal; ?>&modal=true', '');
+       });
+<?php
+   }
+   else
+   {
+?>
+    $(function() {
+       document.Fredir.target = "<?php echo $nm_target_form ?>"; 
+       document.Fredir.action = "<?php echo $nm_apl_dest ?>";
+       document.Fredir.submit();
+    });
+<?php
+   }
+?>
+   </SCRIPT>
+<?php
+   if ($nm_target_form != "_blank" && $nm_target_form != "modal")
+   {
+?>
+   </BODY>
+   </HTML>
+<?php
+   }
+?>
+<?php
+   if ($nm_target_form != "_blank" && $nm_target_form != "modal")
+   {
+       $this->NM_close_db();
+       exit;
+   }
+}
+    function getButtonIds($buttonName) {
+        switch ($buttonName) {
+            case "help":
+                return array("sc_b_hlp_t");
+                break;
+            case "exit":
+                return array("sc_b_sai_t.sc-unique-btn-1", "sc_b_sai_t.sc-unique-btn-3", "sc_b_sai_t.sc-unique-btn-2");
+                break;
+            case "update":
+                return array("sc_b_upd_b.sc-unique-btn-4");
+                break;
+        }
+
+        return array($buttonName);
+    } // getButtonIds
+
+    function displayAppHeader()
+    {
+        if ($this->Embutida_call) {
+            return;
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['mostra_cab']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['mostra_cab'] == "N") {
+            return;
+        }
+        if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['under_dashboard'] && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['compact_mode'] && !$_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['dashboard_info']['maximized']) {
+            return;
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['link_info']['compact_mode']) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['link_info']['compact_mode']) {
+            return;
+        }
+?>
+    <tr><td class="sc-app-header">
+<style>
+    .scMenuTHeaderFont img, .scGridHeaderFont img , .scFormHeaderFont img , .scTabHeaderFont img , .scContainerHeaderFont img , .scFilterHeaderFont img { height:23px;}
+</style>
+<div class="scFormHeader" style="height: 54px; padding: 17px 15px; box-sizing: border-box;margin: -1px 0px 0px 0px;width: 100%;">
+    <div class="scFormHeaderFont" style="float: left; text-transform: uppercase;"><?php if ($this->nmgp_opcao == "novo") { echo "CONDIÇÕES CONTRATUAIS DE RESPONSABILIDADE DA UNIDADE PENAL"; } else { echo "CONDIÇÕES CONTRATUAIS DE RESPONSABILIDADE DA UNIDADE PENAL"; } ?></div>
+    <div class="scFormHeaderFont" style="float: right;"></div>
+</div>
+    </td></tr>
+<?php
+    }
+
+    function displayAppFooter()
+    {
+    }
+
+    function displayAppToolbars()
+    {
+        if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['run_iframe'] != "R") {
+        } else {
+            return false;
+        }
+        return true;
+    } // displayAppToolbars
+
+    function displayTopToolbar()
+    {
+        if (!$this->displayAppToolbars()) {
+            return;
+        }
+    } // displayTopToolbar
+
+    function displayBottomToolbar()
+    {
+        if (!$this->displayAppToolbars()) {
+            return;
+        }
+    } // displayBottomToolbar
+
+    function scGetColumnOrderRule($fieldName, &$orderColName, &$orderColOrient, &$orderColRule)
+    {
+        $sortRule = 'nosort';
+        if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['ordem_cmp'] == $fieldName) {
+            $orderColName = $fieldName;
+            if ($_SESSION['sc_session'][$this->Ini->sc_page]['form_unidade_relatorio']['ordem_ord'] == " desc") {
+                $orderColOrient = $nome_img = $this->Ini->Label_sort_desc;
+                $orderColRule = $sortRule = 'desc';
+            } else {
+                $orderColOrient = $nome_img = $this->Ini->Label_sort_asc;
+                $orderColRule = $sortRule = 'asc';
+            }
+        }
+        return $sortRule;
+    }
+
+    function scGetColumnOrderIcon($fieldName, $sortRule)
+    {        if ('desc' == $sortRule) {
+            return "<img src=\"" . $this->Ini->path_img_global . "/" . $this->Ini->Label_sort_desc . "\" class=\"sc-ui-img-order-column\" id=\"sc-id-img-order-" . $fieldName . "\" />";
+        } elseif ('asc' == $sortRule) {
+            return "<img src=\"" . $this->Ini->path_img_global . "/" . $this->Ini->Label_sort_asc . "\" class=\"sc-ui-img-order-column\" id=\"sc-id-img-order-" . $fieldName . "\" />";
+        } elseif ('' != $this->Ini->Label_sort) {
+            return "<img src=\"" . $this->Ini->path_img_global . "/" . $this->Ini->Label_sort . "\" class=\"sc-ui-img-order-column\" id=\"sc-id-img-order-" . $fieldName . "\" />";
+        } else {
+            return '';
+        }
+    }
+
+    function scIsFieldNumeric($fieldName)
+    {
+        switch ($fieldName) {
+            case "rel_area":
+                return true;
+            case "rel_id":
+                return true;
+            default:
+                return false;
+        }
+        return false;
+    }
+
+    function scGetDefaultFieldOrder($fieldName)
+    {
+        switch ($fieldName) {
+            case "rel_area":
+                return 'desc';
+            case "rel_id":
+                return 'desc';
+            case "sol_id":
+                return 'desc';
+            case "rel_data":
+                return 'desc';
+            default:
+                return 'asc';
+        }
+        return 'asc';
+    }
+}
+?>

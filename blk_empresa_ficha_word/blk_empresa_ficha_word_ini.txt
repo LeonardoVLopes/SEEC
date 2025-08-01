@@ -1,0 +1,7 @@
+index.php
+SEEC
+blk_empresa_ficha_word
+NAO
+blank
+blk_empresa_ficha_word
+LigMd5

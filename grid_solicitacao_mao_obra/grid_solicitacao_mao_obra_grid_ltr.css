@@ -1,0 +1,20 @@
+.css_s_sol_id_label, .css_s_sol_id_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_id_grid_line, .css_s_sol_id_grid_line:hover {font-weight:bold;vertical-align: top;text-align: center;}
+.css_s_sol_emp_label, .css_s_sol_emp_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_emp_grid_line, .css_s_sol_emp_grid_line:hover {vertical-align: top;text-align: left;}
+.css_s_sol_data_geracao_label, .css_s_sol_data_geracao_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_data_geracao_grid_line, .css_s_sol_data_geracao_grid_line:hover {vertical-align: top;text-align: center;}
+.css_prazo_label, .css_prazo_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_prazo_grid_line, .css_prazo_grid_line:hover {text-align: center;}
+.css_s_sol_unidade_label, .css_s_sol_unidade_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_unidade_grid_line, .css_s_sol_unidade_grid_line:hover {vertical-align: top;text-align: left;}
+.css_s_sol_status_label, .css_s_sol_status_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_s_sol_status_grid_line, .css_s_sol_status_grid_line:hover {font-weight:bold;vertical-align: top;text-align: center;}
+.css_lista_gerentes_label, .css_lista_gerentes_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_lista_gerentes_grid_line, .css_lista_gerentes_grid_line:hover {vertical-align: top;text-align: left;}
+.css_doc_label, .css_doc_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_doc_grid_line, .css_doc_grid_line:hover {text-align: left;}
+.css_conf_label, .css_conf_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_conf_grid_line, .css_conf_grid_line:hover {text-align: left;}
+.css_exc_label, .css_exc_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_exc_grid_line, .css_exc_grid_line:hover {text-align: left;}

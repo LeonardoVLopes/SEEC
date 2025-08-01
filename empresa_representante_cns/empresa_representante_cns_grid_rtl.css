@@ -1,0 +1,14 @@
+.css_rep_nome_label, .css_rep_nome_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rep_nome_grid_line, .css_rep_nome_grid_line:hover {vertical-align: top;text-align: right;}
+.css_rep_cpf_label, .css_rep_cpf_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rep_cpf_grid_line, .css_rep_cpf_grid_line:hover {vertical-align: top;text-align: right;}
+.css_rep_email_label, .css_rep_email_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rep_email_grid_line, .css_rep_email_grid_line:hover {vertical-align: top;text-align: right;}
+.css_rep_id_label, .css_rep_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_rep_id_grid_line, .css_rep_id_grid_line:hover {vertical-align: top;text-align: right;}
+.css_emp_id_label, .css_emp_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_emp_id_grid_line, .css_emp_id_grid_line:hover {vertical-align: top;text-align: right;}
+.css_rep_rg_label, .css_rep_rg_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rep_rg_grid_line, .css_rep_rg_grid_line:hover {vertical-align: top;text-align: right;}
+.css_rep_orgao_emissor_label, .css_rep_orgao_emissor_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rep_orgao_emissor_grid_line, .css_rep_orgao_emissor_grid_line:hover {vertical-align: top;text-align: right;}

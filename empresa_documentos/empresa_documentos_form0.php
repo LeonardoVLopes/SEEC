@@ -1,0 +1,2243 @@
+<?php
+
+if (!isset($this->NM_ajax_info['param']['buffer_output']) || !$this->NM_ajax_info['param']['buffer_output'])
+{
+    $sOBContents = ob_get_contents();
+    ob_end_clean();
+}
+
+header("X-XSS-Protection: 1; mode=block");
+header("X-Frame-Options: SAMEORIGIN");
+
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+<html<?php echo $_SESSION['scriptcase']['reg_conf']['html_dir'] ?>>
+<HEAD>
+ <TITLE><?php if ('novo' == $this->nmgp_opcao) { echo strip_tags("Documentos Obrigatórios - Somente PDF"); } else { echo strip_tags("Documentos Obrigatórios - Somente PDF"); } ?></TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+ <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT" />
+ <META http-equiv="Last-Modified" content="<?php echo gmdate('D, d M Y H:i:s') ?> GMT" />
+ <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+ <META http-equiv="Cache-Control" content="post-check=0, pre-check=0" />
+ <META http-equiv="Pragma" content="no-cache" />
+ <link rel="shortcut icon" href="../_lib/img/usr__NM__menu_img__NM__favico.ico">
+<?php
+
+if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'] && $_SESSION['scriptcase']['display_mobile'])
+{
+?>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+}
+
+?>
+            <meta name="viewport" content="minimal-ui, width=300, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+            <meta name="mobile-web-app-capable" content="yes">
+            <meta name="apple-mobile-web-app-capable" content="yes">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <link rel="apple-touch-icon"   sizes="57x57" href="">
+            <link rel="apple-touch-icon"   sizes="60x60" href="">
+            <link rel="apple-touch-icon"   sizes="72x72" href="">
+            <link rel="apple-touch-icon"   sizes="76x76" href="">
+            <link rel="apple-touch-icon" sizes="114x114" href="">
+            <link rel="apple-touch-icon" sizes="120x120" href="">
+            <link rel="apple-touch-icon" sizes="144x144" href="">
+            <link rel="apple-touch-icon" sizes="152x152" href="">
+            <link rel="apple-touch-icon" sizes="180x180" href="">
+            <link rel="icon" type="image/png" sizes="192x192" href="">
+            <link rel="icon" type="image/png"   sizes="32x32" href="">
+            <link rel="icon" type="image/png"   sizes="96x96" href="">
+            <link rel="icon" type="image/png"   sizes="16x16" href="">
+            <meta name="msapplication-TileColor" content="___">
+            <meta name="msapplication-TileImage" content="">
+            <meta name="theme-color" content="___">
+            <meta name="apple-mobile-web-app-status-bar-style" content="___">
+            <link rel="shortcut icon" href=""> <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/thickbox.css" type="text/css" media="screen" />
+ <SCRIPT type="text/javascript">
+  var sc_pathToTB = '<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/';
+  var sc_tbLangClose = "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_tb_close"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>";
+  var sc_tbLangEsc = "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_tb_esc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>";
+  var sc_userSweetAlertDisplayed = false;
+ </SCRIPT>
+ <SCRIPT type="text/javascript">
+  var sc_blockCol = '<?php echo $this->Ini->Block_img_col; ?>';
+  var sc_blockExp = '<?php echo $this->Ini->Block_img_exp; ?>';
+  var sc_ajaxBg = '<?php echo $this->Ini->Color_bg_ajax; ?>';
+  var sc_ajaxBordC = '<?php echo $this->Ini->Border_c_ajax; ?>';
+  var sc_ajaxBordS = '<?php echo $this->Ini->Border_s_ajax; ?>';
+  var sc_ajaxBordW = '<?php echo $this->Ini->Border_w_ajax; ?>';
+  var sc_ajaxMsgTime = 2;
+  var sc_img_status_ok = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_status_ok; ?>';
+  var sc_img_status_err = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_status_err; ?>';
+  var sc_css_status = '<?php echo $this->Ini->Css_status; ?>';
+  var sc_css_status_pwd_box = '<?php echo $this->Ini->Css_status_pwd_box; ?>';
+  var sc_css_status_pwd_text = '<?php echo $this->Ini->Css_status_pwd_text; ?>';
+ </SCRIPT>
+        <SCRIPT type="text/javascript" src="../_lib/lib/js/jquery-3.6.0.min.js"></SCRIPT>
+            <?php
+               if ($_SESSION['scriptcase']['display_mobile'] && $_SESSION['scriptcase']['device_mobile']) {
+                   $forced_mobile = (isset($_SESSION['scriptcase']['force_mobile']) && $_SESSION['scriptcase']['force_mobile']) ? 'true' : 'false';
+                   $sc_app_data   = json_encode([
+                       'forceMobile' => $forced_mobile,
+                       'appType' => 'form',
+                       'improvements' => true,
+                       'displayOptionsButton' => false,
+                       'displayScrollUp' => true,
+                       'scrollUpPosition' => 'A',
+                       'toolbarOrientation' => 'H',
+                       'mobilePanes' => 'true',
+                       'navigationBarButtons' => unserialize('a:3:{i:0;s:2:"NP";i:1;s:2:"FL";i:2;s:2:"RC";}'),
+                       'mobileSimpleToolbar' => true,
+                       'bottomToolbarFixed' => true
+                   ]); ?>
+            <input type="hidden" id="sc-mobile-app-data" value='<?php echo $sc_app_data; ?>' />
+            <script type="text/javascript" src="../_lib/lib/js/nm_modal_panes.jquery.js"></script>
+            <script type="text/javascript" src="../_lib/lib/js/nm_form_mobile.js"></script>
+            <link rel='stylesheet' href='../_lib/lib/css/nm_form_mobile.css' type='text/css'/>
+            <script>
+                $(document).ready(function(){
+
+                    bootstrapMobile();
+
+                });
+            </script>
+            <?php } ?> <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery/js/jquery-ui.js"></SCRIPT>
+ <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery/css/smoothness/jquery-ui.css" type="text/css" media="screen" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_sweetalert.css" />
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/sweetalert/sweetalert2.all.min.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/sweetalert/polyfill.min.js"></SCRIPT>
+ <script type="text/javascript" src="<?php echo $this->Ini->url_lib_js ?>frameControl.js"></script>
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/viewerjs/viewer.css" />
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery_plugin/viewerjs/viewer.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.iframe-transport.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.fileupload.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery_plugin/malsup-blockui/jquery.blockUI.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery_plugin/thickbox/thickbox-compressed.js"></SCRIPT>
+<style type="text/css">
+.sc-button-image.disabled {
+	opacity: 0.25
+}
+.sc-button-image.disabled img {
+	cursor: default !important
+}
+</style>
+ <style type="text/css">
+  .fileinput-button-padding {
+   padding: 3px 10px !important;
+  }
+  .fileinput-button {
+   position: relative;
+   overflow: hidden;
+   float: left;
+   margin-right: 4px;
+  }
+  .fileinput-button input {
+   position: absolute;
+   top: 0;
+   right: 0;
+   margin: 0;
+   border: solid transparent;
+   border-width: 0 0 100px 200px;
+   opacity: 0;
+   filter: alpha(opacity=0);
+   -moz-transform: translate(-300px, 0) scale(4);
+   direction: ltr;
+   cursor: pointer;
+  }
+ </style>
+<link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/select2-4.0.6/css/select2.min.css" type="text/css" />
+<script type="text/javascript" src="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/select2-4.0.6/js/select2.full.min.js"></script>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>scInput.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.scInput.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.scInput2.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.fieldSelection.js"></SCRIPT>
+ <?php
+ if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_pdf']))
+ {
+ ?>
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_form.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_form<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+  <?php 
+  if(isset($this->Ini->str_google_fonts) && !empty($this->Ini->str_google_fonts)) 
+  { 
+  ?> 
+  <link href="<?php echo $this->Ini->str_google_fonts ?>" rel="stylesheet" /> 
+  <?php 
+  } 
+  ?> 
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_appdiv.css" /> 
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_appdiv<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_tab.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_tab<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/buttons/<?php echo $this->Ini->Str_btn_form . '/' . $this->Ini->Str_btn_form ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_prod; ?>/third/font-awesome/css/all.min.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_progressbar.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_progressbar<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+<?php
+   include_once("../_lib/css/" . $this->Ini->str_schema_all . "_tab.php");
+ }
+?>
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>empresa_documentos/empresa_documentos_<?php echo strtolower($_SESSION['scriptcase']['reg_conf']['css_dir']) ?>.css" />
+
+<script>
+var scFocusFirstErrorField = false;
+var scFocusFirstErrorName  = "<?php if (isset($this->scFormFocusErrorName)) {echo $this->scFormFocusErrorName;} ?>";
+</script>
+
+<?php
+include_once("empresa_documentos_sajax_js.php");
+?>
+<script type="text/javascript">
+if (document.getElementById("id_error_display_fixed"))
+{
+ scCenterFixedElement("id_error_display_fixed");
+}
+var posDispLeft = 0;
+var posDispTop = 0;
+var Nm_Proc_Atualiz = false;
+function findPos(obj)
+{
+ var posCurLeft = posCurTop = 0;
+ if (obj.offsetParent)
+ {
+  posCurLeft = obj.offsetLeft
+  posCurTop = obj.offsetTop
+  while (obj = obj.offsetParent)
+  {
+   posCurLeft += obj.offsetLeft
+   posCurTop += obj.offsetTop
+  }
+ }
+ posDispLeft = posCurLeft - 10;
+ posDispTop = posCurTop + 30;
+}
+var Nav_permite_ret = "<?php if ($this->Nav_permite_ret) { echo 'S'; } else { echo 'N'; } ?>";
+var Nav_permite_ava = "<?php if ($this->Nav_permite_ava) { echo 'S'; } else { echo 'N'; } ?>";
+var Nav_binicio     = "<?php echo $this->arr_buttons['binicio']['type']; ?>";
+var Nav_bavanca     = "<?php echo $this->arr_buttons['bavanca']['type']; ?>";
+var Nav_bretorna    = "<?php echo $this->arr_buttons['bretorna']['type']; ?>";
+var Nav_bfinal      = "<?php echo $this->arr_buttons['bfinal']['type']; ?>";
+var Nav_binicio_macro_disabled  = "<?php echo (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['first']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['first'] : 'off'); ?>";
+var Nav_bavanca_macro_disabled  = "<?php echo (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['forward']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['forward'] : 'off'); ?>";
+var Nav_bretorna_macro_disabled = "<?php echo (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['back']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['back'] : 'off'); ?>";
+var Nav_bfinal_macro_disabled   = "<?php echo (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['last']) ? $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['last'] : 'off'); ?>";
+function nav_atualiza(str_ret, str_ava, str_pos)
+{
+<?php
+ if (isset($this->NM_btn_navega) && 'N' == $this->NM_btn_navega)
+ {
+     echo " return;";
+ }
+ else
+ {
+?>
+ if ('S' == str_ret)
+ {
+<?php
+    if (isset($this->nmgp_botoes['first']) && $this->nmgp_botoes['first'] == "on")
+    {
+?>
+       if ("off" == Nav_binicio_macro_disabled) { $("#sc_b_ini_" + str_pos).prop("disabled", false).removeClass("disabled"); }
+<?php
+    }
+    if (isset($this->nmgp_botoes['back']) && $this->nmgp_botoes['back'] == "on")
+    {
+?>
+       if ("off" == Nav_bretorna_macro_disabled) { $("#sc_b_ret_" + str_pos).prop("disabled", false).removeClass("disabled"); }
+<?php
+    }
+?>
+ }
+ else
+ {
+<?php
+    if (isset($this->nmgp_botoes['first']) && $this->nmgp_botoes['first'] == "on")
+    {
+?>
+       $("#sc_b_ini_" + str_pos).prop("disabled", true).addClass("disabled");
+<?php
+    }
+    if (isset($this->nmgp_botoes['back']) && $this->nmgp_botoes['back'] == "on")
+    {
+?>
+       $("#sc_b_ret_" + str_pos).prop("disabled", true).addClass("disabled");
+<?php
+    }
+?>
+ }
+ if ('S' == str_ava)
+ {
+<?php
+    if (isset($this->nmgp_botoes['last']) && $this->nmgp_botoes['last'] == "on")
+    {
+?>
+       if ("off" == Nav_bfinal_macro_disabled) { $("#sc_b_fim_" + str_pos).prop("disabled", false).removeClass("disabled"); }
+<?php
+    }
+    if (isset($this->nmgp_botoes['forward']) && $this->nmgp_botoes['forward'] == "on")
+    {
+?>
+       if ("off" == Nav_bavanca_macro_disabled) { $("#sc_b_avc_" + str_pos).prop("disabled", false).removeClass("disabled"); }
+<?php
+    }
+?>
+ }
+ else
+ {
+<?php
+    if (isset($this->nmgp_botoes['last']) && $this->nmgp_botoes['last'] == "on")
+    {
+?>
+       $("#sc_b_fim_" + str_pos).prop("disabled", true).addClass("disabled");
+<?php
+    }
+    if (isset($this->nmgp_botoes['forward']) && $this->nmgp_botoes['forward'] == "on")
+    {
+?>
+       $("#sc_b_avc_" + str_pos).prop("disabled", true).addClass("disabled");
+<?php
+    }
+?>
+ }
+<?php
+  }
+?>
+}
+function nav_liga_img()
+{
+ sExt = sImg.substr(sImg.length - 4);
+ sImg = sImg.substr(0, sImg.length - 4);
+ if ('_off' == sImg.substr(sImg.length - 4))
+ {
+  sImg = sImg.substr(0, sImg.length - 4);
+ }
+ sImg += sExt;
+}
+function nav_desliga_img()
+{
+ sExt = sImg.substr(sImg.length - 4);
+ sImg = sImg.substr(0, sImg.length - 4);
+ if ('_off' != sImg.substr(sImg.length - 4))
+ {
+  sImg += '_off';
+ }
+ sImg += sExt;
+}
+<?php
+
+include_once('empresa_documentos_jquery.php');
+
+?>
+var applicationKeys = "";
+applicationKeys += "ctrl+shift+right";
+applicationKeys += ",";
+applicationKeys += "ctrl+shift+left";
+applicationKeys += ",";
+applicationKeys += "ctrl+right";
+applicationKeys += ",";
+applicationKeys += "ctrl+left";
+applicationKeys += ",";
+applicationKeys += "alt+q";
+applicationKeys += ",";
+applicationKeys += "escape";
+applicationKeys += ",";
+applicationKeys += "ctrl+enter";
+applicationKeys += ",";
+applicationKeys += "ctrl+s";
+applicationKeys += ",";
+applicationKeys += "ctrl+delete";
+applicationKeys += ",";
+applicationKeys += "f1";
+applicationKeys += ",";
+applicationKeys += "ctrl+shift+c";
+
+var hotkeyList = "";
+
+function execHotKey(e, h) {
+    var hotkey_fired = false;
+  switch (true) {
+    case (["ctrl+shift+right"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_fim");
+      break;
+    case (["ctrl+shift+left"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_ini");
+      break;
+    case (["ctrl+right"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_ava");
+      break;
+    case (["ctrl+left"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_ret");
+      break;
+    case (["alt+q"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_sai");
+      break;
+    case (["escape"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_cnl");
+      break;
+    case (["ctrl+enter"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_inc");
+      break;
+    case (["ctrl+s"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_alt");
+      break;
+    case (["ctrl+delete"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_exc");
+      break;
+    case (["f1"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_webh");
+      break;
+    case (["ctrl+shift+c"].indexOf(h.key) > -1):
+      hotkey_fired = process_hotkeys("sys_format_copy");
+      break;
+    default:
+      return true;
+  }
+  if (hotkey_fired) {
+        e.preventDefault();
+        return false;
+    } else {
+        return true;
+    }
+}
+</script>
+
+<script type="text/javascript" src="<?php echo $this->Ini->url_lib_js ?>hotkeys.inc.js"></script>
+<script type="text/javascript" src="<?php echo $this->Ini->url_lib_js ?>hotkeys_setup.js"></script>
+<script type="text/javascript" src="<?php echo $this->Ini->url_lib_js ?>frameControl.js"></script>
+<script type="text/javascript">
+
+function process_hotkeys(hotkey)
+{
+  if (hotkey == "sys_format_fim") {
+    if (typeof scBtnFn_sys_format_fim !== "undefined" && typeof scBtnFn_sys_format_fim === "function") {
+      scBtnFn_sys_format_fim();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_ini") {
+    if (typeof scBtnFn_sys_format_ini !== "undefined" && typeof scBtnFn_sys_format_ini === "function") {
+      scBtnFn_sys_format_ini();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_ava") {
+    if (typeof scBtnFn_sys_format_ava !== "undefined" && typeof scBtnFn_sys_format_ava === "function") {
+      scBtnFn_sys_format_ava();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_ret") {
+    if (typeof scBtnFn_sys_format_ret !== "undefined" && typeof scBtnFn_sys_format_ret === "function") {
+      scBtnFn_sys_format_ret();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_sai") {
+    if (typeof scBtnFn_sys_format_sai !== "undefined" && typeof scBtnFn_sys_format_sai === "function") {
+      scBtnFn_sys_format_sai();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_cnl") {
+    if (typeof scBtnFn_sys_format_cnl !== "undefined" && typeof scBtnFn_sys_format_cnl === "function") {
+      scBtnFn_sys_format_cnl();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_inc") {
+    if (typeof scBtnFn_sys_format_inc !== "undefined" && typeof scBtnFn_sys_format_inc === "function") {
+      scBtnFn_sys_format_inc();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_alt") {
+    if (typeof scBtnFn_sys_format_alt !== "undefined" && typeof scBtnFn_sys_format_alt === "function") {
+      scBtnFn_sys_format_alt();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_exc") {
+    if (typeof scBtnFn_sys_format_exc !== "undefined" && typeof scBtnFn_sys_format_exc === "function") {
+      scBtnFn_sys_format_exc();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_webh") {
+    if (typeof scBtnFn_sys_format_webh !== "undefined" && typeof scBtnFn_sys_format_webh === "function") {
+      scBtnFn_sys_format_webh();
+        return true;
+    }
+  }
+  if (hotkey == "sys_format_copy") {
+    if (typeof scBtnFn_sys_format_copy !== "undefined" && typeof scBtnFn_sys_format_copy === "function") {
+      scBtnFn_sys_format_copy();
+        return true;
+    }
+  }
+    return false;
+}
+
+ var Dyn_Ini  = true;
+ $(function() {
+
+  scJQElementsAdd('');
+
+  scJQGeneralAdd();
+
+  $(document).bind('drop dragover', function (e) {
+      e.preventDefault();
+  });
+
+<?php
+if (!$this->NM_ajax_flag && isset($this->NM_non_ajax_info['ajaxJavascript']) && !empty($this->NM_non_ajax_info['ajaxJavascript']))
+{
+    foreach ($this->NM_non_ajax_info['ajaxJavascript'] as $aFnData)
+    {
+?>
+  <?php echo $aFnData[0]; ?>(<?php echo implode(', ', $aFnData[1]); ?>);
+
+<?php
+    }
+}
+?>
+ });
+
+   $(window).on('load', function() {
+   });
+ if($(".sc-ui-block-control").length) {
+  preloadBlock = new Image();
+  preloadBlock.src = "<?php echo $this->Ini->path_icones; ?>/" + sc_blockExp;
+ }
+
+ var show_block = {
+  
+ };
+
+ function toggleBlock(e) {
+  var block = e.data.block,
+      block_id = $(block).attr("id");
+      block_img = $("#" + block_id + " .sc-ui-block-control");
+
+  if (1 >= block.rows.length) {
+   return;
+  }
+
+  show_block[block_id] = !show_block[block_id];
+
+  if (show_block[block_id]) {
+    $(block).css("height", "100%");
+    if (block_img.length) block_img.attr("src", changeImgName(block_img.attr("src"), sc_blockCol));
+  }
+  else {
+    $(block).css("height", "");
+    if (block_img.length) block_img.attr("src", changeImgName(block_img.attr("src"), sc_blockExp));
+  }
+
+  for (var i = 1; i < block.rows.length; i++) {
+   if (show_block[block_id])
+    $(block.rows[i]).show();
+   else
+    $(block.rows[i]).hide();
+  }
+
+  if (show_block[block_id]) {
+  }
+ }
+
+ function changeImgName(imgOld, imgNew) {
+   var aOld = imgOld.split("/");
+   aOld.pop();
+   aOld.push(imgNew);
+   return aOld.join("/");
+ }
+
+</script>
+</HEAD>
+<?php
+$str_iframe_body = ('F' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] || 'R' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe']) ? 'margin: 2px;' : '';
+ if (isset($_SESSION['nm_aba_bg_color']))
+ {
+     $this->Ini->cor_bg_grid = $_SESSION['nm_aba_bg_color'];
+     $this->Ini->img_fun_pag = $_SESSION['nm_aba_bg_img'];
+ }
+if ($GLOBALS["erro_incl"] == 1)
+{
+    $this->nmgp_opcao = "novo";
+    $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['opc_ant'] = "novo";
+    $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['recarga'] = "novo";
+}
+if (empty($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['recarga']))
+{
+    $opcao_botoes = $this->nmgp_opcao;
+}
+else
+{
+    $opcao_botoes = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['recarga'];
+}
+    $remove_margin = isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['remove_margin']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['remove_margin'] ? 'margin: 0; ' : '';
+    $remove_border = isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['remove_border']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['remove_border'] ? 'border-width: 0; ' : '';
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['link_info']['remove_margin']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['link_info']['remove_margin']) {
+        $remove_margin = 'margin: 0; ';
+    }
+    if ('' != $remove_margin && isset($str_iframe_body) && '' != $str_iframe_body) {
+        $str_iframe_body = '';
+    }
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['link_info']['remove_border']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['link_info']['remove_border']) {
+        $remove_border = 'border-width: 0; ';
+    }
+    $vertical_center = '';
+?>
+<body class="scFormPage sc-app-form" style="<?php echo $remove_margin . $str_iframe_body . $vertical_center; ?>">
+<?php
+
+if (!isset($this->NM_ajax_info['param']['buffer_output']) || !$this->NM_ajax_info['param']['buffer_output'])
+{
+    echo $sOBContents;
+}
+
+?>
+<div id="idJSSpecChar" style="display: none;"></div>
+<script type="text/javascript">
+function NM_tp_critica(TP)
+{
+    if (TP == 0 || TP == 1 || TP == 2)
+    {
+        nmdg_tipo_crit = TP;
+    }
+}
+</script> 
+<?php
+ include_once("empresa_documentos_js0.php");
+?>
+<script type="text/javascript"> 
+ function setLocale(oSel)
+ {
+  var sLocale = "";
+  if (-1 < oSel.selectedIndex)
+  {
+   sLocale = oSel.options[oSel.selectedIndex].value;
+  }
+  document.F1.nmgp_idioma_novo.value = sLocale;
+ }
+ function setSchema(oSel)
+ {
+  var sLocale = "";
+  if (-1 < oSel.selectedIndex)
+  {
+   sLocale = oSel.options[oSel.selectedIndex].value;
+  }
+  document.F1.nmgp_schema_f.value = sLocale;
+ }
+var scInsertFieldWithErrors = new Array();
+<?php
+foreach ($this->NM_ajax_info['fieldsWithErrors'] as $insertFieldName) {
+?>
+scInsertFieldWithErrors.push("<?php echo $insertFieldName; ?>");
+<?php
+}
+?>
+$(function() {
+	scAjaxError_markFieldList(scInsertFieldWithErrors);
+});
+ </script>
+<form  name="F1" method="post" enctype="multipart/form-data" 
+               action="./" 
+               target="_self">
+<input type="hidden" name="nmgp_url_saida" value="">
+<?php
+if ('novo' == $this->nmgp_opcao || 'incluir' == $this->nmgp_opcao)
+{
+    $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['insert_validation'] = md5(time() . rand(1, 99999));
+?>
+<input type="hidden" name="nmgp_ins_valid" value="<?php echo $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['insert_validation']; ?>">
+<?php
+}
+?>
+<input type="hidden" name="nm_form_submit" value="1">
+<input type="hidden" name="nmgp_idioma_novo" value="">
+<input type="hidden" name="nmgp_schema_f" value="">
+<input type="hidden" name="nmgp_opcao" value="">
+<input type="hidden" name="nmgp_ancora" value="">
+<input type="hidden" name="nmgp_num_form" value="<?php  echo $this->form_encode_input($nmgp_num_form); ?>">
+<input type="hidden" name="nmgp_parms" value="">
+<input type="hidden" name="script_case_init" value="<?php  echo $this->form_encode_input($this->Ini->sc_page); ?>">
+<input type="hidden" name="NM_cancel_return_new" value="<?php echo $this->NM_cancel_return_new ?>">
+<input type="hidden" name="csrf_token" value="<?php echo $this->scCsrfGetToken() ?>" />
+<input type="hidden" name="upload_file_flag" value="">
+<input type="hidden" name="upload_file_check" value="">
+<input type="hidden" name="upload_file_name" value="">
+<input type="hidden" name="upload_file_temp" value="">
+<input type="hidden" name="upload_file_libs" value="">
+<input type="hidden" name="upload_file_height" value="">
+<input type="hidden" name="upload_file_width" value="">
+<input type="hidden" name="upload_file_aspect" value="">
+<input type="hidden" name="upload_file_type" value="">
+<input type="hidden" name="doc_ficha_cadastral_salva" value="<?php  echo $this->form_encode_input($this->doc_ficha_cadastral) ?>">
+<input type="hidden" name="doc_licenca_ambiental_salva" value="<?php  echo $this->form_encode_input($this->doc_licenca_ambiental) ?>">
+<input type="hidden" name="doc_solicitacao_mao_obra_salva" value="<?php  echo $this->form_encode_input($this->doc_solicitacao_mao_obra) ?>">
+<input type="hidden" name="doc_falencia_salva" value="<?php  echo $this->form_encode_input($this->doc_falencia) ?>">
+<input type="hidden" name="doc_extrato_esocial_salva" value="<?php  echo $this->form_encode_input($this->doc_extrato_esocial) ?>">
+<input type="hidden" name="doc_crf_fgts_salva" value="<?php  echo $this->form_encode_input($this->doc_crf_fgts) ?>">
+<input type="hidden" name="doc_estatuto_salva" value="<?php  echo $this->form_encode_input($this->doc_estatuto) ?>">
+<input type="hidden" name="doc_cndt_salva" value="<?php  echo $this->form_encode_input($this->doc_cndt) ?>">
+<input type="hidden" name="doc_cedula_identidade_salva" value="<?php  echo $this->form_encode_input($this->doc_cedula_identidade) ?>">
+<input type="hidden" name="doc_tributos_federais_salva" value="<?php  echo $this->form_encode_input($this->doc_tributos_federais) ?>">
+<input type="hidden" name="doc_cnpj_salva" value="<?php  echo $this->form_encode_input($this->doc_cnpj) ?>">
+<input type="hidden" name="doc_cadin_salva" value="<?php  echo $this->form_encode_input($this->doc_cadin) ?>">
+<input type="hidden" name="doc_endereco_salva" value="<?php  echo $this->form_encode_input($this->doc_endereco) ?>">
+<input type="hidden" name="doc_pgrs_salva" value="<?php  echo $this->form_encode_input($this->doc_pgrs) ?>">
+<input type="hidden" name="doc_ramo_atividade_salva" value="<?php  echo $this->form_encode_input($this->doc_ramo_atividade) ?>">
+<input type="hidden" name="_sc_force_mobile" id="sc-id-mobile-control" value="" />
+<?php
+$_SESSION['scriptcase']['error_span_title']['empresa_documentos'] = $this->Ini->Error_icon_span;
+$_SESSION['scriptcase']['error_icon_title']['empresa_documentos'] = '' != $this->Ini->Err_ico_title ? $this->Ini->path_icones . '/' . $this->Ini->Err_ico_title : '';
+?>
+<div style="display: none; position: absolute; z-index: 1000" id="id_error_display_table_frame">
+<table class="scFormErrorTable scFormToastTable">
+<tr><?php if ($this->Ini->Error_icon_span && '' != $this->Ini->Err_ico_title) { ?><td style="padding: 0px" rowspan="2"><img src="<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Err_ico_title; ?>" style="border-width: 0px" align="top"></td><?php } ?><td class="scFormErrorTitle scFormToastTitle"><table style="border-collapse: collapse; border-width: 0px; width: 100%"><tr><td class="scFormErrorTitleFont" style="padding: 0px; vertical-align: top; width: 100%"><?php if (!$this->Ini->Error_icon_span && '' != $this->Ini->Err_ico_title) { ?><img src="<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Err_ico_title; ?>" style="border-width: 0px" align="top">&nbsp;<?php } ?><?php echo $this->Ini->Nm_lang['lang_errm_errt'] ?></td><td style="padding: 0px; vertical-align: top"><?php echo nmButtonOutput($this->arr_buttons, "berrm_clse", "scAjaxHideErrorDisplay('table')", "scAjaxHideErrorDisplay('table')", "", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+</td></tr></table></td></tr>
+<tr><td class="scFormErrorMessage scFormToastMessage"><span id="id_error_display_table_text"></span></td></tr>
+</table>
+</div>
+<div style="display: none; position: absolute; z-index: 1000" id="id_message_display_frame">
+ <table class="scFormMessageTable" id="id_message_display_content" style="width: 100%">
+  <tr id="id_message_display_title_line">
+   <td class="scFormMessageTitle" style="height: 20px"><?php
+if ('' != $this->Ini->Msg_ico_title) {
+?>
+<img src="<?php echo $this->Ini->path_icones . '/' . $this->Ini->Msg_ico_title; ?>" style="border-width: 0px; vertical-align: middle">&nbsp;<?php
+}
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bmessageclose", "_scAjaxMessageBtnClose()", "_scAjaxMessageBtnClose()", "id_message_display_close_icon", "", "", "float: right", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+<span id="id_message_display_title" style="vertical-align: middle"></span></td>
+  </tr>
+  <tr>
+   <td class="scFormMessageMessage"><?php
+if ('' != $this->Ini->Msg_ico_body) {
+?>
+<img id="id_message_display_body_icon" src="<?php echo $this->Ini->path_icones . '/' . $this->Ini->Msg_ico_body; ?>" style="border-width: 0px; vertical-align: middle">&nbsp;<?php
+}
+?>
+<span id="id_message_display_text"></span><div id="id_message_display_buttond" style="display: none; text-align: center"><br /><input id="id_message_display_buttone" type="button" class="scButton_default" value="Ok" onClick="_scAjaxMessageBtnClick()" ></div></td>
+  </tr>
+ </table>
+</div>
+<?php
+$msgDefClose = isset($this->arr_buttons['bmessageclose']) ? $this->arr_buttons['bmessageclose']['value'] : 'Ok';
+?>
+<script type="text/javascript">
+var scMsgDefTitle = "<?php if (isset($this->Ini->Nm_lang['lang_usr_lang_othr_msgs_titl'])) {echo $this->Ini->Nm_lang['lang_usr_lang_othr_msgs_titl'];} ?>";
+var scMsgDefButton = "Ok";
+var scMsgDefClose = "<?php echo $msgDefClose; ?>";
+var scMsgDefClick = "close";
+var scMsgDefScInit = "<?php echo $this->Ini->sc_page; ?>";
+</script>
+<?php
+if ($this->record_insert_ok)
+{
+?>
+<script type="text/javascript">
+if (typeof sc_userSweetAlertDisplayed === "undefined" || !sc_userSweetAlertDisplayed) {
+    _scAjaxShowMessage({message: "<?php echo $this->form_encode_input($this->Ini->Nm_lang['lang_othr_ajax_frmi']) ?>", title: "", isModal: false, timeout: sc_ajaxMsgTime, showButton: false, buttonLabel: "Ok", topPos: 0, leftPos: 0, width: 0, height: 0, redirUrl: "", redirTarget: "", redirParam: "", showClose: false, showBodyIcon: true, isToast: true, type: "success"});
+}
+sc_userSweetAlertDisplayed = false;
+</script>
+<?php
+}
+if ($this->record_delete_ok)
+{
+?>
+<script type="text/javascript">
+if (typeof sc_userSweetAlertDisplayed === "undefined" || !sc_userSweetAlertDisplayed) {
+    _scAjaxShowMessage({message: "<?php echo $this->form_encode_input($this->Ini->Nm_lang['lang_othr_ajax_frmd']) ?>", title: "", isModal: false, timeout: sc_ajaxMsgTime, showButton: false, buttonLabel: "Ok", topPos: 0, leftPos: 0, width: 0, height: 0, redirUrl: "", redirTarget: "", redirParam: "", showClose: false, showBodyIcon: true, isToast: true, type: "success"});
+}
+sc_userSweetAlertDisplayed = false;
+</script>
+<?php
+}
+?>
+<table id="main_table_form"  align="center" cellpadding=0 cellspacing=0  width="1000">
+ <tr>
+  <td>
+  <div class="scFormBorder" style="<?php echo (isset($remove_border) ? $remove_border : ''); ?>">
+   <table width='100%' cellspacing=0 cellpadding=0>
+<?php
+$this->displayAppHeader();
+?>
+<tr><td>
+<?php
+$this->displayTopToolbar();
+?>
+<?php
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+?>
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%"><tr><td class="scFormToolbar sc-toolbar-top" style="padding: 0px; spacing: 0px">
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%">
+    <tr> 
+     <td nowrap align="left" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php
+}
+    $NM_btn = false;
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+    if ('' != $this->url_webhelp) {
+        $sCondStyle = '';
+?>
+<?php
+        $buttonMacroDisabled = '';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['help']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['help']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['help']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['help']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['help'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bhelp", "scBtnFn_sys_format_hlp()", "scBtnFn_sys_format_hlp()", "sc_b_hlp_t", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "__NM_HINT__ (F1)", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if ((!$this->Embutida_call || $this->form_3versions_single) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (isset($_SESSION['scriptcase']['nm_sc_retorno']) && !empty($_SESSION['scriptcase']['nm_sc_retorno']) && $nm_apl_dependente != 1 && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R" && !$this->aba_iframe && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+<?php
+        $buttonMacroDisabled = 'sc-unique-btn-1';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bsair", "scBtnFn_sys_format_sai()", "scBtnFn_sys_format_sai()", "sc_b_sai_t", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "__NM_HINT__ (Alt + Q)", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if ((!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (!isset($_SESSION['scriptcase']['nm_sc_retorno']) || empty($_SESSION['scriptcase']['nm_sc_retorno']) || $nm_apl_dependente == 1 || $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] == "R" || $this->aba_iframe || $this->nmgp_botoes['exit'] != "on") && ($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $this->nmgp_botoes['exit'] == "on") && ($nm_apl_dependente == 1 && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+<?php
+        $buttonMacroDisabled = 'sc-unique-btn-2';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "scBtnFn_sys_format_sai()", "scBtnFn_sys_format_sai()", "sc_b_sai_t", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if ((!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (!isset($_SESSION['scriptcase']['nm_sc_retorno']) || empty($_SESSION['scriptcase']['nm_sc_retorno']) || $nm_apl_dependente == 1 || $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] == "R" || $this->aba_iframe || $this->nmgp_botoes['exit'] != "on") && ($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $this->nmgp_botoes['exit'] == "on") && ($nm_apl_dependente != 1 || $this->nmgp_botoes['exit'] != "on") && ((!$this->aba_iframe || $this->is_calendar_app) && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+<?php
+        $buttonMacroDisabled = 'sc-unique-btn-3';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['exit']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['exit'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bsair", "scBtnFn_sys_format_sai()", "scBtnFn_sys_format_sai()", "sc_b_sai_t", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "__NM_HINT__ (Alt + Q)", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+?> 
+     </td> 
+     <td nowrap align="center" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+    if ($opcao_botoes != "novo") {
+        $sCondStyle = ($this->nmgp_botoes['update'] == "on") ? '' : 'display: none;';
+?>
+<?php
+        $buttonMacroDisabled = 'sc-unique-btn-4';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['update']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['update']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "balterar", "scBtnFn_sys_format_alt()", "scBtnFn_sys_format_alt()", "sc_b_upd_t", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "__NM_HINT__ (Ctrl + S)", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+?> 
+     </td> 
+     <td nowrap align="right" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+}
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+?>
+   </td></tr> 
+   </table> 
+   </td></tr></table> 
+<?php
+}
+?>
+<?php
+if (!$NM_btn && isset($NM_ult_sep))
+{
+    echo "    <script language=\"javascript\">";
+    echo "      document.getElementById('" .  $NM_ult_sep . "').style.display='none';";
+    echo "    </script>";
+}
+unset($NM_ult_sep);
+?>
+<?php if ('novo' != $this->nmgp_opcao || $this->Embutida_form) { ?><script>nav_atualiza(Nav_permite_ret, Nav_permite_ava, 't');</script><?php } ?>
+</td></tr> 
+<tr><td>
+<?php
+       echo "<div id=\"sc-ui-empty-form\" class=\"scFormPageText\" style=\"padding: 10px; font-weight: bold" . ($this->nmgp_form_empty ? '' : '; display: none') . "\">";
+       echo $this->Ini->Nm_lang['lang_errm_empt'];
+       echo "</div>";
+  if ($this->nmgp_form_empty)
+  {
+       if (!empty($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['where_filter']))
+       {
+           $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['empty_filter'] = true;
+       }
+  }
+?>
+<?php $sc_hidden_no = 1; $sc_hidden_yes = 0; ?>
+   <a name="bloco_0"></a>
+   <table width="100%" height="100%" cellpadding="0" cellspacing=0><tr valign="top"><td width="100%" height="">
+<div id="div_hidden_bloco_0"><!-- bloco_c -->
+<?php
+?>
+<TABLE align="center" id="hidden_bloco_0" class="scFormTable<?php echo $this->classes_100perc_fields['table'] ?>" width="100%" style="height: 100%;"><input type="hidden" name="doc_ficha_cadastral_ul_name" id="id_sc_field_doc_ficha_cadastral_ul_name" value="<?php echo $this->form_encode_input($this->doc_ficha_cadastral_ul_name);?>">
+<input type="hidden" name="doc_ficha_cadastral_ul_type" id="id_sc_field_doc_ficha_cadastral_ul_type" value="<?php echo $this->form_encode_input($this->doc_ficha_cadastral_ul_type);?>">
+<input type="hidden" name="doc_solicitacao_mao_obra_ul_name" id="id_sc_field_doc_solicitacao_mao_obra_ul_name" value="<?php echo $this->form_encode_input($this->doc_solicitacao_mao_obra_ul_name);?>">
+<input type="hidden" name="doc_solicitacao_mao_obra_ul_type" id="id_sc_field_doc_solicitacao_mao_obra_ul_type" value="<?php echo $this->form_encode_input($this->doc_solicitacao_mao_obra_ul_type);?>">
+<input type="hidden" name="doc_extrato_esocial_ul_name" id="id_sc_field_doc_extrato_esocial_ul_name" value="<?php echo $this->form_encode_input($this->doc_extrato_esocial_ul_name);?>">
+<input type="hidden" name="doc_extrato_esocial_ul_type" id="id_sc_field_doc_extrato_esocial_ul_type" value="<?php echo $this->form_encode_input($this->doc_extrato_esocial_ul_type);?>">
+<input type="hidden" name="doc_estatuto_ul_name" id="id_sc_field_doc_estatuto_ul_name" value="<?php echo $this->form_encode_input($this->doc_estatuto_ul_name);?>">
+<input type="hidden" name="doc_estatuto_ul_type" id="id_sc_field_doc_estatuto_ul_type" value="<?php echo $this->form_encode_input($this->doc_estatuto_ul_type);?>">
+<input type="hidden" name="doc_cedula_identidade_ul_name" id="id_sc_field_doc_cedula_identidade_ul_name" value="<?php echo $this->form_encode_input($this->doc_cedula_identidade_ul_name);?>">
+<input type="hidden" name="doc_cedula_identidade_ul_type" id="id_sc_field_doc_cedula_identidade_ul_type" value="<?php echo $this->form_encode_input($this->doc_cedula_identidade_ul_type);?>">
+<input type="hidden" name="doc_cnpj_ul_name" id="id_sc_field_doc_cnpj_ul_name" value="<?php echo $this->form_encode_input($this->doc_cnpj_ul_name);?>">
+<input type="hidden" name="doc_cnpj_ul_type" id="id_sc_field_doc_cnpj_ul_type" value="<?php echo $this->form_encode_input($this->doc_cnpj_ul_type);?>">
+<input type="hidden" name="doc_endereco_ul_name" id="id_sc_field_doc_endereco_ul_name" value="<?php echo $this->form_encode_input($this->doc_endereco_ul_name);?>">
+<input type="hidden" name="doc_endereco_ul_type" id="id_sc_field_doc_endereco_ul_type" value="<?php echo $this->form_encode_input($this->doc_endereco_ul_type);?>">
+<input type="hidden" name="doc_ramo_atividade_ul_name" id="id_sc_field_doc_ramo_atividade_ul_name" value="<?php echo $this->form_encode_input($this->doc_ramo_atividade_ul_name);?>">
+<input type="hidden" name="doc_ramo_atividade_ul_type" id="id_sc_field_doc_ramo_atividade_ul_type" value="<?php echo $this->form_encode_input($this->doc_ramo_atividade_ul_type);?>">
+<input type="hidden" name="doc_licenca_ambiental_ul_name" id="id_sc_field_doc_licenca_ambiental_ul_name" value="<?php echo $this->form_encode_input($this->doc_licenca_ambiental_ul_name);?>">
+<input type="hidden" name="doc_licenca_ambiental_ul_type" id="id_sc_field_doc_licenca_ambiental_ul_type" value="<?php echo $this->form_encode_input($this->doc_licenca_ambiental_ul_type);?>">
+<input type="hidden" name="doc_falencia_ul_name" id="id_sc_field_doc_falencia_ul_name" value="<?php echo $this->form_encode_input($this->doc_falencia_ul_name);?>">
+<input type="hidden" name="doc_falencia_ul_type" id="id_sc_field_doc_falencia_ul_type" value="<?php echo $this->form_encode_input($this->doc_falencia_ul_type);?>">
+<input type="hidden" name="doc_crf_fgts_ul_name" id="id_sc_field_doc_crf_fgts_ul_name" value="<?php echo $this->form_encode_input($this->doc_crf_fgts_ul_name);?>">
+<input type="hidden" name="doc_crf_fgts_ul_type" id="id_sc_field_doc_crf_fgts_ul_type" value="<?php echo $this->form_encode_input($this->doc_crf_fgts_ul_type);?>">
+<input type="hidden" name="doc_cndt_ul_name" id="id_sc_field_doc_cndt_ul_name" value="<?php echo $this->form_encode_input($this->doc_cndt_ul_name);?>">
+<input type="hidden" name="doc_cndt_ul_type" id="id_sc_field_doc_cndt_ul_type" value="<?php echo $this->form_encode_input($this->doc_cndt_ul_type);?>">
+<input type="hidden" name="doc_tributos_federais_ul_name" id="id_sc_field_doc_tributos_federais_ul_name" value="<?php echo $this->form_encode_input($this->doc_tributos_federais_ul_name);?>">
+<input type="hidden" name="doc_tributos_federais_ul_type" id="id_sc_field_doc_tributos_federais_ul_type" value="<?php echo $this->form_encode_input($this->doc_tributos_federais_ul_type);?>">
+<input type="hidden" name="doc_cadin_ul_name" id="id_sc_field_doc_cadin_ul_name" value="<?php echo $this->form_encode_input($this->doc_cadin_ul_name);?>">
+<input type="hidden" name="doc_cadin_ul_type" id="id_sc_field_doc_cadin_ul_type" value="<?php echo $this->form_encode_input($this->doc_cadin_ul_type);?>">
+<input type="hidden" name="doc_pgrs_ul_name" id="id_sc_field_doc_pgrs_ul_name" value="<?php echo $this->form_encode_input($this->doc_pgrs_ul_name);?>">
+<input type="hidden" name="doc_pgrs_ul_type" id="id_sc_field_doc_pgrs_ul_type" value="<?php echo $this->form_encode_input($this->doc_pgrs_ul_type);?>">
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_ficha_cadastral']))
+    {
+        $this->nm_new_label['doc_ficha_cadastral'] = "<b>1.</b> Ficha Cadastral";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_ficha_cadastral = $this->doc_ficha_cadastral;
+   $sStyleHidden_doc_ficha_cadastral = '';
+   if (isset($this->nmgp_cmp_hidden['doc_ficha_cadastral']) && $this->nmgp_cmp_hidden['doc_ficha_cadastral'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_ficha_cadastral']);
+       $sStyleHidden_doc_ficha_cadastral = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_ficha_cadastral = 'display: none;';
+   $sStyleReadInp_doc_ficha_cadastral = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_ficha_cadastral']) && $this->nmgp_cmp_readonly['doc_ficha_cadastral'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_ficha_cadastral']);
+       $sStyleReadLab_doc_ficha_cadastral = '';
+       $sStyleReadInp_doc_ficha_cadastral = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_ficha_cadastral']) && $this->nmgp_cmp_hidden['doc_ficha_cadastral'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_ficha_cadastral" value="<?php echo $this->form_encode_input($doc_ficha_cadastral) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_ficha_cadastral_line" id="hidden_field_data_doc_ficha_cadastral" style="<?php echo $sStyleHidden_doc_ficha_cadastral; ?>"> <span class="scFormLabelOddFormat css_doc_ficha_cadastral_label" style=""><span id="id_label_doc_ficha_cadastral"><?php echo $this->nm_new_label['doc_ficha_cadastral']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_ficha_cadastral"]) &&  $this->nmgp_cmp_readonly["doc_ficha_cadastral"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_ficha_cadastral" value="<?php echo $this->form_encode_input($doc_ficha_cadastral) . "\"><img id=\"doc_ficha_cadastral_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_ficha_cadastral\"><a href=\"javascript:nm_mostra_doc('0', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_ficha_cadastral, 3)) . "', 'empresa_documentos')\">" . $doc_ficha_cadastral . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_ficha_cadastral" class="scFormLinkOdd sc-ui-readonly-doc_ficha_cadastral css_doc_ficha_cadastral_line" style="<?php echo $sStyleReadLab_doc_ficha_cadastral; ?>"><?php echo $this->form_format_readonly("doc_ficha_cadastral", $this->doc_ficha_cadastral) ?></span><span id="id_read_off_doc_ficha_cadastral" class="css_read_off_doc_ficha_cadastral" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_ficha_cadastral; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_ficha_cadastral" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_ficha_cadastral_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_ficha_cadastral[]" id="id_sc_field_doc_ficha_cadastral" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_ficha_cadastral"<?php if ($this->nmgp_opcao == "novo" || empty($doc_ficha_cadastral)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_ficha_cadastral_limpa" value="<?php echo $doc_ficha_cadastral_limpa . '" '; if ($doc_ficha_cadastral_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_ficha_cadastral_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_ficha_cadastral"><a href="javascript:nm_mostra_doc('0', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_ficha_cadastral, 3)); ?>', 'empresa_documentos')"><?php echo $doc_ficha_cadastral ?></a></span><div id="id_img_loader_doc_ficha_cadastral" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_ficha_cadastral" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_ficha_cadastral" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_ficha_cadastral ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_licenca_ambiental']))
+    {
+        $this->nm_new_label['doc_licenca_ambiental'] = "<b>9.</b> Licença ambiental expedida pela Companhia Ambiental do Estado de São Paulo – CETESB e/ou pela Prefeitura Municipal onde os serviços serão executados. VIA RÁPIDA EMPRESA, ou Declaração de isenção de licença ambiental (DAIL). Link para acesso https://portalambiental.cetesb.sp.gov.br  -  (apenas para contratos do semiaberto interno ou fechado).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_licenca_ambiental = $this->doc_licenca_ambiental;
+   $sStyleHidden_doc_licenca_ambiental = '';
+   if (isset($this->nmgp_cmp_hidden['doc_licenca_ambiental']) && $this->nmgp_cmp_hidden['doc_licenca_ambiental'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_licenca_ambiental']);
+       $sStyleHidden_doc_licenca_ambiental = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_licenca_ambiental = 'display: none;';
+   $sStyleReadInp_doc_licenca_ambiental = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_licenca_ambiental']) && $this->nmgp_cmp_readonly['doc_licenca_ambiental'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_licenca_ambiental']);
+       $sStyleReadLab_doc_licenca_ambiental = '';
+       $sStyleReadInp_doc_licenca_ambiental = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_licenca_ambiental']) && $this->nmgp_cmp_hidden['doc_licenca_ambiental'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_licenca_ambiental" value="<?php echo $this->form_encode_input($doc_licenca_ambiental) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_licenca_ambiental_line" id="hidden_field_data_doc_licenca_ambiental" style="<?php echo $sStyleHidden_doc_licenca_ambiental; ?>"> <span class="scFormLabelOddFormat css_doc_licenca_ambiental_label" style=""><span id="id_label_doc_licenca_ambiental"><?php echo $this->nm_new_label['doc_licenca_ambiental']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_licenca_ambiental"]) &&  $this->nmgp_cmp_readonly["doc_licenca_ambiental"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_licenca_ambiental" value="<?php echo $this->form_encode_input($doc_licenca_ambiental) . "\"><img id=\"doc_licenca_ambiental_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_licenca_ambiental\"><a href=\"javascript:nm_mostra_doc('8', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_licenca_ambiental, 3)) . "', 'empresa_documentos')\">" . $doc_licenca_ambiental . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_licenca_ambiental" class="scFormLinkOdd sc-ui-readonly-doc_licenca_ambiental css_doc_licenca_ambiental_line" style="<?php echo $sStyleReadLab_doc_licenca_ambiental; ?>"><?php echo $this->form_format_readonly("doc_licenca_ambiental", $this->doc_licenca_ambiental) ?></span><span id="id_read_off_doc_licenca_ambiental" class="css_read_off_doc_licenca_ambiental" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_licenca_ambiental; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_licenca_ambiental" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_licenca_ambiental_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_licenca_ambiental[]" id="id_sc_field_doc_licenca_ambiental" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_licenca_ambiental"<?php if ($this->nmgp_opcao == "novo" || empty($doc_licenca_ambiental)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_licenca_ambiental_limpa" value="<?php echo $doc_licenca_ambiental_limpa . '" '; if ($doc_licenca_ambiental_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_licenca_ambiental_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_licenca_ambiental"><a href="javascript:nm_mostra_doc('8', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_licenca_ambiental, 3)); ?>', 'empresa_documentos')"><?php echo $doc_licenca_ambiental ?></a></span><div id="id_img_loader_doc_licenca_ambiental" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_licenca_ambiental" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_licenca_ambiental" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_licenca_ambiental ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_ficha_cadastral_dumb = ('' == $sStyleHidden_doc_ficha_cadastral) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_ficha_cadastral_dumb" style="<?php echo $sStyleHidden_doc_ficha_cadastral_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_licenca_ambiental_dumb = ('' == $sStyleHidden_doc_licenca_ambiental) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_licenca_ambiental_dumb" style="<?php echo $sStyleHidden_doc_licenca_ambiental_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_solicitacao_mao_obra']))
+    {
+        $this->nm_new_label['doc_solicitacao_mao_obra'] = "<b>2.</b> Formulário de solicitação de mão de obra carcerária.";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_solicitacao_mao_obra = $this->doc_solicitacao_mao_obra;
+   $sStyleHidden_doc_solicitacao_mao_obra = '';
+   if (isset($this->nmgp_cmp_hidden['doc_solicitacao_mao_obra']) && $this->nmgp_cmp_hidden['doc_solicitacao_mao_obra'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_solicitacao_mao_obra']);
+       $sStyleHidden_doc_solicitacao_mao_obra = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_solicitacao_mao_obra = 'display: none;';
+   $sStyleReadInp_doc_solicitacao_mao_obra = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_solicitacao_mao_obra']) && $this->nmgp_cmp_readonly['doc_solicitacao_mao_obra'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_solicitacao_mao_obra']);
+       $sStyleReadLab_doc_solicitacao_mao_obra = '';
+       $sStyleReadInp_doc_solicitacao_mao_obra = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_solicitacao_mao_obra']) && $this->nmgp_cmp_hidden['doc_solicitacao_mao_obra'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_solicitacao_mao_obra" value="<?php echo $this->form_encode_input($doc_solicitacao_mao_obra) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_solicitacao_mao_obra_line" id="hidden_field_data_doc_solicitacao_mao_obra" style="<?php echo $sStyleHidden_doc_solicitacao_mao_obra; ?>"> <span class="scFormLabelOddFormat css_doc_solicitacao_mao_obra_label" style=""><span id="id_label_doc_solicitacao_mao_obra"><?php echo $this->nm_new_label['doc_solicitacao_mao_obra']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_solicitacao_mao_obra"]) &&  $this->nmgp_cmp_readonly["doc_solicitacao_mao_obra"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_solicitacao_mao_obra" value="<?php echo $this->form_encode_input($doc_solicitacao_mao_obra) . "\"><img id=\"doc_solicitacao_mao_obra_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_solicitacao_mao_obra\"><a href=\"javascript:nm_mostra_doc('1', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_solicitacao_mao_obra, 3)) . "', 'empresa_documentos')\">" . $doc_solicitacao_mao_obra . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_solicitacao_mao_obra" class="scFormLinkOdd sc-ui-readonly-doc_solicitacao_mao_obra css_doc_solicitacao_mao_obra_line" style="<?php echo $sStyleReadLab_doc_solicitacao_mao_obra; ?>"><?php echo $this->form_format_readonly("doc_solicitacao_mao_obra", $this->doc_solicitacao_mao_obra) ?></span><span id="id_read_off_doc_solicitacao_mao_obra" class="css_read_off_doc_solicitacao_mao_obra" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_solicitacao_mao_obra; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_solicitacao_mao_obra" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_solicitacao_mao_obra_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_solicitacao_mao_obra[]" id="id_sc_field_doc_solicitacao_mao_obra" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_solicitacao_mao_obra"<?php if ($this->nmgp_opcao == "novo" || empty($doc_solicitacao_mao_obra)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_solicitacao_mao_obra_limpa" value="<?php echo $doc_solicitacao_mao_obra_limpa . '" '; if ($doc_solicitacao_mao_obra_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_solicitacao_mao_obra_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_solicitacao_mao_obra"><a href="javascript:nm_mostra_doc('1', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_solicitacao_mao_obra, 3)); ?>', 'empresa_documentos')"><?php echo $doc_solicitacao_mao_obra ?></a></span><div id="id_img_loader_doc_solicitacao_mao_obra" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_solicitacao_mao_obra" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_solicitacao_mao_obra" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_solicitacao_mao_obra ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_falencia']))
+    {
+        $this->nm_new_label['doc_falencia'] = "<b>10.</b> Certidão negativa de falência, recuperação judicial ou extrajudicial, expedida pelo distribuidor da sede da pessoa jurídica ou do domicílio do empresário individual (expedida pelo TJ-SP).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_falencia = $this->doc_falencia;
+   $sStyleHidden_doc_falencia = '';
+   if (isset($this->nmgp_cmp_hidden['doc_falencia']) && $this->nmgp_cmp_hidden['doc_falencia'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_falencia']);
+       $sStyleHidden_doc_falencia = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_falencia = 'display: none;';
+   $sStyleReadInp_doc_falencia = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_falencia']) && $this->nmgp_cmp_readonly['doc_falencia'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_falencia']);
+       $sStyleReadLab_doc_falencia = '';
+       $sStyleReadInp_doc_falencia = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_falencia']) && $this->nmgp_cmp_hidden['doc_falencia'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_falencia" value="<?php echo $this->form_encode_input($doc_falencia) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_falencia_line" id="hidden_field_data_doc_falencia" style="<?php echo $sStyleHidden_doc_falencia; ?>"> <span class="scFormLabelOddFormat css_doc_falencia_label" style=""><span id="id_label_doc_falencia"><?php echo $this->nm_new_label['doc_falencia']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_falencia"]) &&  $this->nmgp_cmp_readonly["doc_falencia"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_falencia" value="<?php echo $this->form_encode_input($doc_falencia) . "\"><img id=\"doc_falencia_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_falencia\"><a href=\"javascript:nm_mostra_doc('9', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_falencia, 3)) . "', 'empresa_documentos')\">" . $doc_falencia . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_falencia" class="scFormLinkOdd sc-ui-readonly-doc_falencia css_doc_falencia_line" style="<?php echo $sStyleReadLab_doc_falencia; ?>"><?php echo $this->form_format_readonly("doc_falencia", $this->doc_falencia) ?></span><span id="id_read_off_doc_falencia" class="css_read_off_doc_falencia" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_falencia; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_falencia" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_falencia_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_falencia[]" id="id_sc_field_doc_falencia" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_falencia"<?php if ($this->nmgp_opcao == "novo" || empty($doc_falencia)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_falencia_limpa" value="<?php echo $doc_falencia_limpa . '" '; if ($doc_falencia_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_falencia_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_falencia"><a href="javascript:nm_mostra_doc('9', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_falencia, 3)); ?>', 'empresa_documentos')"><?php echo $doc_falencia ?></a></span><div id="id_img_loader_doc_falencia" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_falencia" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_falencia" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_falencia ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_solicitacao_mao_obra_dumb = ('' == $sStyleHidden_doc_solicitacao_mao_obra) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_solicitacao_mao_obra_dumb" style="<?php echo $sStyleHidden_doc_solicitacao_mao_obra_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_falencia_dumb = ('' == $sStyleHidden_doc_falencia) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_falencia_dumb" style="<?php echo $sStyleHidden_doc_falencia_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_extrato_esocial']))
+    {
+        $this->nm_new_label['doc_extrato_esocial'] = "<b>3.</b> Relatório Analítico GFIP – FGTS ou Extrato da Certidão CAGED, ou Extrato do RAIS ou Extrato do e-social ou (Período atual).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_extrato_esocial = $this->doc_extrato_esocial;
+   $sStyleHidden_doc_extrato_esocial = '';
+   if (isset($this->nmgp_cmp_hidden['doc_extrato_esocial']) && $this->nmgp_cmp_hidden['doc_extrato_esocial'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_extrato_esocial']);
+       $sStyleHidden_doc_extrato_esocial = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_extrato_esocial = 'display: none;';
+   $sStyleReadInp_doc_extrato_esocial = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_extrato_esocial']) && $this->nmgp_cmp_readonly['doc_extrato_esocial'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_extrato_esocial']);
+       $sStyleReadLab_doc_extrato_esocial = '';
+       $sStyleReadInp_doc_extrato_esocial = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_extrato_esocial']) && $this->nmgp_cmp_hidden['doc_extrato_esocial'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_extrato_esocial" value="<?php echo $this->form_encode_input($doc_extrato_esocial) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_extrato_esocial_line" id="hidden_field_data_doc_extrato_esocial" style="<?php echo $sStyleHidden_doc_extrato_esocial; ?>"> <span class="scFormLabelOddFormat css_doc_extrato_esocial_label" style=""><span id="id_label_doc_extrato_esocial"><?php echo $this->nm_new_label['doc_extrato_esocial']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_extrato_esocial"]) &&  $this->nmgp_cmp_readonly["doc_extrato_esocial"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_extrato_esocial" value="<?php echo $this->form_encode_input($doc_extrato_esocial) . "\"><img id=\"doc_extrato_esocial_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_extrato_esocial\"><a href=\"javascript:nm_mostra_doc('2', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_extrato_esocial, 3)) . "', 'empresa_documentos')\">" . $doc_extrato_esocial . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_extrato_esocial" class="scFormLinkOdd sc-ui-readonly-doc_extrato_esocial css_doc_extrato_esocial_line" style="<?php echo $sStyleReadLab_doc_extrato_esocial; ?>"><?php echo $this->form_format_readonly("doc_extrato_esocial", $this->doc_extrato_esocial) ?></span><span id="id_read_off_doc_extrato_esocial" class="css_read_off_doc_extrato_esocial" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_extrato_esocial; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_extrato_esocial" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_extrato_esocial_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_extrato_esocial[]" id="id_sc_field_doc_extrato_esocial" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_extrato_esocial"<?php if ($this->nmgp_opcao == "novo" || empty($doc_extrato_esocial)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_extrato_esocial_limpa" value="<?php echo $doc_extrato_esocial_limpa . '" '; if ($doc_extrato_esocial_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_extrato_esocial_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_extrato_esocial"><a href="javascript:nm_mostra_doc('2', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_extrato_esocial, 3)); ?>', 'empresa_documentos')"><?php echo $doc_extrato_esocial ?></a></span><div id="id_img_loader_doc_extrato_esocial" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_extrato_esocial" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_extrato_esocial" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_extrato_esocial ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_crf_fgts']))
+    {
+        $this->nm_new_label['doc_crf_fgts'] = "<b>11.</b> Certificado de Regularidade do Fundo de Garantia por Tempo de Serviço (CRF – FGTS).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_crf_fgts = $this->doc_crf_fgts;
+   $sStyleHidden_doc_crf_fgts = '';
+   if (isset($this->nmgp_cmp_hidden['doc_crf_fgts']) && $this->nmgp_cmp_hidden['doc_crf_fgts'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_crf_fgts']);
+       $sStyleHidden_doc_crf_fgts = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_crf_fgts = 'display: none;';
+   $sStyleReadInp_doc_crf_fgts = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_crf_fgts']) && $this->nmgp_cmp_readonly['doc_crf_fgts'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_crf_fgts']);
+       $sStyleReadLab_doc_crf_fgts = '';
+       $sStyleReadInp_doc_crf_fgts = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_crf_fgts']) && $this->nmgp_cmp_hidden['doc_crf_fgts'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_crf_fgts" value="<?php echo $this->form_encode_input($doc_crf_fgts) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_crf_fgts_line" id="hidden_field_data_doc_crf_fgts" style="<?php echo $sStyleHidden_doc_crf_fgts; ?>"> <span class="scFormLabelOddFormat css_doc_crf_fgts_label" style=""><span id="id_label_doc_crf_fgts"><?php echo $this->nm_new_label['doc_crf_fgts']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_crf_fgts"]) &&  $this->nmgp_cmp_readonly["doc_crf_fgts"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_crf_fgts" value="<?php echo $this->form_encode_input($doc_crf_fgts) . "\"><img id=\"doc_crf_fgts_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_crf_fgts\"><a href=\"javascript:nm_mostra_doc('10', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_crf_fgts, 3)) . "', 'empresa_documentos')\">" . $doc_crf_fgts . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_crf_fgts" class="scFormLinkOdd sc-ui-readonly-doc_crf_fgts css_doc_crf_fgts_line" style="<?php echo $sStyleReadLab_doc_crf_fgts; ?>"><?php echo $this->form_format_readonly("doc_crf_fgts", $this->doc_crf_fgts) ?></span><span id="id_read_off_doc_crf_fgts" class="css_read_off_doc_crf_fgts" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_crf_fgts; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_crf_fgts" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_crf_fgts_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_crf_fgts[]" id="id_sc_field_doc_crf_fgts" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_crf_fgts"<?php if ($this->nmgp_opcao == "novo" || empty($doc_crf_fgts)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_crf_fgts_limpa" value="<?php echo $doc_crf_fgts_limpa . '" '; if ($doc_crf_fgts_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_crf_fgts_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_crf_fgts"><a href="javascript:nm_mostra_doc('10', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_crf_fgts, 3)); ?>', 'empresa_documentos')"><?php echo $doc_crf_fgts ?></a></span><div id="id_img_loader_doc_crf_fgts" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_crf_fgts" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_crf_fgts" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_crf_fgts ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_extrato_esocial_dumb = ('' == $sStyleHidden_doc_extrato_esocial) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_extrato_esocial_dumb" style="<?php echo $sStyleHidden_doc_extrato_esocial_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_crf_fgts_dumb = ('' == $sStyleHidden_doc_crf_fgts) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_crf_fgts_dumb" style="<?php echo $sStyleHidden_doc_crf_fgts_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_estatuto']))
+    {
+        $this->nm_new_label['doc_estatuto'] = "<b>4.</b> Documento contendo o ato constitutivo, estatuto ou contrato social atualizado e registrado na Junta Comercial ou repartição equivalente.";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_estatuto = $this->doc_estatuto;
+   $sStyleHidden_doc_estatuto = '';
+   if (isset($this->nmgp_cmp_hidden['doc_estatuto']) && $this->nmgp_cmp_hidden['doc_estatuto'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_estatuto']);
+       $sStyleHidden_doc_estatuto = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_estatuto = 'display: none;';
+   $sStyleReadInp_doc_estatuto = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_estatuto']) && $this->nmgp_cmp_readonly['doc_estatuto'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_estatuto']);
+       $sStyleReadLab_doc_estatuto = '';
+       $sStyleReadInp_doc_estatuto = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_estatuto']) && $this->nmgp_cmp_hidden['doc_estatuto'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_estatuto" value="<?php echo $this->form_encode_input($doc_estatuto) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_estatuto_line" id="hidden_field_data_doc_estatuto" style="<?php echo $sStyleHidden_doc_estatuto; ?>"> <span class="scFormLabelOddFormat css_doc_estatuto_label" style=""><span id="id_label_doc_estatuto"><?php echo $this->nm_new_label['doc_estatuto']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_estatuto"]) &&  $this->nmgp_cmp_readonly["doc_estatuto"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_estatuto" value="<?php echo $this->form_encode_input($doc_estatuto) . "\"><img id=\"doc_estatuto_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_estatuto\"><a href=\"javascript:nm_mostra_doc('3', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_estatuto, 3)) . "', 'empresa_documentos')\">" . $doc_estatuto . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_estatuto" class="scFormLinkOdd sc-ui-readonly-doc_estatuto css_doc_estatuto_line" style="<?php echo $sStyleReadLab_doc_estatuto; ?>"><?php echo $this->form_format_readonly("doc_estatuto", $this->doc_estatuto) ?></span><span id="id_read_off_doc_estatuto" class="css_read_off_doc_estatuto" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_estatuto; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_estatuto" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_estatuto_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_estatuto[]" id="id_sc_field_doc_estatuto" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_estatuto"<?php if ($this->nmgp_opcao == "novo" || empty($doc_estatuto)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_estatuto_limpa" value="<?php echo $doc_estatuto_limpa . '" '; if ($doc_estatuto_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_estatuto_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_estatuto"><a href="javascript:nm_mostra_doc('3', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_estatuto, 3)); ?>', 'empresa_documentos')"><?php echo $doc_estatuto ?></a></span><div id="id_img_loader_doc_estatuto" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_estatuto" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_estatuto" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_estatuto ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_cndt']))
+    {
+        $this->nm_new_label['doc_cndt'] = "<b>12.</b> Certidão Negativa, ou Positiva com Efeitos de Negativa, de Débitos Trabalhistas (CNDT).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_cndt = $this->doc_cndt;
+   $sStyleHidden_doc_cndt = '';
+   if (isset($this->nmgp_cmp_hidden['doc_cndt']) && $this->nmgp_cmp_hidden['doc_cndt'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_cndt']);
+       $sStyleHidden_doc_cndt = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_cndt = 'display: none;';
+   $sStyleReadInp_doc_cndt = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_cndt']) && $this->nmgp_cmp_readonly['doc_cndt'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_cndt']);
+       $sStyleReadLab_doc_cndt = '';
+       $sStyleReadInp_doc_cndt = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_cndt']) && $this->nmgp_cmp_hidden['doc_cndt'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_cndt" value="<?php echo $this->form_encode_input($doc_cndt) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_cndt_line" id="hidden_field_data_doc_cndt" style="<?php echo $sStyleHidden_doc_cndt; ?>"> <span class="scFormLabelOddFormat css_doc_cndt_label" style=""><span id="id_label_doc_cndt"><?php echo $this->nm_new_label['doc_cndt']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_cndt"]) &&  $this->nmgp_cmp_readonly["doc_cndt"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_cndt" value="<?php echo $this->form_encode_input($doc_cndt) . "\"><img id=\"doc_cndt_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_cndt\"><a href=\"javascript:nm_mostra_doc('11', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cndt, 3)) . "', 'empresa_documentos')\">" . $doc_cndt . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_cndt" class="scFormLinkOdd sc-ui-readonly-doc_cndt css_doc_cndt_line" style="<?php echo $sStyleReadLab_doc_cndt; ?>"><?php echo $this->form_format_readonly("doc_cndt", $this->doc_cndt) ?></span><span id="id_read_off_doc_cndt" class="css_read_off_doc_cndt" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_cndt; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_cndt" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_cndt_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_cndt[]" id="id_sc_field_doc_cndt" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_cndt"<?php if ($this->nmgp_opcao == "novo" || empty($doc_cndt)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_cndt_limpa" value="<?php echo $doc_cndt_limpa . '" '; if ($doc_cndt_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_cndt_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_cndt"><a href="javascript:nm_mostra_doc('11', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cndt, 3)); ?>', 'empresa_documentos')"><?php echo $doc_cndt ?></a></span><div id="id_img_loader_doc_cndt" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_cndt" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_cndt" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_cndt ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_estatuto_dumb = ('' == $sStyleHidden_doc_estatuto) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_estatuto_dumb" style="<?php echo $sStyleHidden_doc_estatuto_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_cndt_dumb = ('' == $sStyleHidden_doc_cndt) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_cndt_dumb" style="<?php echo $sStyleHidden_doc_cndt_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_cedula_identidade']))
+    {
+        $this->nm_new_label['doc_cedula_identidade'] = "<b>5.</b> Cópia da Cédula de Identidade (RG) e CPF ou CNH do representante legal da empresa, ou Procuração com os respectivos documentos do Procurador.";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_cedula_identidade = $this->doc_cedula_identidade;
+   $sStyleHidden_doc_cedula_identidade = '';
+   if (isset($this->nmgp_cmp_hidden['doc_cedula_identidade']) && $this->nmgp_cmp_hidden['doc_cedula_identidade'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_cedula_identidade']);
+       $sStyleHidden_doc_cedula_identidade = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_cedula_identidade = 'display: none;';
+   $sStyleReadInp_doc_cedula_identidade = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_cedula_identidade']) && $this->nmgp_cmp_readonly['doc_cedula_identidade'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_cedula_identidade']);
+       $sStyleReadLab_doc_cedula_identidade = '';
+       $sStyleReadInp_doc_cedula_identidade = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_cedula_identidade']) && $this->nmgp_cmp_hidden['doc_cedula_identidade'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_cedula_identidade" value="<?php echo $this->form_encode_input($doc_cedula_identidade) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_cedula_identidade_line" id="hidden_field_data_doc_cedula_identidade" style="<?php echo $sStyleHidden_doc_cedula_identidade; ?>"> <span class="scFormLabelOddFormat css_doc_cedula_identidade_label" style=""><span id="id_label_doc_cedula_identidade"><?php echo $this->nm_new_label['doc_cedula_identidade']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_cedula_identidade"]) &&  $this->nmgp_cmp_readonly["doc_cedula_identidade"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_cedula_identidade" value="<?php echo $this->form_encode_input($doc_cedula_identidade) . "\"><img id=\"doc_cedula_identidade_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_cedula_identidade\"><a href=\"javascript:nm_mostra_doc('4', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cedula_identidade, 3)) . "', 'empresa_documentos')\">" . $doc_cedula_identidade . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_cedula_identidade" class="scFormLinkOdd sc-ui-readonly-doc_cedula_identidade css_doc_cedula_identidade_line" style="<?php echo $sStyleReadLab_doc_cedula_identidade; ?>"><?php echo $this->form_format_readonly("doc_cedula_identidade", $this->doc_cedula_identidade) ?></span><span id="id_read_off_doc_cedula_identidade" class="css_read_off_doc_cedula_identidade" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_cedula_identidade; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_cedula_identidade" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_cedula_identidade_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_cedula_identidade[]" id="id_sc_field_doc_cedula_identidade" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_cedula_identidade"<?php if ($this->nmgp_opcao == "novo" || empty($doc_cedula_identidade)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_cedula_identidade_limpa" value="<?php echo $doc_cedula_identidade_limpa . '" '; if ($doc_cedula_identidade_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_cedula_identidade_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_cedula_identidade"><a href="javascript:nm_mostra_doc('4', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cedula_identidade, 3)); ?>', 'empresa_documentos')"><?php echo $doc_cedula_identidade ?></a></span><div id="id_img_loader_doc_cedula_identidade" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_cedula_identidade" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_cedula_identidade" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_cedula_identidade ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_tributos_federais']))
+    {
+        $this->nm_new_label['doc_tributos_federais'] = "<b>13.</b> Certidão Negativa, ou Positiva com Efeitos de Negativa, de Débitos Relativos a Créditos Tributários Federais e da Dívida Ativa da União (caso não consiga impresso, solicitar ao contador da empresa que elabore uma Declaração informando que a empresa está em tratativas com a União).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_tributos_federais = $this->doc_tributos_federais;
+   $sStyleHidden_doc_tributos_federais = '';
+   if (isset($this->nmgp_cmp_hidden['doc_tributos_federais']) && $this->nmgp_cmp_hidden['doc_tributos_federais'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_tributos_federais']);
+       $sStyleHidden_doc_tributos_federais = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_tributos_federais = 'display: none;';
+   $sStyleReadInp_doc_tributos_federais = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_tributos_federais']) && $this->nmgp_cmp_readonly['doc_tributos_federais'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_tributos_federais']);
+       $sStyleReadLab_doc_tributos_federais = '';
+       $sStyleReadInp_doc_tributos_federais = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_tributos_federais']) && $this->nmgp_cmp_hidden['doc_tributos_federais'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_tributos_federais" value="<?php echo $this->form_encode_input($doc_tributos_federais) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_tributos_federais_line" id="hidden_field_data_doc_tributos_federais" style="<?php echo $sStyleHidden_doc_tributos_federais; ?>"> <span class="scFormLabelOddFormat css_doc_tributos_federais_label" style=""><span id="id_label_doc_tributos_federais"><?php echo $this->nm_new_label['doc_tributos_federais']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_tributos_federais"]) &&  $this->nmgp_cmp_readonly["doc_tributos_federais"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_tributos_federais" value="<?php echo $this->form_encode_input($doc_tributos_federais) . "\"><img id=\"doc_tributos_federais_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_tributos_federais\"><a href=\"javascript:nm_mostra_doc('12', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_tributos_federais, 3)) . "', 'empresa_documentos')\">" . $doc_tributos_federais . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_tributos_federais" class="scFormLinkOdd sc-ui-readonly-doc_tributos_federais css_doc_tributos_federais_line" style="<?php echo $sStyleReadLab_doc_tributos_federais; ?>"><?php echo $this->form_format_readonly("doc_tributos_federais", $this->doc_tributos_federais) ?></span><span id="id_read_off_doc_tributos_federais" class="css_read_off_doc_tributos_federais" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_tributos_federais; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_tributos_federais" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_tributos_federais_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_tributos_federais[]" id="id_sc_field_doc_tributos_federais" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_tributos_federais"<?php if ($this->nmgp_opcao == "novo" || empty($doc_tributos_federais)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_tributos_federais_limpa" value="<?php echo $doc_tributos_federais_limpa . '" '; if ($doc_tributos_federais_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_tributos_federais_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_tributos_federais"><a href="javascript:nm_mostra_doc('12', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_tributos_federais, 3)); ?>', 'empresa_documentos')"><?php echo $doc_tributos_federais ?></a></span><div id="id_img_loader_doc_tributos_federais" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_tributos_federais" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_tributos_federais" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_tributos_federais ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_cedula_identidade_dumb = ('' == $sStyleHidden_doc_cedula_identidade) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_cedula_identidade_dumb" style="<?php echo $sStyleHidden_doc_cedula_identidade_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_tributos_federais_dumb = ('' == $sStyleHidden_doc_tributos_federais) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_tributos_federais_dumb" style="<?php echo $sStyleHidden_doc_tributos_federais_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_cnpj']))
+    {
+        $this->nm_new_label['doc_cnpj'] = "<b>6.</b> Prova de inscrição no Cadastro Nacional de Pessoas Jurídicas, do Ministério da Fazenda (CNPJ).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_cnpj = $this->doc_cnpj;
+   $sStyleHidden_doc_cnpj = '';
+   if (isset($this->nmgp_cmp_hidden['doc_cnpj']) && $this->nmgp_cmp_hidden['doc_cnpj'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_cnpj']);
+       $sStyleHidden_doc_cnpj = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_cnpj = 'display: none;';
+   $sStyleReadInp_doc_cnpj = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_cnpj']) && $this->nmgp_cmp_readonly['doc_cnpj'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_cnpj']);
+       $sStyleReadLab_doc_cnpj = '';
+       $sStyleReadInp_doc_cnpj = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_cnpj']) && $this->nmgp_cmp_hidden['doc_cnpj'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_cnpj" value="<?php echo $this->form_encode_input($doc_cnpj) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_cnpj_line" id="hidden_field_data_doc_cnpj" style="<?php echo $sStyleHidden_doc_cnpj; ?>"> <span class="scFormLabelOddFormat css_doc_cnpj_label" style=""><span id="id_label_doc_cnpj"><?php echo $this->nm_new_label['doc_cnpj']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_cnpj"]) &&  $this->nmgp_cmp_readonly["doc_cnpj"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_cnpj" value="<?php echo $this->form_encode_input($doc_cnpj) . "\"><img id=\"doc_cnpj_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_cnpj\"><a href=\"javascript:nm_mostra_doc('5', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cnpj, 3)) . "', 'empresa_documentos')\">" . $doc_cnpj . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_cnpj" class="scFormLinkOdd sc-ui-readonly-doc_cnpj css_doc_cnpj_line" style="<?php echo $sStyleReadLab_doc_cnpj; ?>"><?php echo $this->form_format_readonly("doc_cnpj", $this->doc_cnpj) ?></span><span id="id_read_off_doc_cnpj" class="css_read_off_doc_cnpj" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_cnpj; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_cnpj" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_cnpj_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_cnpj[]" id="id_sc_field_doc_cnpj" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_cnpj"<?php if ($this->nmgp_opcao == "novo" || empty($doc_cnpj)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_cnpj_limpa" value="<?php echo $doc_cnpj_limpa . '" '; if ($doc_cnpj_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_cnpj_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_cnpj"><a href="javascript:nm_mostra_doc('5', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cnpj, 3)); ?>', 'empresa_documentos')"><?php echo $doc_cnpj ?></a></span><div id="id_img_loader_doc_cnpj" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_cnpj" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_cnpj" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_cnpj ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_cadin']))
+    {
+        $this->nm_new_label['doc_cadin'] = "<b>14.</b> Resultado negativo de pendências junto ao Cadastro Informativo dos Créditos não Quitados de Órgãos e Entidades Estaduais (CADIN Estadual).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_cadin = $this->doc_cadin;
+   $sStyleHidden_doc_cadin = '';
+   if (isset($this->nmgp_cmp_hidden['doc_cadin']) && $this->nmgp_cmp_hidden['doc_cadin'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_cadin']);
+       $sStyleHidden_doc_cadin = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_cadin = 'display: none;';
+   $sStyleReadInp_doc_cadin = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_cadin']) && $this->nmgp_cmp_readonly['doc_cadin'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_cadin']);
+       $sStyleReadLab_doc_cadin = '';
+       $sStyleReadInp_doc_cadin = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_cadin']) && $this->nmgp_cmp_hidden['doc_cadin'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_cadin" value="<?php echo $this->form_encode_input($doc_cadin) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_cadin_line" id="hidden_field_data_doc_cadin" style="<?php echo $sStyleHidden_doc_cadin; ?>"> <span class="scFormLabelOddFormat css_doc_cadin_label" style=""><span id="id_label_doc_cadin"><?php echo $this->nm_new_label['doc_cadin']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_cadin"]) &&  $this->nmgp_cmp_readonly["doc_cadin"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_cadin" value="<?php echo $this->form_encode_input($doc_cadin) . "\"><img id=\"doc_cadin_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_cadin\"><a href=\"javascript:nm_mostra_doc('13', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cadin, 3)) . "', 'empresa_documentos')\">" . $doc_cadin . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_cadin" class="scFormLinkOdd sc-ui-readonly-doc_cadin css_doc_cadin_line" style="<?php echo $sStyleReadLab_doc_cadin; ?>"><?php echo $this->form_format_readonly("doc_cadin", $this->doc_cadin) ?></span><span id="id_read_off_doc_cadin" class="css_read_off_doc_cadin" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_cadin; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_cadin" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_cadin_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_cadin[]" id="id_sc_field_doc_cadin" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_cadin"<?php if ($this->nmgp_opcao == "novo" || empty($doc_cadin)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_cadin_limpa" value="<?php echo $doc_cadin_limpa . '" '; if ($doc_cadin_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_cadin_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_cadin"><a href="javascript:nm_mostra_doc('13', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_cadin, 3)); ?>', 'empresa_documentos')"><?php echo $doc_cadin ?></a></span><div id="id_img_loader_doc_cadin" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_cadin" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_cadin" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_cadin ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_cnpj_dumb = ('' == $sStyleHidden_doc_cnpj) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_cnpj_dumb" style="<?php echo $sStyleHidden_doc_cnpj_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_cadin_dumb = ('' == $sStyleHidden_doc_cadin) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_cadin_dumb" style="<?php echo $sStyleHidden_doc_cadin_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_endereco']))
+    {
+        $this->nm_new_label['doc_endereco'] = "<b>7.</b> Comprovante de endereço emitido por concessionária de serviços públicos (água, luz, telefone) há, no máximo, 2 (meses); conforme consta no contrato social da empresa.";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_endereco = $this->doc_endereco;
+   $sStyleHidden_doc_endereco = '';
+   if (isset($this->nmgp_cmp_hidden['doc_endereco']) && $this->nmgp_cmp_hidden['doc_endereco'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_endereco']);
+       $sStyleHidden_doc_endereco = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_endereco = 'display: none;';
+   $sStyleReadInp_doc_endereco = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_endereco']) && $this->nmgp_cmp_readonly['doc_endereco'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_endereco']);
+       $sStyleReadLab_doc_endereco = '';
+       $sStyleReadInp_doc_endereco = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_endereco']) && $this->nmgp_cmp_hidden['doc_endereco'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_endereco" value="<?php echo $this->form_encode_input($doc_endereco) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_endereco_line" id="hidden_field_data_doc_endereco" style="<?php echo $sStyleHidden_doc_endereco; ?>"> <span class="scFormLabelOddFormat css_doc_endereco_label" style=""><span id="id_label_doc_endereco"><?php echo $this->nm_new_label['doc_endereco']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_endereco"]) &&  $this->nmgp_cmp_readonly["doc_endereco"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_endereco" value="<?php echo $this->form_encode_input($doc_endereco) . "\"><img id=\"doc_endereco_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_endereco\"><a href=\"javascript:nm_mostra_doc('6', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_endereco, 3)) . "', 'empresa_documentos')\">" . $doc_endereco . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_endereco" class="scFormLinkOdd sc-ui-readonly-doc_endereco css_doc_endereco_line" style="<?php echo $sStyleReadLab_doc_endereco; ?>"><?php echo $this->form_format_readonly("doc_endereco", $this->doc_endereco) ?></span><span id="id_read_off_doc_endereco" class="css_read_off_doc_endereco" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_endereco; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_endereco" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_endereco_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_endereco[]" id="id_sc_field_doc_endereco" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_endereco"<?php if ($this->nmgp_opcao == "novo" || empty($doc_endereco)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_endereco_limpa" value="<?php echo $doc_endereco_limpa . '" '; if ($doc_endereco_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_endereco_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_endereco"><a href="javascript:nm_mostra_doc('6', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_endereco, 3)); ?>', 'empresa_documentos')"><?php echo $doc_endereco ?></a></span><div id="id_img_loader_doc_endereco" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_endereco" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_endereco" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_endereco ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['doc_pgrs']))
+    {
+        $this->nm_new_label['doc_pgrs'] = "<b>15.</b> Certificado PGRS (Projeto de Gerenciamento de Resíduos Sólidos). Observar os artigos 13 e 20 da Lei Federal Nº 12.305, de 2 de agosto de 2010.";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_pgrs = $this->doc_pgrs;
+   $sStyleHidden_doc_pgrs = '';
+   if (isset($this->nmgp_cmp_hidden['doc_pgrs']) && $this->nmgp_cmp_hidden['doc_pgrs'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_pgrs']);
+       $sStyleHidden_doc_pgrs = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_pgrs = 'display: none;';
+   $sStyleReadInp_doc_pgrs = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_pgrs']) && $this->nmgp_cmp_readonly['doc_pgrs'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_pgrs']);
+       $sStyleReadLab_doc_pgrs = '';
+       $sStyleReadInp_doc_pgrs = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_pgrs']) && $this->nmgp_cmp_hidden['doc_pgrs'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_pgrs" value="<?php echo $this->form_encode_input($doc_pgrs) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_pgrs_line" id="hidden_field_data_doc_pgrs" style="<?php echo $sStyleHidden_doc_pgrs; ?>"> <span class="scFormLabelOddFormat css_doc_pgrs_label" style=""><span id="id_label_doc_pgrs"><?php echo $this->nm_new_label['doc_pgrs']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_pgrs"]) &&  $this->nmgp_cmp_readonly["doc_pgrs"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_pgrs" value="<?php echo $this->form_encode_input($doc_pgrs) . "\"><img id=\"doc_pgrs_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_pgrs\"><a href=\"javascript:nm_mostra_doc('14', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_pgrs, 3)) . "', 'empresa_documentos')\">" . $doc_pgrs . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_pgrs" class="scFormLinkOdd sc-ui-readonly-doc_pgrs css_doc_pgrs_line" style="<?php echo $sStyleReadLab_doc_pgrs; ?>"><?php echo $this->form_format_readonly("doc_pgrs", $this->doc_pgrs) ?></span><span id="id_read_off_doc_pgrs" class="css_read_off_doc_pgrs" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_pgrs; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_pgrs" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_pgrs_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_pgrs[]" id="id_sc_field_doc_pgrs" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_pgrs"<?php if ($this->nmgp_opcao == "novo" || empty($doc_pgrs)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_pgrs_limpa" value="<?php echo $doc_pgrs_limpa . '" '; if ($doc_pgrs_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_pgrs_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_pgrs"><a href="javascript:nm_mostra_doc('14', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_pgrs, 3)); ?>', 'empresa_documentos')"><?php echo $doc_pgrs ?></a></span><div id="id_img_loader_doc_pgrs" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_pgrs" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_pgrs" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_pgrs ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_doc_endereco_dumb = ('' == $sStyleHidden_doc_endereco) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_endereco_dumb" style="<?php echo $sStyleHidden_doc_endereco_dumb; ?>"></TD>
+<?php $sStyleHidden_doc_pgrs_dumb = ('' == $sStyleHidden_doc_pgrs) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_doc_pgrs_dumb" style="<?php echo $sStyleHidden_doc_pgrs_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['doc_ramo_atividade']))
+    {
+        $this->nm_new_label['doc_ramo_atividade'] = "<b>8.</b> Prova de inscrição no cadastro de contribuintes estadual e/ou municipal, relativo à sede ou domicílio da empresa, pertinente ao seu ramo de atividade e compatível com o objeto do contrato; (ICMS - CADESP - SINTEGRA).";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = (isset($nm_cor_fun_cel) && $nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = (isset($nm_img_fun_cel) && $nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $doc_ramo_atividade = $this->doc_ramo_atividade;
+   $sStyleHidden_doc_ramo_atividade = '';
+   if (isset($this->nmgp_cmp_hidden['doc_ramo_atividade']) && $this->nmgp_cmp_hidden['doc_ramo_atividade'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['doc_ramo_atividade']);
+       $sStyleHidden_doc_ramo_atividade = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_doc_ramo_atividade = 'display: none;';
+   $sStyleReadInp_doc_ramo_atividade = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['doc_ramo_atividade']) && $this->nmgp_cmp_readonly['doc_ramo_atividade'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['doc_ramo_atividade']);
+       $sStyleReadLab_doc_ramo_atividade = '';
+       $sStyleReadInp_doc_ramo_atividade = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['doc_ramo_atividade']) && $this->nmgp_cmp_hidden['doc_ramo_atividade'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="doc_ramo_atividade" value="<?php echo $this->form_encode_input($doc_ramo_atividade) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_doc_ramo_atividade_line" id="hidden_field_data_doc_ramo_atividade" style="<?php echo $sStyleHidden_doc_ramo_atividade; ?>"> <span class="scFormLabelOddFormat css_doc_ramo_atividade_label" style=""><span id="id_label_doc_ramo_atividade"><?php echo $this->nm_new_label['doc_ramo_atividade']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["doc_ramo_atividade"]) &&  $this->nmgp_cmp_readonly["doc_ramo_atividade"] == "on") { 
+
+ ?>
+<input type="hidden" name="doc_ramo_atividade" value="<?php echo $this->form_encode_input($doc_ramo_atividade) . "\"><img id=\"doc_ramo_atividade_img_uploading\" style=\"display: none\" border=\"0\" src=\"" . $this->Ini->path_icones . "/scriptcase__NM__ajax_load.gif\" align=\"absmiddle\" /><span id=\"id_ajax_doc_doc_ramo_atividade\"><a href=\"javascript:nm_mostra_doc('7', '" . str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_ramo_atividade, 3)) . "', 'empresa_documentos')\">" . $doc_ramo_atividade . "</a></span>"; ?>
+<?php } else { ?>
+<span id="id_read_on_doc_ramo_atividade" class="scFormLinkOdd sc-ui-readonly-doc_ramo_atividade css_doc_ramo_atividade_line" style="<?php echo $sStyleReadLab_doc_ramo_atividade; ?>"><?php echo $this->form_format_readonly("doc_ramo_atividade", $this->doc_ramo_atividade) ?></span><span id="id_read_off_doc_ramo_atividade" class="css_read_off_doc_ramo_atividade" style="white-space: nowrap;<?php echo $sStyleReadInp_doc_ramo_atividade; ?>"><span style="display:inline-block"><span id="sc-id-upload-select-doc_ramo_atividade" class="fileinput-button fileinput-button-padding scButton_default">
+ <span><?php echo $this->Ini->Nm_lang['lang_select_file'] ?></span>
+
+ <input class="sc-js-input scFormObjectOdd css_doc_ramo_atividade_obj<?php echo $this->classes_100perc_fields['input'] ?>" style="" title="<?php echo $this->Ini->Nm_lang['lang_select_file'] ?>" type="file" name="doc_ramo_atividade[]" id="id_sc_field_doc_ramo_atividade" ></span></span>
+<?php
+   $sCheckInsert = "";
+?>
+<span id="chk_ajax_img_doc_ramo_atividade"<?php if ($this->nmgp_opcao == "novo" || empty($doc_ramo_atividade)) { echo " style=\"display: none\""; } ?>> <input type=checkbox name="doc_ramo_atividade_limpa" value="<?php echo $doc_ramo_atividade_limpa . '" '; if ($doc_ramo_atividade_limpa == "S"){echo "checked ";} ?> onclick="this.value = ''; if (this.checked){ this.value = 'S'};<?php echo $sCheckInsert ?>"><?php echo $this->Ini->Nm_lang['lang_btns_dele_hint']; ?> &nbsp;</span><img id="doc_ramo_atividade_img_uploading" style="display: none" border="0" src="<?php echo $this->Ini->path_icones; ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" /><span id="id_ajax_doc_doc_ramo_atividade"><a href="javascript:nm_mostra_doc('7', '<?php echo str_replace(array("'", '%'), array("\'", '**Perc**'), substr($sTmpFile_doc_ramo_atividade, 3)); ?>', 'empresa_documentos')"><?php echo $doc_ramo_atividade ?></a></span><div id="id_img_loader_doc_ramo_atividade" class="progress progress-success progress-striped active scProgressBarStart" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="display: none"><div class="bar scProgressBarLoading">&nbsp;</div></div><img id="id_ajax_loader_doc_ramo_atividade" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" style="display: none" /></span><?php } ?>
+<div id="id_sc_dragdrop_doc_ramo_atividade" class="scFormDataDragNDrop"  style="<?php echo $sStyleReadInp_doc_ramo_atividade ?>"><i class='fas fa-cloud-upload-alt'></i><br/>
+<?php echo $this->Ini->Nm_lang['lang_errm_mu_dragfile'] ?></div>
+ </TD>
+   <?php }?>
+
+    <TD class="scFormDataOdd" colspan="1" >&nbsp;</TD>
+
+
+
+
+<?php if ($sc_hidden_yes > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } ?>
+   </td></tr></table>
+   </tr>
+</TABLE></div><!-- bloco_f -->
+</td></tr> 
+<tr><td>
+<?php
+$this->displayBottomToolbar();
+?>
+<?php
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+?>
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%"><tr><td class="scFormToolbar sc-toolbar-bottom" style="padding: 0px; spacing: 0px">
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%">
+    <tr> 
+     <td nowrap align="left" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php
+}
+    $NM_btn = false;
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+?> 
+     </td> 
+     <td nowrap align="center" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+    if ($opcao_botoes != "novo") {
+        $sCondStyle = ($this->nmgp_botoes['update'] == "on") ? '' : 'display: none;';
+?>
+<?php
+        $buttonMacroDisabled = 'sc-unique-btn-5';
+        $buttonMacroLabel = "";
+
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['update']) && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_disabled']['update']) {
+            $buttonMacroDisabled .= ' disabled';
+        }
+        if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update']) && '' != $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update']) {
+            $buttonMacroLabel = $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['btn_label']['update'];
+        }
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "balterar", "scBtnFn_sys_format_alt()", "scBtnFn_sys_format_alt()", "sc_b_upd_b", "", "" . $buttonMacroLabel . "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "__NM_HINT__ (Ctrl + S)", "" . $buttonMacroDisabled . "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+?> 
+     </td> 
+     <td nowrap align="right" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+}
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['run_iframe'] != "R")
+{
+?>
+   </td></tr> 
+   </table> 
+   </td></tr></table> 
+<?php
+}
+?>
+<?php
+if (!$NM_btn && isset($NM_ult_sep))
+{
+    echo "    <script language=\"javascript\">";
+    echo "      document.getElementById('" .  $NM_ult_sep . "').style.display='none';";
+    echo "    </script>";
+}
+unset($NM_ult_sep);
+?>
+<?php if ('novo' != $this->nmgp_opcao || $this->Embutida_form) { ?><script>nav_atualiza(Nav_permite_ret, Nav_permite_ava, 'b');</script><?php } ?>
+</td></tr> 
+</table> 
+</div> 
+</td> 
+</tr> 
+</table> 
+
+<div id="id_debug_window" style="display: none;" class='scDebugWindow'><table class="scFormMessageTable">
+<tr><td class="scFormMessageTitle"><?php echo nmButtonOutput($this->arr_buttons, "berrm_clse", "scAjaxHideDebug()", "scAjaxHideDebug()", "", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+&nbsp;&nbsp;Output</td></tr>
+<tr><td class="scFormMessageMessage" style="padding: 0px; vertical-align: top"><div style="padding: 2px; height: 200px; width: 350px; overflow: auto" id="id_debug_text"></div></td></tr>
+</table></div>
+
+</form> 
+<?php
+      $Tzone = ini_get('date.timezone');
+      if (empty($Tzone))
+      {
+?>
+<script> 
+  _scAjaxShowMessage({title: '', message: "<?php echo $this->Ini->Nm_lang['lang_errm_tz']; ?>", isModal: false, timeout: 0, showButton: false, buttonLabel: "Ok", topPos: 0, leftPos: 0, width: 0, height: 0, redirUrl: "", redirTarget: "", redirParam: "", showClose: true, showBodyIcon: false, isToast: false, toastPos: ""});
+</script> 
+<?php
+      }
+?>
+<script> 
+<?php
+  $nm_sc_blocos_da_pag = array(0);
+
+  foreach ($this->Ini->nm_hidden_blocos as $bloco => $hidden)
+  {
+      if ($hidden == "off" && in_array($bloco, $nm_sc_blocos_da_pag))
+      {
+          echo "document.getElementById('hidden_bloco_" . $bloco . "').style.display = 'none';";
+          if (isset($nm_sc_blocos_aba[$bloco]))
+          {
+               echo "document.getElementById('id_tabs_" . $nm_sc_blocos_aba[$bloco] . "_" . $bloco . "').style.display = 'none';";
+          }
+      }
+  }
+?>
+</script> 
+<script>
+<?php
+if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['masterValue']))
+{
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) {
+?>
+var dbParentFrame = $(parent.document).find("[name='<?php echo $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['parent_widget']; ?>']");
+if (dbParentFrame && dbParentFrame[0] && dbParentFrame[0].contentWindow.scAjaxDetailValue)
+{
+<?php
+        foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['masterValue'] as $cmp_master => $val_master)
+        {
+?>
+    dbParentFrame[0].contentWindow.scAjaxDetailValue('<?php echo $cmp_master ?>', '<?php echo $val_master ?>');
+<?php
+        }
+        unset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['masterValue']);
+?>
+}
+<?php
+    }
+    else {
+?>
+if (parent && parent.scAjaxDetailValue)
+{
+<?php
+        foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['masterValue'] as $cmp_master => $val_master)
+        {
+?>
+    parent.scAjaxDetailValue('<?php echo $cmp_master ?>', '<?php echo $val_master ?>');
+<?php
+        }
+        unset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['masterValue']);
+?>
+}
+<?php
+    }
+}
+?>
+function updateHeaderFooter(sFldName, sFldValue)
+{
+  if (sFldValue[0] && sFldValue[0]["value"])
+  {
+    sFldValue = sFldValue[0]["value"];
+  }
+}
+</script>
+<?php
+if (isset($_POST['master_nav']) && 'on' == $_POST['master_nav'])
+{
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) {
+?>
+<script>
+ var dbParentFrame = $(parent.document).find("[name='<?php echo $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['parent_widget']; ?>']");
+ dbParentFrame[0].contentWindow.scAjaxDetailStatus("empresa_documentos");
+</script>
+<?php
+    }
+    else {
+        $sTamanhoIframe = isset($_POST['sc_ifr_height']) && '' != $_POST['sc_ifr_height'] ? '"' . $_POST['sc_ifr_height'] . '"' : '$(document).innerHeight()';
+?>
+<script>
+ parent.scAjaxDetailStatus("empresa_documentos");
+ parent.scAjaxDetailHeight("empresa_documentos", <?php echo $sTamanhoIframe; ?>);
+</script>
+<?php
+    }
+}
+elseif (isset($_GET['script_case_detail']) && 'Y' == $_GET['script_case_detail'])
+{
+    if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['dashboard_info']['under_dashboard']) {
+    }
+    else {
+    $sTamanhoIframe = isset($_GET['sc_ifr_height']) && '' != $_GET['sc_ifr_height'] ? '"' . $_GET['sc_ifr_height'] . '"' : '$(document).innerHeight()';
+?>
+<script>
+ if (0 == <?php echo $sTamanhoIframe; ?>) {
+  setTimeout(function() {
+   parent.scAjaxDetailHeight("empresa_documentos", <?php echo $sTamanhoIframe; ?>);
+  }, 100);
+ }
+ else {
+  parent.scAjaxDetailHeight("empresa_documentos", <?php echo $sTamanhoIframe; ?>);
+ }
+</script>
+<?php
+    }
+}
+?>
+<?php
+if (isset($this->NM_ajax_info['displayMsg']) && $this->NM_ajax_info['displayMsg'])
+{
+    $isToast   = isset($this->NM_ajax_info['displayMsgToast']) && $this->NM_ajax_info['displayMsgToast'] ? 'true' : 'false';
+    $toastType = $isToast && isset($this->NM_ajax_info['displayMsgToastType']) ? $this->NM_ajax_info['displayMsgToastType'] : '';
+?>
+<script type="text/javascript">
+_scAjaxShowMessage({title: scMsgDefTitle, message: "<?php echo $this->NM_ajax_info['displayMsgTxt']; ?>", isModal: false, timeout: sc_ajaxMsgTime, showButton: false, buttonLabel: "Ok", topPos: 0, leftPos: 0, width: 0, height: 0, redirUrl: "", redirTarget: "", redirParam: "", showClose: false, showBodyIcon: true, isToast: <?php echo $isToast ?>, toastPos: "", type: "<?php echo $toastType ?>"});
+</script>
+<?php
+}
+?>
+<?php
+if (isset($this->scFormFocusErrorName) && '' != $this->scFormFocusErrorName)
+{
+?>
+<script>
+scAjaxFocusError();
+</script>
+<?php
+}
+?>
+<script type='text/javascript'>
+bLigEditLookupCall = <?php if ($this->lig_edit_lookup_call) { ?>true<?php } else { ?>false<?php } ?>;
+function scLigEditLookupCall()
+{
+<?php
+if ($this->lig_edit_lookup && isset($_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['sc_modal']) && $_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['sc_modal'])
+{
+?>
+  parent.<?php echo $this->lig_edit_lookup_cb; ?>(<?php echo $this->lig_edit_lookup_row; ?>);
+<?php
+}
+elseif ($this->lig_edit_lookup)
+{
+?>
+  opener.<?php echo $this->lig_edit_lookup_cb; ?>(<?php echo $this->lig_edit_lookup_row; ?>);
+<?php
+}
+?>
+}
+if (bLigEditLookupCall)
+{
+  scLigEditLookupCall();
+}
+<?php
+if (isset($this->redir_modal) && !empty($this->redir_modal))
+{
+    echo $this->redir_modal;
+}
+?>
+</script>
+<?php
+if ($this->nmgp_form_empty) {
+?>
+<script type="text/javascript">
+scAjax_displayEmptyForm();
+</script>
+<?php
+}
+?>
+<script type="text/javascript">
+	function scBtnFn_sys_format_hlp() {
+		if ($("#sc_b_hlp_t").length && $("#sc_b_hlp_t").is(":visible")) {
+		    if ($("#sc_b_hlp_t").hasClass("disabled")) {
+		        return;
+		    }
+			window.open('<?php echo $this->url_webhelp; ?>', '', 'resizable, scrollbars'); 
+			 return;
+		}
+	}
+	function scBtnFn_sys_format_sai() {
+		if ($("#sc_b_sai_t.sc-unique-btn-1").length && $("#sc_b_sai_t.sc-unique-btn-1").is(":visible")) {
+		    if ($("#sc_b_sai_t.sc-unique-btn-1").hasClass("disabled")) {
+		        return;
+		    }
+			scFormClose_F6('<?php echo $nm_url_saida; ?>'); return false;
+			 return;
+		}
+		if ($("#sc_b_sai_t.sc-unique-btn-2").length && $("#sc_b_sai_t.sc-unique-btn-2").is(":visible")) {
+		    if ($("#sc_b_sai_t.sc-unique-btn-2").hasClass("disabled")) {
+		        return;
+		    }
+			scFormClose_F6('<?php echo $nm_url_saida; ?>'); return false;
+			 return;
+		}
+		if ($("#sc_b_sai_t.sc-unique-btn-3").length && $("#sc_b_sai_t.sc-unique-btn-3").is(":visible")) {
+		    if ($("#sc_b_sai_t.sc-unique-btn-3").hasClass("disabled")) {
+		        return;
+		    }
+			scFormClose_F6('<?php echo $nm_url_saida; ?>'); return false;
+			 return;
+		}
+	}
+	function scBtnFn_sys_format_alt() {
+		if ($("#sc_b_upd_t.sc-unique-btn-4").length && $("#sc_b_upd_t.sc-unique-btn-4").is(":visible")) {
+		    if ($("#sc_b_upd_t.sc-unique-btn-4").hasClass("disabled")) {
+		        return;
+		    }
+			nm_atualiza ('alterar');
+			 return;
+		}
+		if ($("#sc_b_upd_b.sc-unique-btn-5").length && $("#sc_b_upd_b.sc-unique-btn-5").is(":visible")) {
+		    if ($("#sc_b_upd_b.sc-unique-btn-5").hasClass("disabled")) {
+		        return;
+		    }
+			nm_atualiza ('alterar');
+			 return;
+		}
+	}
+</script>
+<script type="text/javascript">
+$(function() {
+ $("#sc-id-mobile-in").mouseover(function() {
+  $(this).css("cursor", "pointer");
+ }).click(function() {
+  scMobileDisplayControl("in");
+ });
+ $("#sc-id-mobile-out").mouseover(function() {
+  $(this).css("cursor", "pointer");
+ }).click(function() {
+  scMobileDisplayControl("out");
+ });
+});
+function scMobileDisplayControl(sOption) {
+ $("#sc-id-mobile-control").val(sOption);
+ nm_atualiza("recarga_mobile");
+}
+</script>
+<?php
+       if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'])
+       {
+?>
+<span id="sc-id-mobile-in"><?php echo $this->Ini->Nm_lang['lang_version_mobile']; ?></span>
+<?php
+       }
+?>
+<iframe id="sc-id-download-iframe" name="sc_name_download_iframe" style="display: none"></iframe>
+<?php
+$_SESSION['sc_session'][$this->Ini->sc_page]['empresa_documentos']['buttonStatus'] = $this->nmgp_botoes;
+?>
+<script type="text/javascript">
+   function sc_session_redir(url_redir)
+   {
+       if (window.parent && window.parent.document != window.document && typeof window.parent.sc_session_redir === 'function')
+       {
+           window.parent.sc_session_redir(url_redir);
+       }
+       else
+       {
+           if (window.opener && typeof window.opener.sc_session_redir === 'function')
+           {
+               window.close();
+               window.opener.sc_session_redir(url_redir);
+           }
+           else
+           {
+               window.location = url_redir;
+           }
+       }
+   }
+</script>
+</body> 
+</html> 

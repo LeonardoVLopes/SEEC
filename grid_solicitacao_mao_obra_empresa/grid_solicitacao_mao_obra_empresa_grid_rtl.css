@@ -1,0 +1,26 @@
+.css_sol_id_label, .css_sol_id_label:hover {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_sol_id_grid_line, .css_sol_id_grid_line:hover {vertical-align: top;text-align: center;}
+.css_sol_data_geracao_label, .css_sol_data_geracao_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_sol_data_geracao_grid_line, .css_sol_data_geracao_grid_line:hover {vertical-align: top;text-align: center;}
+.css_sol_unidade_label, .css_sol_unidade_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_unidade_grid_line, .css_sol_unidade_grid_line:hover {vertical-align: top;text-align: right;}
+.css_sol_repre_nome_label, .css_sol_repre_nome_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_repre_nome_grid_line, .css_sol_repre_nome_grid_line:hover {vertical-align: top;text-align: right;}
+.css_sol_status_label, .css_sol_status_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_status_grid_line, .css_sol_status_grid_line:hover {vertical-align: top;text-align: right;}
+.css_soli_label, .css_soli_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_soli_grid_line, .css_soli_grid_line:hover {text-align: center;}
+.css_ficha_label, .css_ficha_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_ficha_grid_line, .css_ficha_grid_line:hover {text-align: center;}
+.css_sol_data_minuta_label, .css_sol_data_minuta_label:hover {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_sol_data_minuta_grid_line, .css_sol_data_minuta_grid_line:hover {vertical-align: top;text-align: center;}
+.css_prazo_label, .css_prazo_label:hover {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_prazo_grid_line, .css_prazo_grid_line:hover {text-align: center;}
+.css_sol_repre_rg_label, .css_sol_repre_rg_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_repre_rg_grid_line, .css_sol_repre_rg_grid_line:hover {vertical-align: top;text-align: right;}
+.css_sol_repre_cpf_label, .css_sol_repre_cpf_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_repre_cpf_grid_line, .css_sol_repre_cpf_grid_line:hover {vertical-align: top;text-align: right;}
+.css_sol_emp_label, .css_sol_emp_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_emp_grid_line, .css_sol_emp_grid_line:hover {vertical-align: top;text-align: right;}
+.css_sol_emp_endereco_label, .css_sol_emp_endereco_label:hover {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_emp_endereco_grid_line, .css_sol_emp_endereco_grid_line:hover {vertical-align: top;text-align: right;}

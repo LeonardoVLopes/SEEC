@@ -1,0 +1,7 @@
+index.php
+SEEC
+redefinir_senha
+NAO
+contr
+redefinir_senha
+LigMd5
